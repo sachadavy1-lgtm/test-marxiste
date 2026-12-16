@@ -14,7 +14,7 @@ h2{font-size:1.25rem;margin:10px 0}.q{font-size:1.25rem;line-height:1.4;margin:2
 .answers button:hover,.answers button.selected{border-color:var(--accent);background:#46391f}.answers small{display:block;color:var(--muted);font-size:.68rem}
 .actions{display:flex;gap:10px;justify-content:space-between;margin-top:22px}.btn{padding:11px 18px}.btn.primary{background:var(--accent);color:#171717;border-color:var(--accent);font-weight:700}.btn:disabled{opacity:.35;cursor:not-allowed}
 .axis{margin:16px 0}.axishead{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}.track{height:10px;background:#303744;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;background:var(--accent)}
-.result{border-bottom:1px solid var(--line);padding:14px 0}.result:last-child{border:0}.rank{color:var(--accent);font-weight:800;margin-right:8px}.score{color:var(--muted);font-size:.9rem}.featured{display:flex;gap:18px;align-items:center;margin:18px 0 24px;padding:16px;background:#222833;border:1px solid var(--line);border-radius:14px}.featured img{width:116px;height:140px;object-fit:cover;object-position:top;border-radius:10px;background:#303744}.featured-copy{min-width:0}.featured-name{font-size:1.35rem;font-weight:750}.featured-label{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.leaning{font-size:.86rem;color:var(--muted);margin-top:4px}@media(max-width:500px){.featured{gap:12px;padding:12px}.featured img{width:88px;height:112px}}
+.result{border-bottom:1px solid var(--line);padding:14px 0}.result:last-child{border:0}.rank{color:var(--accent);font-weight:800;margin-right:8px}.score{color:var(--muted);font-size:.9rem}.featured{display:flex;gap:18px;align-items:center;margin:18px 0 24px;padding:16px;background:#222833;border:1px solid var(--line);border-radius:14px}.featured img{width:116px;height:140px;object-fit:cover;object-position:top;border-radius:10px;background:#303744}.featured img{width:190px;height:230px}.result-person{display:flex;align-items:center;gap:12px}.result-person img{width:58px;height:68px;object-fit:cover;object-position:top;border-radius:7px;background:#303744;flex:none}.result-person .result-info{min-width:0}.result-person .result-name{font-weight:700}.ideology-summary{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#222833;margin:14px 0}.ideology-summary strong{display:block;color:var(--accent);margin-bottom:5px}@media(max-width:500px){.featured img{width:126px;height:160px}.result-person img{width:48px;height:58px}}.featured-copy{min-width:0}.featured-name{font-size:1.35rem;font-weight:750}.featured-label{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.leaning{font-size:.86rem;color:var(--muted);margin-top:4px}@media(max-width:500px){.featured{gap:12px;padding:12px}.featured img{width:88px;height:112px}}
 .hidden{display:none}.note{font-size:.85rem;color:var(--muted)}@media(max-width:500px){.answers{gap:5px}.answers button{padding:10px 2px}.answers small{font-size:.58rem}.card{padding:16px}}
 </style></head><body><main>
 <div class="eyebrow">Questionnaire idéologique · version exploratoire</div>
@@ -25,6 +25,7 @@ h2{font-size:1.25rem;margin:10px 0}.q{font-size:1.25rem;line-height:1.4;margin:2
 <div class="card"><div class="eyebrow" id="axisname"></div><div class="q" id="question"></div><div class="answers" id="answers"></div>
 <div class="actions"><button class="btn" id="prev" type="button">← Précédent</button><button class="btn primary" id="next" type="button">Suivant →</button></div></div></section>
 <section id="results" class="hidden"><div class="card"><div class="eyebrow">Résultats</div><h2>Ton profil sur 12 axes</h2><p class="note">Chaque barre situe ton profil entre deux pôles. Le pourcentage indique uniquement l’intensité de ton penchant : il reste toujours positif. À 0 %, tu es au milieu ; à 100 %, ton penchant est très marqué.</p><div id="axisresults"></div></div>
+<div class="card"><div class="eyebrow">Synthèse idéologique</div><h2>Ta tendance politique approximative</h2><div id="ideologySummary" class="ideology-summary">Calcul en cours…</div><p class="note">Cette synthèse est une indication construite à partir des penseurs les plus proches, pas une étiquette définitive.</p></div>
 <div class="card"><div class="eyebrow">Ton rapprochement principal</div><h2>Le penseur le plus proche</h2><div id="featuredThinker"></div></div>
 <div class="card"><div class="eyebrow">Proximités théoriques</div><h2>Les penseurs les plus proches de tes réponses</h2><p class="note">Classement calculé par distance entre tes scores et des profils indicatifs. Les courants indiqués sont des repères synthétiques, parfois discutés, et ne résument pas toute l’œuvre d’un auteur.</p><div id="matches"></div><button class="btn primary" id="restartBtn" type="button">Recommencer</button> <button class="btn" id="printBtn" type="button">Imprimer / PDF</button></div></section>
 </main><script>
@@ -53,9 +54,49 @@ function showResults(){
  const s=scores(), ar=document.getElementById('axisresults');ar.innerHTML='';
  axes.forEach((a,i)=>{let v=Math.round(s[i]*100);let leaning=v<50?a[1]:v>50?a[2]:'Aucun pôle dominant';let intensity=Math.round(Math.abs(v-50)*2);let d=document.createElement('div');d.className='axis';d.innerHTML=`<div class="axishead"><span>${a[1]}</span><span>${a[2]}</span></div><div class="track"><div class="fill" style="width:${v}%"></div></div><div class="leaning">${intensity===0?'Profil équilibré entre les deux pôles':`Penchant : <b>${intensity}%</b> — ${leaning}`}</div>`;ar.appendChild(d)});
  let ranking=Object.entries(profiles).map(([name,p])=>{let dist=Math.sqrt(p.reduce((z,v,i)=>z+(v-s[i])**2,0)/p.length);return [name,Math.round((1-dist)*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,15);
+ renderIdeologySummary(ranking);
  renderFeaturedThinker(ranking[0]);
- const m=document.getElementById('matches');m.innerHTML='';ranking.forEach(([n,v],i)=>{let d=document.createElement('div');d.className='result';d.innerHTML=`<span class="rank">#${i+1}</span><b>${n}</b><span class="score"> — ${v}%</span><div class="leaning">${ideologyFor(n)}</div>`;m.appendChild(d)});
+ renderRankingPhotos(ranking);
  window.scrollTo({top:0,behavior:'smooth'});
+}
+async function getThinkerImage(name){
+ for(const lang of ['fr','en']){
+  try{
+   const url='https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name.replaceAll(' ','_'));
+   const response=await fetch(url,{headers:{'accept':'application/json'}});
+   if(response.ok){const candidate=await response.json();if(candidate.thumbnail?.source)return candidate.thumbnail.source;}
+  }catch(e){}
+ }
+ return null;
+}
+function renderIdeologySummary(ranking){
+ const box=document.getElementById('ideologySummary');if(!box)return;
+ const counts={};
+ ranking.slice(0,5).forEach(([name,score])=>{
+  const label=ideologyFor(name);
+  counts[label]=(counts[label]||0)+score;
+ });
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ box.innerHTML='';
+ const strong=document.createElement('strong');strong.textContent=sorted.length?'Tendance la plus représentée':'Profil mixte';box.appendChild(strong);
+ const p=document.createElement('div');p.textContent=sorted.map(([label])=>label).join(' · ')||'Aucune tendance dominante';box.appendChild(p);
+}
+async function renderRankingPhotos(ranking){
+ const m=document.getElementById('matches');m.innerHTML='';
+ for(let i=0;i<ranking.length;i++){
+  const [name,score]=ranking[i];
+  const d=document.createElement('div');d.className='result';
+  const person=document.createElement('div');person.className='result-person';
+  if(i>0){
+   const img=document.createElement('img');img.alt='Portrait de '+name;img.loading='lazy';img.src=await getThinkerImage(name).then(url=>url||'');
+   if(!img.src||img.src.endsWith('/'))img.style.display='none';
+   person.appendChild(img);
+  }
+  const info=document.createElement('div');info.className='result-info';
+  const title=document.createElement('div');title.className='result-name';title.textContent='#'+(i+1)+' '+name+' — '+score+' %';
+  const label=document.createElement('div');label.className='leaning';label.textContent=ideologyFor(name);
+  info.append(title,label);person.appendChild(info);d.appendChild(person);m.appendChild(d);
+ }
 }
 async function renderFeaturedThinker(match){
  const box=document.getElementById('featuredThinker');if(!box)return;
