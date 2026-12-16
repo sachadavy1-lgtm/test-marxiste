@@ -45,7 +45,7 @@ function render(){
 function move(d){if(d===1&&index===questions.length-1){if(answers.some(x=>x===null)){alert('Réponds à toutes les affirmations pour afficher le résultat.');return}showResults();return}index=Math.max(0,Math.min(questions.length-1,index+d));render()}
 function scores(){
  let sums=axes.map(()=>({s:0,n:0}));
- questions.forEach((q,i)=>{let a=answers[i];if(a===null)return;let ax=axes.findIndex(x=>x[0]===q[0]);let polarity=questionPolarity[i];sums[ax].s+=(a-1)/4*polarity;sums[ax].n++});
+ questions.forEach((q,i)=>{let a=answers[i];if(a===null)return;let ax=axes.findIndex(x=>x[0]===q[0]);let polarity=questionPolarity[i];let normalized=(a-1)/4;sums[ax].s+=polarity===1?normalized:1-normalized;sums[ax].n++});
  return sums.map(x=>x.n?x.s/x.n:0.5);
 }
 function showResults(){
