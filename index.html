@@ -546,6 +546,64 @@ main>p{color:#d2c4ac}
 .profile-dialog{background:#eee6d5;color:#29231d}
 .profile-close{background:#594832}
 @media(max-width:700px){main{background:transparent}}
+
+/* Palette définitive — brun profond, aucune surface blanche ou crème */
+:root{
+ --bg:#211812;--paper:#302219;--ink:#e4d5bd;--muted:#b6a184;--line:#59432f;
+ --accent:#c09a60;--accent-soft:#493522;--panel:#2a1e16;
+ --shadow:0 14px 36px rgba(0,0,0,.28)
+}
+html,body{background:#211812!important;color:#e4d5bd!important}
+body:before{opacity:.13;background-image:radial-gradient(#b28b58 .55px,transparent .55px)}
+main:before{color:#a98a60}
+main>p{color:#c6b397}
+.eyebrow,.featured-label{color:#c6a36d}
+.eyebrow:before{background:#c09a60}
+.card,.site-menu,.thinker-card,.ideology-card,.catalog-tools input,.catalog-tools select,
+.profile-dialog,.ideology-summary,#matches .result{
+ background:#302219!important;color:#e4d5bd!important;border-color:#654d35!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.2)
+}
+.card h2,.card b,.axishead,#ideologySummary>div,.result-name,.thinker-card b,.ideology-card b,
+.profile-dialog h2,.profile-dialog h3{color:#e4d5bd!important}
+.card p,.card .note,.axis .leaning,.note,.result .leaning,.thinker-card small,.ideology-card small,
+.profile-dialog p{color:#b6a184!important}
+.axishead{color:#d8c6a8!important}
+.track{background:#59432f!important}
+.fill{background:#c09a60!important}
+.ideology-summary strong,.catalog-group h3,.catalog-count,.ideology-lane-head{color:#c6a36d!important}
+.featured{background:#17110d!important;border-color:#725638!important;color:#eadcc5!important}
+.featured-name{color:#eadcc5!important}
+.featured-copy .score,.featured-copy .leaning,.featured-copy p{color:#c6b397!important}
+.featured img{background:#241910!important;filter:sepia(.25) saturate(.72)}
+#matches .result{background:#38291e!important}
+#matches .result-name{color:#eadcc5!important}
+#matches .leaning{color:#b6a184!important}
+#matches .score{color:#c6a36d!important}
+.btn,.answers button{background:#38291e!important;color:#e4d5bd!important;border-color:#74583a!important}
+.btn:hover,.answers button:hover{border-color:#c09a60!important;color:#e8c78f!important}
+.btn.primary{background:#a77d45!important;border-color:#a77d45!important;color:#1f1711!important}
+.btn.primary:hover{background:#c09a60!important;border-color:#c09a60!important;color:#1f1711!important}
+.answers button.selected{background:#c09a60!important;border-color:#c09a60!important;color:#211812!important}
+.answers button small,.answers button.selected small{color:inherit!important;opacity:.78}
+.site-nav-brand{color:#eadcc5!important}
+.site-nav-brand b{color:#c09a60!important}
+.site-menu button{color:#d4c2a5!important}
+.site-menu button:hover,.site-menu button.active{color:#f0d19a!important;background:#493522!important}
+.catalog-head h2{color:#eadcc5!important}
+.catalog-head p{color:#c6b397!important}
+.thinker-card img,.thinker-card .initials{background:#493522!important}
+.profile-close{background:#a77d45!important;color:#211812!important}
+.profile-top h2{color:#eadcc5!important}
+.profile-axis-track{background:#59432f!important}
+.profile-axis-fill{background:#c09a60!important}
+.compass-plot{background-color:#302219!important;border-color:#806344!important}
+.compass-cross-x,.compass-cross-y{background:rgba(220,190,145,.35)!important}
+.compass-reading{background:#38291e!important;color:#e4d5bd!important;border-color:#c09a60!important}
+@media print{
+ html,body,#pdfPoster{background:#211812!important;color:#eadcc5!important}
+}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
