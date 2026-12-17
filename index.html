@@ -746,6 +746,10 @@ async function getThinkerSummary(name){
 }
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
+ if(name==="Chris Arthur"){
+  try{const response=await fetch("./assets/chris-arthur.jpg.b64");if(response.ok){const encoded=(await response.text()).trim();if(encoded.startsWith("/9j/")){imageCache[name]="data:image/jpeg;base64,"+encoded;return imageCache[name];}}}catch(e){}
+  imageCache[name]=null;return null;
+ }
  // Homonymes ou portrait non confirmé : afficher les initiales plutôt qu’une mauvaise personne.
  if(noPortraits.has(name)){imageCache[name]=null;return null;}
  if(curatedPortraitFiles[name]){
