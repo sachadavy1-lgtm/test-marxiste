@@ -924,6 +924,13 @@ async function wikidataPortrait(name,slug){
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(filename);
  }catch(e){return null}
 }
+// Le catalogue ne conserve que les personnalités disposant d’un portrait explicitement référencé.
+verifiedPortraitUrls["Andre Gunder Frank"]=verifiedPortraitUrls["André Gunder Frank"];
+const portraitedNames=new Set([...Object.keys(verifiedPortraitUrls),...Object.keys(curatedPortraitFiles)]);
+Object.keys(profiles).forEach(name=>{if(!portraitedNames.has(name))delete profiles[name];});
+Object.entries(roleGroups).forEach(([role,names])=>{roleGroups[role]=names.filter(name=>Object.prototype.hasOwnProperty.call(profiles,name));});
+Object.keys(roleByName).forEach(name=>delete roleByName[name]);
+Object.entries(roleGroups).forEach(([role,names])=>names.forEach(name=>{if(!roleByName[name])roleByName[name]=[role];}));
 function normalizePortraitTitle(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 async function commonsExactPortrait(name,slug){
  // Dernier recours : recherche Commons limitée aux fichiers dont le titre contient le nom complet.
