@@ -655,14 +655,26 @@ async function getThinkerSummary(name){
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
  const slug=aliases[name]||name;
- // Ne jamais réutiliser une image issue d'une recherche floue : elle peut représenter un homonyme.
- // On teste séparément les pages française et anglaise, car l'une peut avoir une biographie sans portrait.
+ // Priorité à l'image principale de la page exacte, sans recherche floue par mots-clés.
  for(const lang of ['fr','en']){
   try{
-   const response=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(slug.replaceAll(' ','_')),{headers:{accept:'application/json'}});
-   if(!response.ok)continue;
-   const data=await response.json();
-   if(data.thumbnail?.source){imageCache[name]=data.thumbnail.source;return imageCache[name];}
+   const page=encodeURIComponent(slug.replaceAll(' ','_'));
+   const summary=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+page,{headers:{accept:'application/json'}});
+   if(summary.ok){
+    const data=await summary.json();
+    if(data.thumbnail?.source){imageCache[name]=data.thumbnail.source;return imageCache[name];}
+   }
+  }catch(e){}
+  // L'API pageimages trouve aussi certaines images absentes du résumé REST.
+  try{
+   const api='https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=pageimages&piprop=thumbnail&pithumbsize=500&titles='+encodeURIComponent(slug);
+   const response=await fetch(api,{headers:{accept:'application/json'}});
+   if(response.ok){
+    const data=await response.json();
+    const pages=Object.values(data.query?.pages||{});
+    const image=pages.find(p=>p.thumbnail?.source)?.thumbnail?.source;
+    if(image){imageCache[name]=image;return image;}
+   }
   }catch(e){}
  }
  imageCache[name]=null;
