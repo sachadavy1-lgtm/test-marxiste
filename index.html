@@ -189,7 +189,82 @@ main:before{content:"PRAXIS / VALUES";opacity:.65}
 .profile-top h2{margin:6px 0}.profile-bio{line-height:1.7;color:#565149}.profile-axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin-top:20px}
 .profile-axis{font-size:.75rem}.profile-axis-head{display:flex;justify-content:space-between;gap:8px}.profile-axis-track{height:6px;background:#e4e0d7;border-radius:10px;margin-top:5px;overflow:hidden}.profile-axis-fill{height:100%;background:#34322e;border-radius:10px}.profile-note{font-size:.75rem;color:#77736c;margin-top:18px}
 @media(max-width:700px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.thinker-card{padding:8px;gap:8px}.thinker-card img,.thinker-card .initials{width:48px;height:58px}.thinker-card b{font-size:.78rem}.thinker-card small{font-size:.65rem}.profile-dialog{padding:18px}.profile-top{gap:12px}.profile-top img,.profile-placeholder{width:104px;height:132px}.profile-axes{grid-template-columns:1fr}}
-\n/* Répertoire des idéologies : lignes horizontales façon tableau 12axes */\n.ideology-lane{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);align-items:center;gap:22px;padding:21px 0;border-bottom:1px solid var(--line)}\n.ideology-lane-head{min-width:0}.ideology-count{display:block;color:#a18d6b;font:700 .62rem/1.3 ui-monospace,monospace;letter-spacing:.16em;margin-bottom:8px}.ideology-lane-head h3{margin:0;border:0;padding:0;color:#292824;font:600 1.15rem/1.2 "Avenir Next",Avenir,sans-serif;letter-spacing:-.025em;text-transform:none}.ideology-rail{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:7px 3px 12px;scrollbar-width:thin;scroll-snap-type:x proximity}.ideology-chip{flex:none;scroll-snap-align:start;border:1px solid #e1ddd2;border-radius:999px;background:#fbfaf6;color:#302f2a;padding:11px 16px;font:600 .83rem/1.2 "Avenir Next",Avenir,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}.ideology-chip:hover{background:#292824;color:#f5f2ea;border-color:#292824}.ideology-lane:nth-child(even){background:rgba(255,255,255,.22);margin-inline:-18px;padding-inline:18px}\n@media(max-width:700px){.ideology-lane{grid-template-columns:1fr;gap:9px;padding:17px 0}.ideology-lane-head h3{font-size:1.05rem}.ideology-rail{margin-right:-12px}.ideology-chip{padding:10px 14px;font-size:.78rem}}\n</style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
+\n/* Répertoire des idéologies : lignes horizontales façon tableau 12axes */\n.ideology-lane{display:grid;grid-template-columns:minmax(190px,260px) minmax(0,1fr);align-items:center;gap:22px;padding:21px 0;border-bottom:1px solid var(--line)}\n.ideology-lane-head{min-width:0}.ideology-count{display:block;color:#a18d6b;font:700 .62rem/1.3 ui-monospace,monospace;letter-spacing:.16em;margin-bottom:8px}.ideology-lane-head h3{margin:0;border:0;padding:0;color:#292824;font:600 1.15rem/1.2 "Avenir Next",Avenir,sans-serif;letter-spacing:-.025em;text-transform:none}.ideology-rail{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;padding:7px 3px 12px;scrollbar-width:thin;scroll-snap-type:x proximity}.ideology-chip{flex:none;scroll-snap-align:start;border:1px solid #e1ddd2;border-radius:999px;background:#fbfaf6;color:#302f2a;padding:11px 16px;font:600 .83rem/1.2 "Avenir Next",Avenir,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}.ideology-chip:hover{background:#292824;color:#f5f2ea;border-color:#292824}.ideology-lane:nth-child(even){background:rgba(255,255,255,.22);margin-inline:-18px;padding-inline:18px}\n@media(max-width:700px){.ideology-lane{grid-template-columns:1fr;gap:9px;padding:17px 0}.ideology-lane-head h3{font-size:1.05rem}.ideology-rail{margin-right:-12px}.ideology-chip{padding:10px 14px;font-size:.78rem}}\n
+/* Identité visuelle PRAXIS VALUES — revue critique contemporaine */
+:root{
+ --bg:#e8e9e3;--paper:#f6f5ef;--panel:#f6f5ef;--ink:#202b35;--muted:#66716f;
+ --line:#cbd2cc;--accent:#a34f3e;--accent-soft:#eadbd4;
+ --shadow:0 14px 36px rgba(27,39,43,.07);
+ color-scheme:light;
+}
+body{background:var(--bg);color:var(--ink)}
+body:before{opacity:.13;background-image:linear-gradient(90deg,rgba(64,84,78,.10) 1px,transparent 1px);background-size:42px 42px}
+main{max-width:1140px}
+main:before{content:"THÉORIE / PRAXIS";color:#77827c;opacity:.8}
+h1,h2,.featured-name{font-family:Georgia,"Times New Roman",serif}
+h1{color:#202b35;font-weight:500;letter-spacing:-.055em}
+h2{color:#25343b}
+.eyebrow{color:#9a4939}
+.eyebrow:before{background:#a34f3e;border-radius:1px;transform:rotate(45deg)}
+main>p{border-left:2px solid #a34f3e;color:#596763}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.card:after{display:block;width:34px;height:3px;background:#a34f3e;right:24px}
+.answers button,.btn{background:#eeefe9;border-color:#c5cec7;color:#26353b;border-radius:5px}
+.answers button:hover,.btn:hover{border-color:#a34f3e;color:#a34f3e}
+.answers button.selected{background:#263b40;border-color:#263b40;color:#f6f5ef}
+.answers small{color:#718078}
+.answers button.selected small{color:#d5dfd9}
+.btn.primary{background:#a34f3e;border-color:#a34f3e;color:#fff}
+.btn.primary:hover{background:#873d31;border-color:#873d31;color:#fff}
+.progress{background:#d5ddd6;border-radius:4px}.bar,.fill{background:#a34f3e}
+.track{background:#dce2dc;border-radius:4px}
+.axishead{color:#45534f}
+.result{border-color:#d5dcd5}
+.rank,.featured-label{color:#b46b4f}
+.featured{background:#26383e;border-color:#26383e;border-radius:8px;color:#f5f3eb}
+.featured img{filter:saturate(.82);background:#d6dcd5}
+.featured-label{color:#d7ad85}
+.featured-name{color:#f5f3eb}
+.featured-copy .score,.featured-copy .leaning,.featured-copy p{color:#d0d9d3}
+#matches .result-person img{filter:saturate(.8);border-radius:5px;background:#dce2dc}
+.ideology-summary{border-color:var(--line)}
+.ideology-summary strong{color:#a34f3e}
+.site-nav{border-bottom:1px solid rgba(89,109,102,.25);padding-bottom:12px;margin-bottom:42px}
+.site-nav-brand{font-family:Georgia,"Times New Roman",serif;font-size:1.55rem;letter-spacing:-.045em;color:#26383e}
+.site-nav-brand b{font-weight:700;color:#a34f3e}
+.site-menu-toggle{border:1px solid #c6d0c8;border-radius:6px}
+.site-menu-toggle span{background:#26383e;height:2px}
+.site-menu{background:#f6f5ef;border:1px solid #cbd2cc;border-radius:7px;box-shadow:0 18px 38px rgba(27,39,43,.14)}
+.site-menu button{color:#53615d}
+.site-menu button:hover,.site-menu button.active{color:#a34f3e;background:#eceee8}
+.catalog-head h2{color:#202b35}
+.catalog-head p{color:#63716c}
+.catalog-tools input,.catalog-tools select{background:#f6f5ef;border:1px solid #cbd2cc;border-radius:5px}
+.catalog-group h3{color:#a34f3e}
+.thinker-card,.ideology-card{background:#f6f5ef;border:1px solid #cbd2cc;border-radius:7px}
+.thinker-card:hover,.ideology-card:hover{border-color:#a34f3e;box-shadow:0 7px 18px rgba(27,39,43,.08)}
+.thinker-card img,.thinker-card .initials{border-radius:4px;background:#dfe4dc}
+.profile-modal{background:rgba(22,34,38,.78)}
+.profile-dialog{background:#f6f5ef;color:#202b35;border:1px solid #cbd2cc;border-radius:8px}
+.profile-close{background:#26383e;border-radius:5px}
+.profile-current{color:#a34f3e}
+.profile-axis-track{background:#dce2dc;border-radius:3px}
+.profile-axis-fill{background:#a34f3e;border-radius:3px}
+.profile-note,.note{color:#6b7771}
+.ideology-lane{border-color:#cbd2cc}
+.ideology-count{color:#a34f3e}
+.ideology-lane-head h3{color:#26383e}
+.ideology-chip{background:#f6f5ef;border-color:#cbd2cc;color:#26383e;border-radius:5px}
+.ideology-chip:hover{background:#26383e;border-color:#26383e;color:#f6f5ef}
+.ideology-lane:nth-child(even){background:rgba(255,255,255,.25)}
+::selection{background:#d9b8a8;color:#202b35}
+:focus-visible{outline:3px solid rgba(163,79,62,.45);outline-offset:3px}
+@media(max-width:700px){
+ .site-nav{margin-bottom:30px}
+ .site-nav-brand{font-size:1.4rem}
+ .featured{border-radius:7px}
+}
+</style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 162 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
 <div id="testPage">
