@@ -41,7 +41,7 @@ p{color:#596257}
 .track{height:6px;background:#dce0d6;border-radius:0;overflow:hidden;margin-top:11px}.fill{height:100%;background:var(--accent)}
 .result{border-bottom:1px solid var(--line);padding:17px 0}.result:last-child{border:0}.rank{color:var(--accent);font:700 .85rem ui-monospace,SFMono-Regular,Menlo,monospace;margin-right:10px}.score{color:var(--muted);font-size:.82rem}
 .featured{display:flex;gap:25px;align-items:center;margin:22px 0 8px;padding:22px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
-.featured img{width:205px;height:245px;object-fit:cover;object-position:top;background:#dce0d6;filter:saturate(.72);flex:none}
+.featured img{width:205px;height:245px;object-fit:cover;object-position:top;background:#dce0d6;filter:none;flex:none}
 .featured-copy{min-width:0}.featured-name{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.05;margin:8px 0}
 .featured-label{font:700 .65rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.15em}.leaning{font-size:.84rem;color:var(--muted);margin-top:5px}
 .result-person{display:flex;align-items:center;gap:15px}.result-person img{width:56px;height:68px;object-fit:cover;object-position:top;filter:saturate(.72);background:#dce0d6;flex:none}
@@ -85,7 +85,7 @@ main:before{content:"PRAXIS / VALUES";opacity:.65}
 #matches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0 24px}
 #matches .result{border:1px solid #e7e2d8;border-radius:15px;background:#f5f3ed;padding:13px;margin:0;min-width:0}
 #matches .result-person{gap:12px}
-#matches .result-person img{width:58px;height:68px;border-radius:10px;filter:grayscale(1);background:#e2ded4}
+#matches .result-person img{width:58px;height:68px;border-radius:10px;filter:none;background:#e2ded4}
 #matches .result-name{font-size:.91rem;line-height:1.35;color:#282722}
 #matches .leaning{font-size:.73rem;line-height:1.4;color:#817a6f}
 #matches .score{font-weight:700;color:#7a6848}
@@ -776,7 +776,7 @@ const bioFallback={
  "Bruno Astarian":"Théoricien marxiste associé à la communisation, auteur d'analyses sur les luttes, le travail et les rapports sociaux capitalistes.",
  "Roland Simon":"Théoricien communiste français, associé à la revue Théorie communiste et aux débats sur la communisation."
 };
-const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs","André Gunder Frank":"Andre Gunder Frank","Michael Lebowitz":"Michael A. Lebowitz","Vânia Bambirra":"Vania Bambirra","Neil Smith":"Neil Smith (geographer)","David McLellan":"David McLellan (political scientist)","Kevin Anderson":"Kevin B. Anderson","Chris Arthur":"Christopher John Arthur","Paul Mattick":"Paul Mattick (economist)","Ernst Lohoff":"Ernst Lohoff","Norbert Trenkle":"Norbert Trenkle","Jan Appel":"Jan Appel","Grandizo Munis":"Grandizo Munis","Norman Geras":"Norman Geras"};
+const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs","André Gunder Frank":"Andre Gunder Frank","Michael Lebowitz":"Michael A. Lebowitz","Vânia Bambirra":"Vania Bambirra","Neil Smith":"Neil Smith (geographer)","David McLellan":"David McLellan (political scientist)","Kevin Anderson":"Kevin B. Anderson","Chris Arthur":"Christopher John Arthur","Paul Mattick":"Paul Mattick (economist)","Ernst Lohoff":"Ernst Lohoff","Norbert Trenkle":"Norbert Trenkle","Jan Appel":"Jan Appel (communist)","Grandizo Munis":"Grandizo Munis","Norman Geras":"Norman Geras","Patrick Murray":"Patrick Murray (philosopher)","Paul Mattick Jr.":"Paul Mattick Jr.","C. L. R. James":"C. L. R. James","John Bellamy Foster":"John Bellamy Foster","Robert Kurz":"Robert Kurz (philosopher)","Moishe Postone":"Moishe Postone","Alfred Sohn-Rethel":"Alfred Sohn-Rethel","Ernest Mandel":"Ernest Mandel","Amílcar Cabral":"Amilcar Cabral","Ruy Mauro Marini":"Ruy Mauro Marini","Walter Rodney":"Walter Rodney","Sylvia Pankhurst":"Sylvia Pankhurst","Grace Lee Boggs":"Grace Lee Boggs","Henri Simon":"Henri Simon (Socialisme ou Barbarie)"};
 const noPortraits=new Set();
 const summaryCache={},imageCache={};
 // Portraits dont l’identité a été vérifiée sur les pages biographiques correspondantes.
@@ -913,7 +913,8 @@ async function wikidataPortrait(name,slug){
    return labels.some(label=>wanted.has(label));
   });
   const contextual=exact.filter(item=>/philosoph|economist|sociolog|historian|politician|activist|writer|theorist|professor|Marxist|revolutionar|journalist|geographer|feminist|political scientist/i.test(item.description||''));
-  const candidate=contextual.length===1?contextual[0]:(exact.length===1?exact[0]:null);
+  // Ne jamais prendre un homonyme uniquement parce que son nom est identique.
+  const candidate=contextual.length===1?contextual[0]:null;
   if(!candidate)return null;
   const er=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=claims&format=json&origin=*',{headers:{accept:'application/json'}});
   if(!er.ok)return null;
@@ -955,20 +956,7 @@ async function getThinkerImage(name){
  }
  const wikidataImage=await wikidataPortrait(name,slug);
  if(wikidataImage){imageCache[name]=wikidataImage;return imageCache[name];}
- // Dernier recours demandé : portrait d'illustration trouvé dans les fichiers Commons.
- // Il peut être approximatif ; les sources exactes ci-dessus restent prioritaires.
- try{
-  const terms=[name+' portrait',slug+' portrait'];
-  for(const term of terms){
-   const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(term)+'&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*';
-   const response=await fetch(api,{headers:{accept:'application/json'}});
-   if(!response.ok)continue;
-   const pages=Object.values((await response.json()).query?.pages||{});
-   const candidate=pages.find(p=>p.imageinfo?.[0]?.thumburl||p.imageinfo?.[0]?.url);
-   const image=candidate?.imageinfo?.[0]?.thumburl||candidate?.imageinfo?.[0]?.url;
-   if(image){imageCache[name]=image;return image;}
-  }
- }catch(e){}
+ // Pas de recherche floue Commons : elle associait parfois des homonymes au mauvais penseur.
  imageCache[name]=null;
  return null;
 }
