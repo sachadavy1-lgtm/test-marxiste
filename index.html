@@ -559,8 +559,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.head.appendChild(exportStyle);
   poster.style.display='flex';poster.style.position='fixed';poster.style.left='-10000px';poster.style.top='0';poster.style.zIndex='-1';
   await new Promise(resolve=>setTimeout(resolve,300));
-  const worker=window.html2pdf().set({margin:0,filename:'Praxis-Values-resultat.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#292929',width:794,windowWidth:794},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}});
-  const blob=await worker.from(poster).outputPdf('blob');
+  poster.style.width='210mm';poster.style.height='297mm';poster.style.boxSizing='border-box';poster.style.overflow='hidden';
+  const canvas=await window.html2canvas(poster,{scale:2,useCORS:true,backgroundColor:'#292929',width:794,height:1123,windowWidth:794,windowHeight:1123,scrollX:0,scrollY:0});
+  const JsPDF=window.jspdf?.jsPDF||window.jsPDF;
+  if(!JsPDF)throw new Error('Moteur PDF indisponible');
+  const pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+  pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,210,297,undefined,'FAST');
+  const blob=pdf.output('blob');
   const file=new File([blob],'Praxis-Values-resultat.pdf',{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Mon résultat Praxis Values'});}
   else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Praxis-Values-resultat.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
