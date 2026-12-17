@@ -345,6 +345,36 @@ main>p{border-left:2px solid #c99a4e;color:#d9c4a4}
 a{color:#e8b85c}
 #pdfPoster{background:#3b0806!important;color:#f6e8cd!important}
 @media(max-width:700px){.site-nav{margin-bottom:32px}.site-nav-brand{font-size:1.45rem}.featured,.card{border-radius:3px}body:before{background-size:40px 40px}}
+
+/* Résultats — scores centrés et hiérarchie visuelle renforcée */
+#axisresults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+#axisresults .axis{margin:0;padding:19px 0 20px;border-bottom:1px solid #e9e5dc;min-width:0}
+#axisresults .axis:nth-last-child(-n+2){border-bottom:0}
+#axisresults .axis-topline{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#axisresults .axis-index{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#eeece5;color:#8a806d;font:700 .62rem ui-monospace,monospace}
+#axisresults .axis-title{font-size:.95rem;font-weight:700;letter-spacing:-.02em;color:#302f2b;flex:1}
+#axisresults .axis-percent{font:700 1.65rem/.95 "Avenir Next",Avenir,sans-serif;letter-spacing:-.06em;color:#292824;font-variant-numeric:tabular-nums}
+#axisresults .axis-percent small{font-size:.72rem;letter-spacing:0;margin-left:2px;color:#8a806d}
+#axisresults .axishead{display:flex;justify-content:space-between;gap:12px;font-size:.68rem;line-height:1.35;color:#858075}
+#axisresults .axishead span{width:50%;max-width:none!important}
+#axisresults .axishead span:last-child{text-align:right}
+#axisresults .track{height:9px;position:relative;margin:9px 0 10px;background:#e9e6de;border-radius:20px;overflow:hidden}
+#axisresults .track-mid{position:absolute;z-index:2;left:50%;top:0;bottom:0;width:2px;background:#c9c2b4;transform:translateX(-1px)}
+#axisresults .fill{position:absolute;top:0;bottom:0;background:#b49a70;border-radius:20px}
+#axisresults .axis-left .fill{background:#9a8061}
+#axisresults .axis-right .fill{background:#536d60}
+#axisresults .axis-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:17px}
+#axisresults .axis-direction{font-size:.73rem;color:#615d54;line-height:1.35}
+#axisresults .axis-strength{font:700 .56rem ui-monospace,monospace;letter-spacing:.11em;color:#a09683;white-space:nowrap}
+@media(max-width:700px){
+ #axisresults{grid-template-columns:1fr;gap:0}
+ #axisresults .axis{padding:17px 0}
+ #axisresults .axis:nth-last-child(2){border-bottom:1px solid #e9e5dc}
+ #axisresults .axis-topline{margin-bottom:10px}
+ #axisresults .axis-percent{font-size:1.55rem}
+}
+@media print{#axisresults{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
@@ -357,7 +387,7 @@ a{color:#e8b85c}
 <section id="quiz" class="hidden"><div class="top"><span id="counter"></span><span id="percent"></span></div><div class="progress"><div class="bar" id="bar"></div></div>
 <div class="card"><div class="eyebrow" id="axisname"></div><div class="q" id="question"></div><div class="answers" id="answers"></div>
 <div class="actions"><button class="btn" id="prev" type="button">← Précédent</button><span class="note">Choisis une réponse pour passer automatiquement à la suite.</span></div></div></section>
-<section id="results" class="hidden"><div class="card"><div class="eyebrow">Résultats</div><h2>Ton profil sur 12 axes</h2><p class="note">Chaque barre situe ton profil entre deux pôles. Le pourcentage indique uniquement l’intensité de ton penchant : il reste toujours positif. À 0 %, tu es au milieu ; à 100 %, ton penchant est très marqué.</p><div id="axisresults"></div></div>
+<section id="results" class="hidden"><div class="card"><div class="eyebrow">Résultats</div><h2>Ton profil sur 12 axes</h2><p class="note">Chaque axe oppose deux pôles. La barre part du centre vers le pôle qui te correspond : 0 % indique un équilibre, 100 % un penchant très marqué.</p><div id="axisresults"></div></div>
 <div class="card"><div class="eyebrow">Synthèse idéologique</div><h2>Ta tendance politique approximative</h2><div id="ideologySummary" class="ideology-summary">Calcul en cours…</div><p class="note">Cette synthèse est une indication construite à partir des penseurs les plus proches, pas une étiquette définitive.</p></div>
 <div class="card"><div class="eyebrow">Ton rapprochement principal</div><h2>Le penseur le plus proche</h2><div id="featuredThinker"></div></div>
 <div class="card"><div class="eyebrow">Proximités théoriques</div><h2>Les penseurs les plus proches de tes réponses</h2><p class="note">Classement calculé par distance entre tes scores et des profils théoriques estimés. Un score élevé signifie une ressemblance sur les axes retenus, pas un accord global. Les auteurs sont parfois difficiles à classer et leurs positions ont évolué selon les périodes.</p><div id="matches"></div><button class="btn primary" id="restartBtn" type="button">Recommencer</button> <button class="btn primary" id="printBtn" type="button">Partager en PDF ↗</button></div><div id="pdfPoster" class="pdf-poster" aria-hidden="true"></div></section>
@@ -511,7 +541,7 @@ function scores(){
 function showResults(){
  document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
  const s=scores(), ar=document.getElementById('axisresults');ar.innerHTML='';
- axes.forEach((a,i)=>{let v=Math.round(s[i]*100);let leaning=v<50?a[1]:v>50?a[2]:'Aucun pôle dominant';let intensity=Math.round(Math.abs(v-50)*2);let d=document.createElement('div');d.className='axis';d.innerHTML=`<div class="axishead"><span>${a[1]}</span><span>${a[2]}</span></div><div class="track"><div class="fill" style="width:${v}%"></div></div><div class="leaning">${intensity===0?'Profil équilibré entre les deux pôles':`Penchant : <b>${intensity}%</b> — ${leaning}`}</div>`;ar.appendChild(d)});
+ axes.forEach((a,i)=>{let v=Math.round(s[i]*100);let leaning=v<50?a[1]:v>50?a[2]:'Équilibre';let intensity=Math.round(Math.abs(v-50)*2);let side=v<50?'left':v>50?'right':'neutral';let d=document.createElement('div');d.className='axis axis-'+side;d.innerHTML=`<div class="axis-topline"><span class="axis-index">${String(i+1).padStart(2,'0')}</span><span class="axis-title">${a[0]}</span><span class="axis-percent">${intensity}<small>%</small></span></div><div class="axishead"><span>${a[1]}</span><span>${a[2]}</span></div><div class="track"><span class="track-mid"></span><div class="fill" style="width:${intensity/2}%;${side==='left'?'right:50%;':'left:50%;'}"></div></div><div class="axis-foot"><span class="axis-direction">${intensity===0?'Aucun pôle dominant':leaning}</span><span class="axis-strength">${intensity===0?'CENTRÉ':intensity<35?'LÉGER':intensity<70?'MARQUÉ':'TRÈS MARQUÉ'}</span></div>`;ar.appendChild(d)});
  let ranking=Object.entries(profiles).map(([name,p])=>{let dist=Math.sqrt(p.reduce((z,v,i)=>z+(v-s[i])**2,0)/p.length);return [name,Math.round((1-dist)*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,20);
  renderIdeologySummary(ranking);renderFeaturedThinker(ranking[0]);renderRankingPhotos(ranking);renderPdfPoster(s,ranking);
  window.scrollTo({top:0,behavior:'smooth'});
