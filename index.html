@@ -385,6 +385,40 @@ a{color:#e8b85c}
 #axisresults .axis-foot{display:flex;justify-content:flex-start;min-height:18px}
 #axisresults .axis-direction{font-size:.76rem;font-weight:600;color:#625d53}
 
+
+/* Palette des résultats — charbon, olive sourde et cuivre */
+#results{--res-bg:#292c27;--res-panel:#333830;--res-panel-soft:#3b4037;--res-line:#4b5046;--res-ink:#eee9dc;--res-muted:#b1b2a4;--res-copper:#c18a65;--res-olive:#84927a}
+#results>.card{background:var(--res-bg);border-color:var(--res-line);color:var(--res-ink);box-shadow:0 12px 30px rgba(20,22,18,.12)}
+#results>.card h2{color:var(--res-ink)}
+#results>.card p,#results .note{color:var(--res-muted)}
+#results .eyebrow{color:var(--res-copper)}
+#results .eyebrow:before{background:var(--res-copper)}
+#axisresults .axis{border-color:var(--res-line)}
+#axisresults .axis-index{background:#41463d;color:#c5a17e}
+#axisresults .axis-title,#axisresults .axis-percent{color:var(--res-ink)}
+#axisresults .axis-percent small{color:#b4a58c}
+#axisresults .track{background:#4b5046}
+#axisresults .fill{background:#a77b5c}
+#axisresults .axis-left .fill{background:#b18a69}
+#axisresults .axis-neutral .fill{background:#9b9b8a}
+#axisresults .axis-foot .axis-direction{color:#c3bcae}
+#results .ideology-summary{background:#3a4037;border-color:#50584a}
+#results .ideology-summary strong{color:#c9a47e}
+#results #ideologySummary>div{color:#f0eadc}
+#results #matches .result{background:var(--res-panel);border-color:var(--res-line)}
+#results #matches .result-name{color:var(--res-ink)}
+#results #matches .leaning{color:var(--res-muted)}
+#results #matches .score{color:#d2ae80}
+#results #matches .result-person img{background:#45483f}
+#results #restartBtn,#results #printBtn{background:#41483d;border-color:#59634f;color:#eee9dc}
+#results #restartBtn:hover,#results #printBtn:hover{background:#59634f;border-color:#77836b;color:#fff}
+#results .featured{border-color:#565b4e;background:#242722}
+#results .featured-label{color:#c9a47e}
+@media(max-width:700px){
+ #results>.card{background:var(--res-bg)}
+ #results #matches .result{background:var(--res-panel)}
+}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
