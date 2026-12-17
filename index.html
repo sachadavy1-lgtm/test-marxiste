@@ -630,6 +630,15 @@ const bioFallback={
 };
 const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs"};
 const summaryCache={},imageCache={};
+// Portraits vérifiés manuellement sur Wikimedia Commons : nom du fichier et personne représentée contrôlés.
+const curatedPortraitFiles={
+ "Otto Rühle":"Otto Rühle 1.jpg",
+ "Evgueni Pachoukanis":"Евгений Пашуканис.jpg",
+ "Gavril Myasnikov":"Gavril Myasnikov (Portrait).jpg",
+ "Herman Gorter":"Herman Gorter 1926.jpg",
+ "Isaak Roubine":"Isaak Illich Rubin in 1910 (cropped).jpg",
+ "Amadeo Bordiga":"Onorato Damen, 1925.jpg"
+};
 function thinkerPlaceholder(name){
  const span=document.createElement('span');span.className='initials';
  span.textContent=name.split(/\\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
@@ -654,6 +663,10 @@ async function getThinkerSummary(name){
 }
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
+ if(curatedPortraitFiles[name]){
+  const url='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(curatedPortraitFiles[name]);
+  imageCache[name]=url;return url;
+ }
  const slug=aliases[name]||name;
  // Priorité à l'image principale de la page exacte, sans recherche floue par mots-clés.
  for(const lang of ['fr','en']){
