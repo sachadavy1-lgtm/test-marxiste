@@ -628,7 +628,8 @@ const bioFallback={
  "Bruno Astarian":"Théoricien marxiste associé à la communisation, auteur d'analyses sur les luttes, le travail et les rapports sociaux capitalistes.",
  "Roland Simon":"Théoricien communiste français, associé à la revue Théorie communiste et aux débats sur la communisation."
 };
-const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs"};
+const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs","André Gunder Frank":"Andre Gunder Frank","Michael Lebowitz":"Michael A. Lebowitz","Vânia Bambirra":"Vania Bambirra","Neil Smith":"Neil Smith (geographer)","David McLellan":"David McLellan (political scientist)","Kevin Anderson":"Kevin B. Anderson","Chris Arthur":"Christopher John Arthur"};
+const noPortraits=new Set(["Chris Arthur","Patrick Murray"]);
 const summaryCache={},imageCache={};
 // Portraits vérifiés manuellement sur Wikimedia Commons : nom du fichier et personne représentée contrôlés.
 const curatedPortraitFiles={
@@ -745,6 +746,8 @@ async function getThinkerSummary(name){
 }
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
+ // Homonymes ou portrait non confirmé : afficher les initiales plutôt qu’une mauvaise personne.
+ if(noPortraits.has(name)){imageCache[name]=null;return null;}
  if(curatedPortraitFiles[name]){
   const url='https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(curatedPortraitFiles[name]);
   imageCache[name]=url;return url;
