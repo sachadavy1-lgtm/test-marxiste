@@ -361,16 +361,7 @@ function renderPdfPoster(s,ranking){
  const foot=document.createElement('footer');foot.className='pdf-foot';foot.innerHTML='<span>PRAXIS VALUES · TEST MARXISTE</span><span>RAPPROCHEMENTS INDICATIFS · NON SCIENTIFIQUES</span>';poster.appendChild(foot);
  getThinkerImage(top[0]).then(url=>{if(url){const ph=hero.querySelector('.pdf-photo-placeholder');const img=document.createElement('img');img.src=url;img.alt='Portrait de '+top[0];ph.replaceWith(img)}});
 }
-async function getThinkerImage(name){
- for(const lang of ['fr','en']){
-  try{
-   const url='https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(name.replaceAll(' ','_'));
-   const response=await fetch(url,{headers:{'accept':'application/json'}});
-   if(response.ok){const candidate=await response.json();if(candidate.thumbnail?.source)return candidate.thumbnail.source;}
-  }catch(e){}
- }
- return null;
-}
+// Le chargeur d’images unique, avec alias et portraits vérifiés, est défini plus bas.
 function renderIdeologySummary(ranking){
  const box=document.getElementById('ideologySummary');if(!box)return;
  const counts={};
@@ -608,7 +599,8 @@ const roleGroups={
  "Militant·es & révolutionnaires":["Bakounine","Fidel Castro","Che Guevara","Amadeo Bordiga","Onorato Damen","Herman Gorter","Otto Rühle","Jan Appel","Sylvia Pankhurst","Marc Chirik","Grandizo Munis","Gavril Myasnikov","Alexander Shliapnikov","Clara Zetkin","August Bebel","Wilhelm Liebknecht","Jacques Duclos","Henri Alleg","Grace Lee Boggs","George Padmore","Walter Rodney","Claudia Jones","Paul Lafargue"],
  "Féministes & théoricien·nes du genre":["Alexandra Kollontaï","Clara Zetkin","Angela Davis","Silvia Federici","Roswitha Scholz","Christine Delphy","Lise Vogel","Maria Mies","Claudia Jones","Grace Lee Boggs"]
 };
-const roleByName={};Object.entries(roleGroups).forEach(([role,names])=>names.forEach(n=>(roleByName[n]??=[]).push(role)));
+// Une seule catégorie principale par personne : la première catégorie définie dans roleGroups fait foi.
+const roleByName={};Object.entries(roleGroups).forEach(([role,names])=>names.forEach(n=>{if(!roleByName[n])roleByName[n]=[role]}));
 const bioFallback={
  "Robert Kurz":"Philosophe et essayiste allemand, figure majeure de la critique de la valeur. Cofondateur de Krisis, il analyse le capitalisme comme une société dominée par les catégories de marchandise, de travail abstrait et de valeur.",
  "Roswitha Scholz":"Théoricienne féministe allemande associée à Exit!, elle développe la théorie de la dissociation-valeur, qui articule critique de l’économie politique et critique du patriarcat.",
@@ -731,9 +723,13 @@ function thinkerPlaceholder(name){
 const photoObserver=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){
   const img=entry.target;photoObserver.unobserve(img);const name=img.dataset.thinker;
-  getThinkerImage(name).then(url=>{if(url){img.src=url;img.classList.add('loaded')}else{img.replaceWith(thinkerPlaceholder(name))}});
+  getThinkerImage(name).then(url=>{
+   if(!img.isConnected)return;
+   if(url){img.onload=()=>img.classList.add('loaded');img.onerror=()=>img.replaceWith(thinkerPlaceholder(name));img.src=url}
+   else img.replaceWith(thinkerPlaceholder(name));
+  }).catch(()=>{if(img.isConnected)img.replaceWith(thinkerPlaceholder(name))});
  }
-}),{rootMargin:'180px'}):null;
+}),{rootMargin:'500px 0px'}):null;
 async function getThinkerSummary(name){
  if(summaryCache[name])return summaryCache[name];
  const slug=aliases[name]||name;
@@ -788,7 +784,7 @@ function buildPeopleCatalog(){
  const query=(document.getElementById('peopleSearch')?.value||'').trim().toLocaleLowerCase('fr'),role=document.getElementById('peopleRole')?.value||'';
  const names=Object.keys(profiles).filter(n=>(!query||(n+' '+ideologyFor(n)+' '+roleFor(n)).toLocaleLowerCase('fr').includes(query))&&(!role||roleFor(n).split(' · ').includes(role))).sort((a,b)=>a.localeCompare(b,'fr'));
  const groups={};names.forEach(n=>roleFor(n).split(' · ').forEach(r=>{if(role&&r!==role)return;(groups[r]??=[]).push(n)}));
- Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([group,items])=>{const section=document.createElement('section');section.className='catalog-group';const h=document.createElement('h3');h.textContent=group+' · '+items.length;section.appendChild(h);const grid=document.createElement('div');grid.className='catalog-grid';items.forEach(n=>{const btn=document.createElement('button');btn.className='thinker-card';btn.type='button';btn.addEventListener('click',()=>openThinkerProfile(n));const img=document.createElement('img');img.alt='Portrait de '+n;img.loading='lazy';img.dataset.thinker=n;img.style.display='block';const pic=document.createElement('span');pic.className='initials';pic.textContent=n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();img.onerror=()=>img.replaceWith(pic);btn.appendChild(img);const copy=document.createElement('span');copy.innerHTML='<b></b><small></small>';copy.querySelector('b').textContent=n;copy.querySelector('small').textContent=ideologyFor(n);btn.appendChild(copy);grid.appendChild(btn);if(photoObserver)photoObserver.observe(img);else getThinkerImage(n).then(url=>{if(url)img.src=url;else img.replaceWith(thinkerPlaceholder(n))})});section.appendChild(grid);host.appendChild(section)});
+ Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([group,items])=>{const section=document.createElement('section');section.className='catalog-group';const h=document.createElement('h3');h.textContent=group+' · '+items.length;section.appendChild(h);const grid=document.createElement('div');grid.className='catalog-grid';items.forEach(n=>{const btn=document.createElement('button');btn.className='thinker-card';btn.type='button';btn.addEventListener('click',()=>openThinkerProfile(n));const img=document.createElement('img');img.alt='Portrait de '+n;img.loading='lazy';img.dataset.thinker=n;img.style.display='block';const pic=document.createElement('span');pic.className='initials';pic.textContent=n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();img.onerror=()=>img.replaceWith(pic);btn.appendChild(img);const copy=document.createElement('span');copy.innerHTML='<b></b><small></small>';copy.querySelector('b').textContent=n;copy.querySelector('small').textContent=ideologyFor(n);btn.appendChild(copy);grid.appendChild(btn)});section.appendChild(grid);host.appendChild(section);section.querySelectorAll('img[data-thinker]').forEach(img=>{if(photoObserver)photoObserver.observe(img);else getThinkerImage(img.dataset.thinker).then(url=>{if(url){img.onerror=()=>img.replaceWith(thinkerPlaceholder(img.dataset.thinker));img.src=url}else img.replaceWith(thinkerPlaceholder(img.dataset.thinker))}).catch(()=>img.replaceWith(thinkerPlaceholder(img.dataset.thinker)))})});
  if(!names.length)host.innerHTML='<div class="catalog-empty">Aucune personnalité ne correspond à cette recherche.</div>';
 }
 function buildIdeologyCatalog(){
