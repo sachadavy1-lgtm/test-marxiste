@@ -510,7 +510,64 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.getElementById('startBtn').addEventListener('click',start);
  document.getElementById('prev').addEventListener('click',()=>move(-1));
  document.getElementById('restartBtn').addEventListener('click',restart);
- document.getElementById('printBtn').addEventListener('click',()=>window.print());
+ document.getElementById('printBtn').addEventListener('click',async()=>{
+ const btn=document.getElementById('printBtn'),poster=document.getElementById('pdfPoster');
+ const original=btn.textContent;btn.disabled=true;btn.textContent='Préparation du PDF…';
+ try{
+  if(!window.html2pdf){
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+    script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
+   });
+  }
+  const exportStyle=document.createElement('style');
+  exportStyle.textContent=`
+   #pdfPoster{display:flex!important;flex-direction:column;gap:4mm;width:210mm;height:297mm;padding:10mm 12mm 8mm;background:#292929;color:#f2efe7;overflow:hidden;font-family:Arial,sans-serif;box-sizing:border-box}
+   #pdfPoster *{box-sizing:border-box}
+   #pdfPoster .pdf-brand{display:flex;align-items:center;gap:2mm;font-size:21pt;letter-spacing:-.06em;font-weight:400}
+   #pdfPoster .pdf-brand b{font-weight:800}#pdfPoster .pdf-brand span{height:1px;background:#777;flex:1;margin:0 3mm}#pdfPoster .pdf-brand small{font-size:9pt;letter-spacing:.18em;font-weight:700}
+   #pdfPoster .pdf-kicker{font-size:7pt;letter-spacing:.2em;color:#c9c4b8;margin-top:5mm}
+   #pdfPoster .pdf-head h2{font-size:25pt;line-height:1.05;margin:1.5mm 0 2mm;color:#f2efe7}
+   #pdfPoster .pdf-main-grid{display:grid;grid-template-columns:42% 58%;gap:4mm;min-height:91mm}
+   #pdfPoster .pdf-portrait{height:100%;border-radius:7mm;overflow:hidden;background:#202020;display:flex;flex-direction:column;border:1px solid #444}
+   #pdfPoster .pdf-portrait img,#pdfPoster .pdf-photo-placeholder{width:100%;height:59mm;object-fit:cover;object-position:top;background:#444}
+   #pdfPoster .pdf-photo-placeholder{display:flex;align-items:center;justify-content:center;font-size:30pt;color:#999}
+   #pdfPoster .pdf-hero-copy{padding:4mm;display:flex;flex-direction:column;gap:1.5mm}
+   #pdfPoster .pdf-score{font-size:28pt;line-height:1;font-weight:800}
+   #pdfPoster .pdf-hero-copy small{font-size:7pt;letter-spacing:.16em;font-weight:700}
+   #pdfPoster .pdf-name{font-size:16pt;line-height:1.1}#pdfPoster .pdf-sub{font-size:8pt;color:#c5c1b9}
+   #pdfPoster .pdf-axes,#pdfPoster .pdf-people,#pdfPoster .pdf-spectra{border:1px solid #454545;border-radius:6mm;background:#222;padding:4mm}
+   #pdfPoster .pdf-axes h3,#pdfPoster .pdf-people h3,#pdfPoster .pdf-spectra h3{font-size:9pt;letter-spacing:.18em;margin:0 0 3mm;color:#dedbd4}
+   #pdfPoster .pdf-axis-row{display:grid;grid-template-columns:1fr 21mm 10mm;align-items:center;gap:2mm;margin:0 0 2.2mm;font-size:7pt;line-height:1.1}
+   #pdfPoster .pdf-axis-row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e8e5de}
+   #pdfPoster .pdf-axis-row i{height:2mm;background:#4b4b4b;border-radius:4mm;overflow:hidden}#pdfPoster .pdf-axis-row em{display:block;height:100%;background:#c9a96f;border-radius:4mm}
+   #pdfPoster .pdf-axis-row b{font-size:7pt;text-align:right}
+   #pdfPoster .pdf-lower{display:grid;grid-template-columns:42% 58%;gap:4mm;min-height:65mm}
+   #pdfPoster .pdf-person{display:grid;grid-template-columns:7mm 1fr 10mm;gap:2mm;align-items:center;padding:2.5mm 0;border-bottom:1px solid #444;font-size:8pt}
+   #pdfPoster .pdf-person:last-child{border:0}#pdfPoster .pdf-person-rank{color:#c4aa7b;font-size:7pt}#pdfPoster .pdf-person b{text-align:right}
+   #pdfPoster .pdf-spectrum-content{display:grid;grid-template-columns:37mm 1fr;gap:4mm;align-items:center}
+   #pdfPoster .pdf-donut{width:36mm;height:36mm;border-radius:50%;display:grid;place-items:center;position:relative}
+   #pdfPoster .pdf-donut:before{content:"";position:absolute;inset:5mm;background:#222;border-radius:50%}
+   #pdfPoster .pdf-donut>div{z-index:1;display:flex;flex-direction:column;align-items:center;gap:1mm}
+   #pdfPoster .pdf-donut b{font-size:18pt;line-height:1}#pdfPoster .pdf-donut small{font-size:5.5pt;letter-spacing:.1em}
+   #pdfPoster .pdf-spectrum-row{display:grid;grid-template-columns:1fr 10mm;gap:2mm;align-items:center;font-size:7pt;margin:0 0 2.3mm}
+   #pdfPoster .pdf-spectrum-row span{display:flex;align-items:center;gap:2mm}#pdfPoster .pdf-spectrum-row i{width:2.2mm;height:2.2mm;border-radius:1mm;flex:none}
+   #pdfPoster .pdf-spectrum-row b{text-align:right}
+   #pdfPoster .pdf-foot{margin-top:auto;border-top:1px solid #555;padding-top:3mm;display:flex;justify-content:space-between;font-size:6pt;letter-spacing:.13em;color:#c6c1b7}
+  `;
+  document.head.appendChild(exportStyle);
+  poster.style.display='flex';poster.style.position='fixed';poster.style.left='-10000px';poster.style.top='0';poster.style.zIndex='-1';
+  await new Promise(resolve=>setTimeout(resolve,300));
+  const worker=window.html2pdf().set({margin:0,filename:'Praxis-Values-resultat.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#292929',width:794,windowWidth:794},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}});
+  const blob=await worker.from(poster).outputPdf('blob');
+  const file=new File([blob],'Praxis-Values-resultat.pdf',{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Mon résultat Praxis Values'});}
+  else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Praxis-Values-resultat.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
+  exportStyle.remove();poster.removeAttribute('style');
+ }catch(e){console.error(e);alert('La création du PDF a échoué. Vérifie ta connexion puis réessaie.');}
+ finally{btn.disabled=false;btn.textContent=original;}
+});
  document.getElementById('resumeBtn').addEventListener('click',resume);
  document.getElementById('clearProgressBtn').addEventListener('click',()=>{if(confirm('Effacer toutes tes réponses sauvegardées ?'))clearProgress()});
  if(loadProgress()){document.getElementById('resumeBtn').classList.remove('hidden');document.getElementById('clearProgressBtn').classList.remove('hidden');document.getElementById('saveStatus').textContent='Une progression sauvegardée a été trouvée sur cet appareil.';}
