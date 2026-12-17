@@ -517,6 +517,35 @@ main:before{color:#82745d}
  .pdf-foot{border-color:#76674e!important;color:#d0c3aa!important}
 }
 
+
+/* Inversion Hegel — fond brun profond, surfaces en papier clair */
+:root{
+ --bg:#30271f;--paper:#eee6d5;--ink:#29231d;--muted:#c0b29b;--line:#665541;
+ --accent:#c0a06c;--accent-soft:#554431;--panel:#3a3025;
+ --shadow:0 14px 36px rgba(0,0,0,.2)
+}
+body{background:var(--bg)!important;color:#eee6d5}
+body:before{opacity:.16;background-image:radial-gradient(#b29a73 .55px,transparent .55px)}
+main:before{color:#b9a17a}
+main>p{color:#d2c4ac}
+.eyebrow{color:#d0b27b}
+.eyebrow:before{background:#c0a06c}
+.card{background:#eee6d5;border-color:#8c7657;color:#29231d;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+.card h2,.card b{color:#29231d}
+.card p,.card .note{color:#6e604c}
+.site-nav-brand{color:#f0e7d5}
+.site-nav-brand b{color:#c0a06c}
+.site-menu{background:#eee6d5;border-color:#8c7657}
+.site-menu button{color:#62513c}
+.site-menu button:hover,.site-menu button.active{color:#382b1e;background:#e2d5bf}
+.catalog-head h2{color:#f0e7d5}
+.catalog-head p{color:#d2c4ac}
+.catalog-tools input,.catalog-tools select{background:#eee6d5;color:#29231d;border-color:#8c7657}
+.catalog-group h3{color:#d0b27b}
+.thinker-card,.ideology-card{background:#eee6d5;border-color:#8c7657;color:#29231d}
+.profile-dialog{background:#eee6d5;color:#29231d}
+.profile-close{background:#594832}
+@media(max-width:700px){main{background:transparent}}
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
