@@ -467,6 +467,56 @@ a{color:#e8b85c}
 .compass-reading{border-left:2px solid #c3a978;padding:10px 13px;background:#34332d;color:#e8e1d3;font-size:.9rem;margin:14px 0}
 .compass-reading strong{color:#d6bd8b}
 @media(max-width:700px){.compass-vertical-labels,.compass-xlabels{font-size:.58rem}.compass-plot{width:100%}}
+
+/* Palette Hegel — fourrure sombre, velours brun et lumière de vieux papier */
+:root{
+ --bg:#ded8c9;--paper:#f0eadc;--ink:#29271f;--muted:#716958;--line:#c9bea9;
+ --accent:#594832;--accent-soft:#e3d8c3;--panel:#eee6d5;
+ --shadow:0 12px 32px rgba(43,35,25,.09)
+}
+body{background:var(--bg);color:var(--ink)}
+body:before{opacity:.13;background-image:radial-gradient(#78694f .6px,transparent .6px)}
+main:before{color:#82745d}
+.eyebrow{color:#766044}
+.eyebrow:before{background:#a98b5e}
+.card{background:var(--paper);border-color:#cfc3ad;box-shadow:0 8px 25px rgba(49,39,26,.055)}
+.axishead{color:#393329}
+.track{background:#d6cbb7}
+.fill{background:#66543a}
+.axis .leaning,.note{color:#796f5d}
+.ideology-summary{background:#e5dcc9;border-color:#cfc1a8}
+.ideology-summary strong{color:#806744}
+#ideologySummary>div{color:#332b20}
+.featured{background:#302a21;border-color:#514332;color:#f0e7d5}
+.featured img{background:#514331;filter:sepia(.16) saturate(.78)}
+.featured-label{color:#c6a978}
+.featured-name{color:#f1e8d7}
+.featured-copy .score,.featured-copy .leaning,.featured-copy p{color:#d5c9b3}
+#matches .result{background:#e9e1d1;border-color:#d0c3ac}
+#matches .result-name{color:#302a20}
+#matches .leaning{color:#796e5b}
+#matches .score{color:#806440}
+.btn{background:#e9e1d1;border-color:#bcae94;color:#332c21}
+.btn.primary{background:#594832;border-color:#594832;color:#f4ead8}
+.btn.primary:hover{background:#766044;border-color:#766044}
+.site-nav-brand b{color:#594832}
+.site-menu{background:#f0eadc;border-color:#c9bea9}
+.site-menu button:hover,.site-menu button.active{color:#594832;background:#e6ddca}
+.catalog-group h3,.catalog-count,.ideology-lane-head{color:#806744}
+.thinker-card,.ideology-card{background:#f0eadc;border-color:#cfc3ad;color:#302a20}
+.thinker-card img,.thinker-card .initials{background:#d8cbb5}
+.profile-dialog{background:#f0eadc;color:#29271f}
+.profile-close{background:#594832}
+@media print{
+ #pdfPoster{background:#29241d!important;color:#f0e7d5!important}
+ .pdf-axes,.pdf-people,.pdf-spectra,.pdf-compass{background:#342e24!important;border-color:#66563e!important}
+ .pdf-axis-row i{background:#514637!important}
+ .pdf-axis-row em{background:#c1a06b!important}
+ .pdf-person-rank{color:#c1a06b!important}
+ .pdf-compass-dot{background:#d0ad70!important}
+ .pdf-foot{border-color:#76674e!important;color:#d0c3aa!important}
+}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
@@ -1300,7 +1350,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!poster||!poster.children.length){alert('Tes résultats ne sont pas encore prêts.');return;}
   const original=btn.textContent,oldStyle=poster.getAttribute('style');
   const printStyle=document.createElement('style');
-  printStyle.textContent='@media print{ @page{size:A4 portrait;margin:0} html,body{width:210mm!important;height:297mm!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#350b09!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important} body>main{width:210mm!important;height:297mm!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important} body *{visibility:hidden!important} #pdfPoster,#pdfPoster *{visibility:visible!important} #pdfPoster{display:flex!important;position:absolute!important;left:0!important;top:0!important;z-index:99999!important;width:210mm!important;height:297mm!important;max-height:297mm!important;padding:12mm 13mm!important;margin:0!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important;background:#350b09!important;color:#f5ead5!important;box-sizing:border-box!important} }';
+  printStyle.textContent='@media print{ @page{size:A4 portrait;margin:0} html,body{width:210mm!important;height:297mm!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;background:#29241d!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important} body>main{width:210mm!important;height:297mm!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important} body *{visibility:hidden!important} #pdfPoster,#pdfPoster *{visibility:visible!important} #pdfPoster{display:flex!important;position:absolute!important;left:0!important;top:0!important;z-index:99999!important;width:210mm!important;height:297mm!important;max-height:297mm!important;padding:12mm 13mm!important;margin:0!important;overflow:hidden!important;break-after:avoid!important;page-break-after:avoid!important;background:#29241d!important;color:#f0e7d5!important;box-sizing:border-box!important} }';
   document.head.appendChild(printStyle);
   btn.disabled=true;btn.textContent='Préparation du PDF…';
   poster.style.display='flex';poster.style.position='static';poster.style.left='auto';poster.style.top='auto';poster.style.zIndex='auto';
