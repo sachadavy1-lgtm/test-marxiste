@@ -265,86 +265,94 @@ main>p{border-left:2px solid #a34f3e;color:#596763}
  .featured{border-radius:7px}
 }
 
-/* PRAXIS VALUES — esthétique revue critique / papier, encre, oxyde */
+/* PRAXIS VALUES — brutaliste nocturne / archive clandestine */
 :root{
- --bg:#d8d3c7;--paper:#e9e4d8;--panel:#ded8cb;--ink:#211f1b;--muted:#6d6960;
- --line:#aaa397;--accent:#873f35;--accent-soft:#d4bcb0;
- --signal:#656b4d;--shadow:0 12px 30px rgba(37,31,25,.12);
- color-scheme:light;
+ --bg:#111211;--paper:#1a1c1a;--panel:#202321;--ink:#e3dfd2;--muted:#99988c;
+ --line:#424640;--accent:#a33d32;--accent-soft:#592b27;
+ --signal:#c1b66a;--shadow:0 18px 48px rgba(0,0,0,.42);
+ color-scheme:dark;
 }
-html{background:#d8d3c7}
-body{background:#d8d3c7;color:#211f1b}
-body:before{opacity:.22;background-image:linear-gradient(90deg,rgba(49,43,35,.055) 1px,transparent 1px),linear-gradient(rgba(49,43,35,.035) 1px,transparent 1px);background-size:58px 58px}
-main{max-width:1180px}
-main:before{content:"PV / DOSSIER 001";color:#656b4d;opacity:.9;letter-spacing:.22em;font:700 10px/1.2 ui-monospace,monospace}
+html{background:#111211;color-scheme:dark}
+body{
+ background:
+  radial-gradient(ellipse at 82% 4%,rgba(113,44,35,.14),transparent 34rem),
+  radial-gradient(ellipse at 4% 72%,rgba(133,128,91,.07),transparent 32rem),
+  #111211;color:#e3dfd2
+}
+body:before{
+ opacity:.28;pointer-events:none;
+ background-image:linear-gradient(90deg,rgba(218,214,195,.035) 1px,transparent 1px),linear-gradient(rgba(218,214,195,.025) 1px,transparent 1px);
+ background-size:44px 44px
+}
+main{max-width:1220px}
+main:before{content:"PV / ARCHIVE — 001";color:#c1b66a;opacity:.9;letter-spacing:.24em;font:700 10px/1.2 ui-monospace,monospace}
 h1,h2,.featured-name{font-family:Georgia,"Times New Roman",serif}
-h1{color:#211f1b;font-weight:500;letter-spacing:-.065em}
-h2{color:#29251f;letter-spacing:-.035em}
-.eyebrow{color:#656b4d;font:700 .72rem/1.3 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
-.eyebrow:before{background:#873f35;border-radius:0;transform:none;width:17px;height:2px}
-main>p{border-left:2px solid #873f35;color:#625d54}
-.card{background:#e9e4d8;border:1px solid #aaa397;border-radius:1px;box-shadow:var(--shadow)}
-.card:after{display:block;width:48px;height:2px;background:#873f35;right:22px}
-.answers button,.btn{background:#e2ddd1;border:1px solid #aaa397;color:#29251f;border-radius:1px;transition:background .16s,border-color .16s,color .16s,transform .16s}
-.answers button:hover,.btn:hover{border-color:#656b4d;color:#555d3e;background:#d9d8c9}
-.answers button.selected{background:#873f35;border-color:#873f35;color:#f3eee3;box-shadow:4px 4px 0 rgba(101,107,77,.38)}
-.answers small{color:#777166}
-.answers button.selected small{color:#e6d5c9}
-.btn.primary{background:#873f35;border-color:#873f35;color:#f3eee3;font-weight:700}
-.btn.primary:hover{background:#71352d;border-color:#71352d;color:#fff8ee}
-.progress{background:#c2bbae;border-radius:0}.bar,.fill{background:#873f35}
-.track{background:#c2bbae;border-radius:0}
-.axishead{color:#4d493f}
-.result{border-color:#aaa397;background:rgba(233,228,216,.8)}
-.rank,.featured-label{color:#873f35}
-.featured{background:#292820;border:1px solid #49483a;border-left:4px solid #873f35;border-radius:1px;color:#eee8dc;box-shadow:10px 10px 0 rgba(101,107,77,.12)}
-.featured img{filter:grayscale(1) contrast(1.08);background:#454337}
-.featured-label{color:#b7b99b;font:700 .68rem/1.3 ui-monospace,monospace;letter-spacing:.16em}
+h1{color:#e9e4d7;font-weight:500;letter-spacing:-.075em;text-shadow:0 2px 28px rgba(163,61,50,.12)}
+h2{color:#ded9cc;letter-spacing:-.045em}
+.eyebrow{color:#c1b66a;font:700 .69rem/1.3 ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before{background:#a33d32;border-radius:0;transform:none;width:22px;height:2px}
+main>p{border-left:2px solid #a33d32;color:#aaa99d}
+.card{background:linear-gradient(145deg,#202321,#191b19);border:1px solid #424640;border-radius:0;box-shadow:var(--shadow)}
+.card:after{display:block;width:52px;height:2px;background:#a33d32;right:22px}
+.answers button,.btn{background:#202321;border:1px solid #4b5049;color:#e3dfd2;border-radius:0;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.answers button:hover,.btn:hover{border-color:#c1b66a;color:#eee8d7;background:#292d28}
+.answers button.selected{background:#8c342d;border-color:#a33d32;color:#fff0df;box-shadow:4px 4px 0 rgba(193,182,106,.22)}
+.answers small{color:#aaa99d}
+.answers button.selected small{color:#f0d7c8}
+.btn.primary{background:#a33d32;border-color:#a33d32;color:#fff0df;font-weight:700}
+.btn.primary:hover{background:#bd4a3c;border-color:#bd4a3c;color:#fff8ed}
+.progress{background:#343934;border-radius:0}.bar,.fill{background:#a33d32}
+.track{background:#343934;border-radius:0}
+.axishead{color:#c7c4b8}
+.result{border-color:#424640;background:rgba(28,31,28,.92);color:#e3dfd2}
+.rank,.featured-label{color:#c1b66a}
+.featured{background:linear-gradient(120deg,#252724,#171917 72%);border:1px solid #55594f;border-left:4px solid #a33d32;border-radius:0;color:#eee8dc;box-shadow:12px 12px 0 rgba(0,0,0,.32)}
+.featured img{filter:grayscale(1) contrast(1.16) brightness(.82);background:#30332e}
+.featured-label{color:#c1b66a;font:700 .68rem/1.3 ui-monospace,monospace;letter-spacing:.19em}
 .featured-name{color:#f0eadf}
-.featured-copy .score{color:#c17b68}
-.featured-copy .leaning,.featured-copy p{color:#d0c9b9}
-#matches .result-person img{filter:grayscale(1) contrast(1.05);border-radius:0;background:#c9c2b4}
-.ideology-summary{border-color:#aaa397;background:#e1dbcf}
-.ideology-summary strong{color:#873f35}
-.site-nav{border-bottom:1px solid #aaa397;padding-bottom:14px;margin-bottom:48px}
-.site-nav-brand{font-family:Georgia,"Times New Roman",serif;font-size:1.65rem;letter-spacing:-.06em;color:#29251f}
-.site-nav-brand b{font-weight:700;color:#873f35}
-.site-menu-toggle{border:1px solid #aaa397;border-radius:0;background:#e9e4d8}
-.site-menu-toggle span{background:#29251f;height:2px}
-.site-menu{background:#e9e4d8;border:1px solid #aaa397;border-radius:0;box-shadow:10px 10px 0 rgba(37,31,25,.13)}
-.site-menu button{color:#4e493f}
-.site-menu button:hover,.site-menu button.active{color:#f3eee3;background:#656b4d}
-.catalog-head h2{color:#211f1b}
-.catalog-head p{color:#625d54}
-.catalog-tools input,.catalog-tools select{background:#e9e4d8;color:#29251f;border:1px solid #aaa397;border-radius:0}
-.catalog-tools input::placeholder{color:#898174}
-.catalog-group h3{color:#873f35;font:700 .76rem/1.3 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
-.thinker-card,.ideology-card{background:#e9e4d8;color:#29251f;border:1px solid #aaa397;border-radius:0}
-.thinker-card:hover,.ideology-card:hover{border-color:#873f35;box-shadow:5px 5px 0 rgba(135,63,53,.1);transform:translateY(-2px)}
-.thinker-card img,.thinker-card .initials{border-radius:0;filter:grayscale(1);background:#d0c9bc}
-.profile-modal{background:rgba(22,19,15,.78);backdrop-filter:blur(4px)}
-.profile-dialog{background:#e9e4d8;color:#29251f;border:1px solid #8e8679;border-radius:0;box-shadow:12px 12px 0 rgba(37,31,25,.18)}
-.profile-close{background:#873f35;color:#f3eee3;border-radius:0}
-.profile-current{color:#656b4d}
-.profile-axis-track{background:#c2bbae;border-radius:0}
-.profile-axis-fill{background:#873f35;border-radius:0}
-.profile-note,.note{color:#6d675e}
-.ideology-lane{border-color:#aaa397}
-.ideology-count{color:#873f35;font:700 .72rem/1.2 ui-monospace,monospace}
-.ideology-lane-head h3{color:#29251f}
-.ideology-chip{background:#e9e4d8;border:1px solid #aaa397;color:#383329;border-radius:0;font-family:ui-monospace,monospace}
-.ideology-chip:hover{background:#656b4d;border-color:#656b4d;color:#f3eee3}
-.ideology-lane:nth-child(even){background:rgba(101,107,77,.055)}
-::selection{background:#873f35;color:#f3eee3}
-:focus-visible{outline:2px solid #656b4d;outline-offset:4px}
-a{color:#873f35}
-#pdfPoster{background:#292820!important;color:#eee8dc!important}
+.featured-copy .score{color:#d07862}
+.featured-copy .leaning,.featured-copy p{color:#c0bdb0}
+#matches .result-person img{filter:grayscale(1) contrast(1.12) brightness(.86);border-radius:0;background:#30332e}
+.ideology-summary{border-color:#424640;background:#202321;color:#ded9cc}
+.ideology-summary strong{color:#d07862}
+.site-nav{border-bottom:1px solid #424640;padding-bottom:16px;margin-bottom:48px}
+.site-nav-brand{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;letter-spacing:-.07em;color:#e8e2d5}
+.site-nav-brand b{font-weight:700;color:#c14a3c}
+.site-menu-toggle{border:1px solid #55594f;border-radius:0;background:#1a1c1a}
+.site-menu-toggle span{background:#e3dfd2;height:2px}
+.site-menu{background:#1b1e1b;border:1px solid #55594f;border-radius:0;box-shadow:12px 12px 0 rgba(0,0,0,.38)}
+.site-menu button{color:#c5c2b6}
+.site-menu button:hover,.site-menu button.active{color:#f4eddd;background:#87372f}
+.catalog-head h2{color:#e9e4d7}
+.catalog-head p{color:#a7a69a}
+.catalog-tools input,.catalog-tools select{background:#1b1e1b;color:#e3dfd2;border:1px solid #4b5049;border-radius:0}
+.catalog-tools input::placeholder{color:#77796f}
+.catalog-group h3{color:#c1b66a;font:700 .72rem/1.3 ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase}
+.thinker-card,.ideology-card{background:#1b1e1b;color:#e3dfd2;border:1px solid #424640;border-radius:0}
+.thinker-card:hover,.ideology-card:hover{border-color:#a33d32;box-shadow:5px 5px 0 rgba(163,61,50,.2);transform:translateY(-2px)}
+.thinker-card img,.thinker-card .initials{border-radius:0;filter:grayscale(1) contrast(1.08) brightness(.86);background:#30332e}
+.profile-modal{background:rgba(4,5,4,.88);backdrop-filter:blur(7px)}
+.profile-dialog{background:#1b1e1b;color:#e3dfd2;border:1px solid #55594f;border-radius:0;box-shadow:14px 14px 0 rgba(0,0,0,.42)}
+.profile-close{background:#a33d32;color:#fff0df;border-radius:0}
+.profile-current{color:#c1b66a}
+.profile-axis-track{background:#343934;border-radius:0}
+.profile-axis-fill{background:#a33d32;border-radius:0}
+.profile-note,.note{color:#99988c}
+.ideology-lane{border-color:#424640}
+.ideology-count{color:#c1b66a;font:700 .72rem/1.2 ui-monospace,monospace}
+.ideology-lane-head h3{color:#ded9cc}
+.ideology-chip{background:#1b1e1b;border:1px solid #424640;color:#c9c5b8;border-radius:0;font-family:ui-monospace,monospace}
+.ideology-chip:hover{background:#87372f;border-color:#a33d32;color:#fff0df}
+.ideology-lane:nth-child(even){background:rgba(193,182,106,.035)}
+::selection{background:#a33d32;color:#fff0df}
+:focus-visible{outline:2px solid #c1b66a;outline-offset:4px}
+a{color:#d07862}
+#pdfPoster{background:#171917!important;color:#eee8dc!important}
 @media(max-width:700px){
  .site-nav{margin-bottom:32px}
  .site-nav-brand{font-size:1.45rem}
- .featured{border-radius:0}
- .card{border-radius:0}
- body:before{background-size:42px 42px}
+ .featured,.card{border-radius:0}
+ body:before{background-size:34px 34px}
 }
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 162 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
