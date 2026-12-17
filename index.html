@@ -375,6 +375,16 @@ a{color:#e8b85c}
 }
 @media print{#axisresults{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+
+/* Pourcentages unidirectionnels : un seul score et un seul penchant affiché */
+#axisresults .axishead,#axisresults .track-mid,#axisresults .axis-strength{display:none!important}
+#axisresults .track{height:9px;position:relative;background:#e9e6de;border-radius:20px;overflow:hidden;margin:0 0 10px}
+#axisresults .fill{position:absolute;inset:0 auto 0 0;width:0;background:#536d60;border-radius:20px}
+#axisresults .axis-left .fill{background:#9a8061}
+#axisresults .axis-neutral .fill{background:#aaa397}
+#axisresults .axis-foot{display:flex;justify-content:flex-start;min-height:18px}
+#axisresults .axis-direction{font-size:.76rem;font-weight:600;color:#625d53}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
@@ -541,7 +551,7 @@ function scores(){
 function showResults(){
  document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
  const s=scores(), ar=document.getElementById('axisresults');ar.innerHTML='';
- axes.forEach((a,i)=>{let v=Math.round(s[i]*100);let leaning=v<50?a[1]:v>50?a[2]:'Équilibre';let intensity=Math.round(Math.abs(v-50)*2);let side=v<50?'left':v>50?'right':'neutral';let d=document.createElement('div');d.className='axis axis-'+side;d.innerHTML=`<div class="axis-topline"><span class="axis-index">${String(i+1).padStart(2,'0')}</span><span class="axis-title">${a[0]}</span><span class="axis-percent">${intensity}<small>%</small></span></div><div class="axishead"><span>${a[1]}</span><span>${a[2]}</span></div><div class="track"><span class="track-mid"></span><div class="fill" style="width:${intensity/2}%;${side==='left'?'right:50%;':'left:50%;'}"></div></div><div class="axis-foot"><span class="axis-direction">${intensity===0?'Aucun pôle dominant':leaning}</span><span class="axis-strength">${intensity===0?'CENTRÉ':intensity<35?'LÉGER':intensity<70?'MARQUÉ':'TRÈS MARQUÉ'}</span></div>`;ar.appendChild(d)});
+ axes.forEach((a,i)=>{let v=Math.round(s[i]*100);let score=Math.max(v,100-v);let leaning=v<50?a[1]:v>50?a[2]:'Équilibre entre les deux pôles';let side=v<50?'left':v>50?'right':'neutral';let d=document.createElement('div');d.className='axis axis-'+side;d.innerHTML=`<div class="axis-topline"><span class="axis-index">${String(i+1).padStart(2,'0')}</span><span class="axis-title">${a[0]}</span><span class="axis-percent">${score}<small>%</small></span></div><div class="track"><div class="fill" style="width:${score}%"></div></div><div class="axis-foot"><span class="axis-direction">${leaning}</span></div>`;ar.appendChild(d)});
  let ranking=Object.entries(profiles).map(([name,p])=>{let dist=Math.sqrt(p.reduce((z,v,i)=>z+(v-s[i])**2,0)/p.length);return [name,Math.round((1-dist)*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,20);
  renderIdeologySummary(ranking);renderFeaturedThinker(ranking[0]);renderRankingPhotos(ranking);renderPdfPoster(s,ranking);
  window.scrollTo({top:0,behavior:'smooth'});
