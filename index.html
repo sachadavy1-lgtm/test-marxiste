@@ -925,6 +925,23 @@ async function wikidataPortrait(name,slug){
  }catch(e){return null}
 }
 function normalizePortraitTitle(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
+async function commonsExactPortrait(name,slug){
+ // Dernier recours : recherche Commons limitée aux fichiers dont le titre contient le nom complet.
+ // On évite cette recherche si le nom a été désambiguïsé (ex. Paul Mattick économiste).
+ if(slug!==name)return null;
+ try{
+  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('intitle:"'+name+'"')+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*';
+  const response=await fetch(api,{headers:{accept:'application/json'}});
+  if(!response.ok)return null;
+  const pages=Object.values((await response.json()).query?.pages||{});
+  const wanted=normalizePortraitTitle(name);
+  const match=pages.find(page=>{
+   const title=normalizePortraitTitle((page.title||'').replace(/^File:/i,''));
+   return title.includes(wanted)&&page.imageinfo?.[0]?.thumburl;
+  });
+  return match?.imageinfo?.[0]?.thumburl||null;
+ }catch(e){return null}
+}
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
  if(verifiedPortraitUrls[name]){imageCache[name]=verifiedPortraitUrls[name];return imageCache[name];}
@@ -958,7 +975,9 @@ async function getThinkerImage(name){
  }
  const wikidataImage=await wikidataPortrait(name,slug);
  if(wikidataImage){imageCache[name]=wikidataImage;return imageCache[name];}
- // Pas de recherche floue Commons : elle associait parfois des homonymes au mauvais penseur.
+ const commonsImage=await commonsExactPortrait(name,slug);
+ if(commonsImage){imageCache[name]=commonsImage;return imageCache[name];}
+ // Aucun résultat exact et suffisamment fiable : on garde les initiales plutôt qu’un homonyme.
  imageCache[name]=null;
  return null;
 }
