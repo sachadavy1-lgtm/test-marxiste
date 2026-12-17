@@ -57,7 +57,7 @@ p{color:#596257}
 <div id="intro" class="card"><h2>Comment répondre ?</h2><p>Pour chaque affirmation, choisis un degré d'accord de 1 à 5. Réponds selon tes convictions actuelles, pas selon ce que tu penses qu'un auteur aurait répondu.</p><p><b>1</b> = pas du tout d'accord · <b>3</b> = neutre / partagé · <b>5</b> = tout à fait d'accord</p><h2>Choisis la longueur</h2><div class="answers" style="grid-template-columns:repeat(3,1fr)"><button class="modeBtn selected" data-mode="60" type="button">60<small>Rapide</small></button><button class="modeBtn" data-mode="120" type="button">120<small>Approfondi</small></button><button class="modeBtn" data-mode="240" type="button">240<small>Très approfondi</small></button></div><p class="note">Sauvegarde automatique sur cet appareil : tu peux quitter et reprendre plus tard dans le même navigateur.</p><p id="resumeNotice" class="note"></p><button class="btn primary" id="startBtn" type="button">Commencer le test</button><button class="btn hidden" id="resumeBtn" type="button">Reprendre là où j’en étais</button><button class="btn hidden" id="clearProgressBtn" type="button">Effacer ma progression</button><p class="note" id="saveStatus">Tes réponses sont sauvegardées automatiquement sur cet appareil.</p></div>
 <section id="quiz" class="hidden"><div class="top"><span id="counter"></span><span id="percent"></span></div><div class="progress"><div class="bar" id="bar"></div></div>
 <div class="card"><div class="eyebrow" id="axisname"></div><div class="q" id="question"></div><div class="answers" id="answers"></div>
-<div class="actions"><button class="btn" id="prev" type="button">← Précédent</button><button class="btn primary" id="next" type="button">Suivant →</button></div></div></section>
+<div class="actions"><button class="btn" id="prev" type="button">← Précédent</button><span class="note">Choisis une réponse pour passer automatiquement à la suite.</span></div></div></section>
 <section id="results" class="hidden"><div class="card"><div class="eyebrow">Résultats</div><h2>Ton profil sur 12 axes</h2><p class="note">Chaque barre situe ton profil entre deux pôles. Le pourcentage indique uniquement l’intensité de ton penchant : il reste toujours positif. À 0 %, tu es au milieu ; à 100 %, ton penchant est très marqué.</p><div id="axisresults"></div></div>
 <div class="card"><div class="eyebrow">Synthèse idéologique</div><h2>Ta tendance politique approximative</h2><div id="ideologySummary" class="ideology-summary">Calcul en cours…</div><p class="note">Cette synthèse est une indication construite à partir des penseurs les plus proches, pas une étiquette définitive.</p></div>
 <div class="card"><div class="eyebrow">Ton rapprochement principal</div><h2>Le penseur le plus proche</h2><div id="featuredThinker"></div></div>
@@ -154,12 +154,10 @@ function render(){
  document.getElementById('bar').style.width=(index/activeQuestions.length*100)+'%';
  document.getElementById('axisname').textContent=q[0];document.getElementById('question').textContent=q[1];
  const a=document.getElementById('answers');a.innerHTML='';
- ['1','2','3','4','5'].forEach((v,i)=>{let b=document.createElement('button');b.innerHTML=v+'<small>'+['Pas du tout','Plutôt non','Mitigé','Plutôt oui','Tout à fait'][i]+'</small>';if(answers[index]===i+1)b.classList.add('selected');b.onclick=()=>{answers[index]=i+1;saveProgress();render()};a.appendChild(b)});
+ ['1','2','3','4','5'].forEach((v,i)=>{let b=document.createElement('button');b.innerHTML=v+'<small>'+['Pas du tout','Plutôt non','Mitigé','Plutôt oui','Tout à fait'][i]+'</small>';if(answers[index]===i+1)b.classList.add('selected');b.onclick=()=>{answers[index]=i+1;saveProgress();if(index===activeQuestions.length-1){showResults();}else{index++;saveProgress();render();}};a.appendChild(b)});
  document.getElementById('prev').disabled=index===0;
- document.getElementById('next').textContent=index===activeQuestions.length-1?'Voir mes résultats':'Suivant →';
- document.getElementById('next').disabled=answers[index]===null;
 }
-function move(d){if(d===1&&index===activeQuestions.length-1){if(answers.some(x=>x===null)){alert('Réponds à toutes les affirmations pour afficher le résultat.');return}showResults();return}index=Math.max(0,Math.min(activeQuestions.length-1,index+d));saveProgress();render()}
+function move(d){if(d<0){index=Math.max(0,index-1);saveProgress();render();}}
 function scores(){
  let sums=axes.map(()=>({s:0,n:0}));
  activeQuestions.forEach((q,i)=>{let a=answers[i];if(a===null)return;let ax=axes.findIndex(x=>x[0]===q[0]);let polarity=q[2];let normalized=(a-1)/4;sums[ax].s+=polarity===1?normalized:1-normalized;sums[ax].n++});
@@ -348,7 +346,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 
  document.getElementById('startBtn').addEventListener('click',start);
  document.getElementById('prev').addEventListener('click',()=>move(-1));
- document.getElementById('next').addEventListener('click',()=>move(1));
  document.getElementById('restartBtn').addEventListener('click',restart);
  document.getElementById('printBtn').addEventListener('click',()=>window.print());
  document.getElementById('resumeBtn').addEventListener('click',resume);
