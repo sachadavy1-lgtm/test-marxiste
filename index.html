@@ -907,6 +907,31 @@ async function getThinkerSummary(name){
  }
  return null;
 }
+async function wikidataPortrait(name,slug){
+ // Repli prudent : on n'accepte qu'une entité dont le nom ou un alias correspond exactement.
+ try{
+  const query=slug||name;
+  const searchUrl='https://www.wikidata.org/w/api.php?action=wbsearchentities&search='+encodeURIComponent(query)+'&language=en&uselang=en&type=item&limit=10&format=json&origin=*';
+  const sr=await fetch(searchUrl,{headers:{accept:'application/json'}});
+  if(!sr.ok)return null;
+  const results=(await sr.json()).search||[];
+  const norm=v=>(v||'').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const wanted=new Set([norm(name),norm(query)]);
+  const exact=results.filter(item=>{
+   const labels=[item.label,...(item.aliases||[])].map(norm);
+   return labels.some(label=>wanted.has(label));
+  });
+  const contextual=exact.filter(item=>/philosoph|economist|sociolog|historian|politician|activist|writer|theorist|professor|Marxist|revolutionar|journalist|geographer|feminist|political scientist/i.test(item.description||''));
+  const candidate=contextual.length===1?contextual[0]:(exact.length===1?exact[0]:null);
+  if(!candidate)return null;
+  const er=await fetch('https://www.wikidata.org/w/api.php?action=wbgetentities&ids='+encodeURIComponent(candidate.id)+'&props=claims&format=json&origin=*',{headers:{accept:'application/json'}});
+  if(!er.ok)return null;
+  const entity=(await er.json()).entities?.[candidate.id];
+  const filename=entity?.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
+  if(!filename||typeof filename!=='string')return null;
+  return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(filename);
+ }catch(e){return null}
+}
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
  if(name==="Chris Arthur"){
@@ -943,6 +968,8 @@ async function getThinkerImage(name){
    }
   }catch(e){}
  }
+ const wikidataImage=await wikidataPortrait(name,slug);
+ if(wikidataImage){imageCache[name]=wikidataImage;return imageCache[name];}
  imageCache[name]=null;
  return null;
 }
