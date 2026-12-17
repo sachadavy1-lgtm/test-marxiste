@@ -381,7 +381,12 @@ const axes=[["Révolution", "Réforme graduelle", "Rupture révolutionnaire"], [
 "Julius Martov": [0.75, 0.25, 0.65, 0.4, 0.1, 0.7, 0.95, 0.65, 0.5, 0.4, 0.5, 0.8],
 "Paul Levi": [0.75, 0.2, 0.75, 0.35, 0.05, 0.65, 0.9, 0.55, 0.55, 0.45, 0.4, 0.85],
 "James Connolly": [0.95, 0.3, 0.45, 0.5, 0.25, 0.85, 0.95, 0.5, 0.35, 0.1, 0.5, 0.75],
-"M. N. Roy": [0.9, 0.25, 0.7, 0.55, 0.25, 0.6, 0.95, 0.65, 0.65, 0.3, 0.25, 0.95]
+"M. N. Roy": [0.9, 0.25, 0.7, 0.55, 0.25, 0.6, 0.95, 0.65, 0.65, 0.3, 0.25, 0.95],
+"Georgi Plekhanov": [0.85, 0.55, 0.75, 0.65, 0.55, 0.8, 0.85, 0.9, 0.35, 0.55, 0.65, 0.75],
+"Karl Liebknecht": [0.95, 0.6, 0.8, 0.65, 0.55, 0.9, 0.95, 0.65, 0.35, 0.65, 0.65, 0.75],
+"Leo Jogiches": [0.95, 0.7, 0.95, 0.65, 0.4, 0.9, 0.95, 0.7, 0.35, 0.65, 0.7, 0.7],
+"Karl Radek": [0.9, 0.85, 0.95, 0.85, 0.3, 0.85, 0.95, 0.65, 0.45, 0.65, 0.85, 0.6],
+"Chen Duxiu": [0.85, 0.35, 0.75, 0.55, 0.55, 0.75, 0.8, 0.65, 0.55, 0.6, 0.55, 0.8]
 };
 const questionPolarity=[1, -1, 1, 1, 1, 1, -1, -1, 1, -1, 1, -1, -1, 1, -1, 1, -1, 1, -1, -1, -1, -1, -1, 1, -1, 1, -1, -1, 1, -1, 1, -1, 1, -1, 1, 1, 1, -1, 1, -1, -1, 1, 1, -1, 1, 1, 1, -1, 1, 1, -1, 1, -1, 1, -1, -1, 1, -1, 1, 1];
 // Deux niveaux supplémentaires d'approfondissement, construits autour des mêmes 12 dimensions.
@@ -746,7 +751,12 @@ const ideologies={
   "Julius Martov":"Menchevisme · socialisme démocratique révolutionnaire",
   "Paul Levi":"Socialisme allemand · marxisme démocratique",
   "James Connolly":"Socialisme révolutionnaire irlandais · syndicalisme",
-  "M. N. Roy":"Marxisme indien · communisme révolutionnaire puis humanisme radical"
+  "M. N. Roy":"Marxisme indien · communisme révolutionnaire puis humanisme radical",
+"Georgi Plekhanov":"Marxisme russe · matérialisme historique",
+"Karl Liebknecht":"Socialisme révolutionnaire allemand · spartakisme",
+"Leo Jogiches":"Marxisme révolutionnaire · spartakisme",
+"Karl Radek":"Bolchevisme · communisme de l’Internationale communiste",
+"Chen Duxiu":"Marxisme chinois · communisme puis trotskisme"
 };
 function ideologyFor(name){return ideologies[name]||'Marxisme révolutionnaire · courant à préciser';}
 // Les affirmations formulées dans le sens du pôle gauche sont inversées pour le calcul.
@@ -754,13 +764,13 @@ function ideologyFor(name){return ideologies[name]||'Marxisme révolutionnaire �
 
 
 const roleGroups={
- "Philosophes":["Karl Marx","Friedrich Engels","Vladimir Lénine","Léon Trotski","Rosa Luxemburg","Antonio Gramsci","Georg Lukács","Karl Korsch","Herbert Marcuse","Ernst Bloch","Henri Lefebvre","Jean-Paul Sartre","Theodor Adorno","Max Horkheimer","Louis Althusser","Étienne Balibar","Slavoj Žižek","Walter Benjamin","Mao Zedong","Alain Badiou","Jacques Rancière","Evald Ilyenkov","Enrique Dussel","Lucien Sève","Raya Dunayevskaya","Bertell Ollman","Georges Politzer","Roger Garaudy","Shlomo Avineri"],
+ "Philosophes":["Georgi Plekhanov","Chen Duxiu","Karl Marx","Friedrich Engels","Vladimir Lénine","Léon Trotski","Rosa Luxemburg","Antonio Gramsci","Georg Lukács","Karl Korsch","Herbert Marcuse","Ernst Bloch","Henri Lefebvre","Jean-Paul Sartre","Theodor Adorno","Max Horkheimer","Louis Althusser","Étienne Balibar","Slavoj Žižek","Walter Benjamin","Mao Zedong","Alain Badiou","Jacques Rancière","Evald Ilyenkov","Enrique Dussel","Lucien Sève","Raya Dunayevskaya","Bertell Ollman","Georges Politzer","Roger Garaudy","Shlomo Avineri"],
  "Économistes & critiques de l’économie":["Rudolf Hilferding","Paul Baran","Paul Sweezy","Andre Gunder Frank","Ruy Mauro Marini","Vânia Bambirra","Samir Amin","Ernest Mandel","Isaak Roubine","Moishe Postone","Robert Kurz","Anselm Jappe","Norbert Trenkle","Ernst Lohoff","Claus Peter Ortlieb","Kōhei Saitō","Michael Heinrich","Geert Reuten","Chris Arthur","Patrick Murray","Charles Bettelheim","Michel Aglietta","Alain Lipietz","Paul Cockshott","Pat Devine","Michael Lebowitz","Paul Mattick","Paul Mattick Jr."],
  "Sociologues & théoriciens sociaux":["Nicos Poulantzas","Cornelius Castoriadis","Erik Olin Wright","Christine Delphy","Lise Vogel","Maria Mies","Ruth Wilson Gilmore","Franco Berardi","John Holloway","Harry Cleaver","André Gorz","Bernard Friot","Silvia Federici","Angela Davis","István Mészáros"],
  "Historiens & historiennes":["E. P. Thompson","Perry Anderson","Pierre Broué","Isaac Deutscher","Franz Mehring","David McLellan","Norman Geras","Kevin Anderson","Victor Serge","Boris Souvarine","Henri Alleg"],
  "Géographes & écologues":["David Harvey","Neil Smith","Andreas Malm","John Bellamy Foster","Kōhei Saitō","Ruth Wilson Gilmore"],
  "Théoriciens politiques & de l’État":["Nicos Poulantzas","Leo Panitch","Sam Gindin","Simon Clarke","Jacques Bidet","Hal Draper","Tony Cliff","Max Shachtman","James Burnham","Charles Bettelheim"],
- "Militant·es & révolutionnaires":["Bakounine","Fidel Castro","Che Guevara","Amadeo Bordiga","Onorato Damen","Herman Gorter","Otto Rühle","Sylvia Pankhurst","Marc Chirik","Grandizo Munis","Gavril Myasnikov","Alexander Shliapnikov","Clara Zetkin","August Bebel","Wilhelm Liebknecht","Jacques Duclos","Henri Alleg","Grace Lee Boggs","George Padmore","Walter Rodney","Claudia Jones","Paul Lafargue","Nadezhda Krupskaya","Julius Martov","Paul Levi","James Connolly","M. N. Roy"],
+ "Militant·es & révolutionnaires":["Karl Liebknecht","Leo Jogiches","Karl Radek","Bakounine","Fidel Castro","Che Guevara","Amadeo Bordiga","Onorato Damen","Herman Gorter","Otto Rühle","Sylvia Pankhurst","Marc Chirik","Grandizo Munis","Gavril Myasnikov","Alexander Shliapnikov","Clara Zetkin","August Bebel","Wilhelm Liebknecht","Jacques Duclos","Henri Alleg","Grace Lee Boggs","George Padmore","Walter Rodney","Claudia Jones","Paul Lafargue","Nadezhda Krupskaya","Julius Martov","Paul Levi","James Connolly","M. N. Roy"],
  "Féministes & théoricien·nes du genre":["Alexandra Kollontaï","Clara Zetkin","Angela Davis","Silvia Federici","Roswitha Scholz","Christine Delphy","Lise Vogel","Maria Mies","Claudia Jones","Grace Lee Boggs"]
 };
 // Une seule catégorie principale par personne : la première catégorie définie dans roleGroups fait foi.
@@ -771,6 +781,11 @@ const bioFallback={
  "Paul Levi":"Avocat et dirigeant communiste allemand, Paul Levi a dirigé le KPD après l’assassinat de Rosa Luxemburg et de Karl Liebknecht. Il critiqua la ligne putschiste du parti et défendit une stratégie communiste attentive aux conditions réelles du mouvement ouvrier.",
  "James Connolly":"Socialiste irlandais et théoricien marxiste, James Connolly articula lutte de classe, syndicalisme et émancipation nationale. Il fut une figure importante du mouvement ouvrier irlandais et de l’insurrection de 1916.",
  "M. N. Roy":"Révolutionnaire et théoricien indien, M. N. Roy participa à la fondation des partis communistes du Mexique et de l’Inde et fut actif au sein de l’Internationale communiste. Il évolua ensuite vers l’humanisme radical.",
+ "Georgi Plekhanov":"Théoricien marxiste russe, l’un des premiers grands introducteurs du marxisme en Russie. Il développa une interprétation matérialiste de l’histoire et s’opposa ensuite aux bolcheviks depuis le camp menchevik.",
+ "Karl Liebknecht":"Avocat et dirigeant socialiste allemand, Karl Liebknecht s’opposa à la Première Guerre mondiale et participa à la fondation de la Ligue spartakiste puis du Parti communiste d’Allemagne.",
+ "Leo Jogiches":"Militant révolutionnaire marxiste d’origine lituanienne, Leo Jogiches fut un organisateur central de la social-démocratie polonaise et du mouvement spartakiste, aux côtés de Rosa Luxemburg.",
+ "Karl Radek":"Révolutionnaire et théoricien marxiste, Karl Radek participa à la révolution russe et à l’Internationale communiste. Son parcours politique fut marqué par son rôle dans les débats internes du parti bolchevique.",
+ "Chen Duxiu":"Intellectuel et révolutionnaire chinois, cofondateur du Parti communiste chinois et son premier secrétaire général. Il évolua ensuite vers le trotskisme et critiqua la ligne stalinienne.",
  "Robert Kurz":"Philosophe et essayiste allemand, figure majeure de la critique de la valeur. Cofondateur de Krisis, il analyse le capitalisme comme une société dominée par les catégories de marchandise, de travail abstrait et de valeur.",
  "Roswitha Scholz":"Théoricienne féministe allemande associée à Exit!, elle développe la théorie de la dissociation-valeur, qui articule critique de l’économie politique et critique du patriarcat.",
  "Norbert Trenkle":"Théoricien allemand de la critique de la valeur, membre de Krisis et coauteur du Manifeste contre le travail. Ses travaux portent notamment sur la crise, le travail et la société marchande.",
@@ -883,7 +898,12 @@ const curatedPortraitFiles={
  "Friedrich Engels":"Friedrich Engels portrait (cropped).jpg",
  "Vladimir Lénine":"Vladimir Lenin 1921.jpg",
  "Bakounine":"Bakunin portrait.png",
- "André Gorz":"Dorine et Gérard Horst, alias André Gorz.jpg"
+ "André Gorz":"Dorine et Gérard Horst, alias André Gorz.jpg",
+ "Georgi Plekhanov":"Georgi Plekhanov seated portrait (cropped).jpg",
+ "Karl Liebknecht":"Karl Liebknecht portrait (cropped).jpg",
+ "Leo Jogiches":"Leo Jogiches 01.jpg",
+ "Karl Radek":"Portrait of Karl Radek (s.d.) (14150774578).jpg",
+ "Chen Duxiu":"Chen Duxiu.jpg"
 };
 function thinkerPlaceholder(name){
  const span=document.createElement('span');span.className='initials';
