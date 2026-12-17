@@ -569,7 +569,7 @@ async function renderFeaturedThinker(match){
   }catch(e){}
  }
  const description=data?.extract||'Rapprochement théorique indicatif calculé à partir de tes réponses.';
- const image=data?.thumbnail?.source;
+ const image=await getThinkerImage(name);
  box.innerHTML='';
  const wrap=document.createElement('div');wrap.className='featured';
  if(image){const img=document.createElement('img');img.src=image;img.alt='Portrait de '+name;img.loading='lazy';wrap.appendChild(img)}
