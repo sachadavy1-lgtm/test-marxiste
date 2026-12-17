@@ -2,20 +2,45 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profil marxiste — 12 axes</title>
 <style>
-:root{color-scheme:dark;--bg:#101216;--panel:#191d24;--line:#303744;--muted:#aab3c2;--accent:#d9a441}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f3f5;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:850px;margin:auto;padding:28px 18px 70px}h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.05;margin:12px 0}
-p{color:var(--muted)}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:700}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:18px 0}
-.progress{height:7px;background:#303744;border-radius:20px;overflow:hidden}.bar{height:100%;background:var(--accent);width:0;transition:.2s}
-.top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.9rem}
-h2{font-size:1.25rem;margin:10px 0}.q{font-size:1.25rem;line-height:1.4;margin:20px 0}
-.answers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.answers button,.btn{border:1px solid var(--line);background:#222833;color:#fff;border-radius:10px;padding:13px 6px;cursor:pointer;font:inherit}
-.answers button:hover,.answers button.selected{border-color:var(--accent);background:#46391f}.answers small{display:block;color:var(--muted);font-size:.68rem}
-.actions{display:flex;gap:10px;justify-content:space-between;margin-top:22px}.btn{padding:11px 18px}.btn.primary{background:var(--accent);color:#171717;border-color:var(--accent);font-weight:700}.btn:disabled{opacity:.35;cursor:not-allowed}
-.axis{margin:16px 0}.axishead{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}.track{height:10px;background:#303744;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;background:var(--accent)}
-.result{border-bottom:1px solid var(--line);padding:14px 0}.result:last-child{border:0}.rank{color:var(--accent);font-weight:800;margin-right:8px}.score{color:var(--muted);font-size:.9rem}.featured{display:flex;gap:18px;align-items:center;margin:18px 0 24px;padding:16px;background:#222833;border:1px solid var(--line);border-radius:14px}.featured img{width:116px;height:140px;object-fit:cover;object-position:top;border-radius:10px;background:#303744}.featured img{width:190px;height:230px}.result-person{display:flex;align-items:center;gap:12px}.result-person img{width:58px;height:68px;object-fit:cover;object-position:top;border-radius:7px;background:#303744;flex:none}.result-person .result-info{min-width:0}.result-person .result-name{font-weight:700}.ideology-summary{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#222833;margin:14px 0}.ideology-summary strong{display:block;color:var(--accent);margin-bottom:5px}@media(max-width:500px){.featured img{width:126px;height:160px}.result-person img{width:48px;height:58px}}.featured-copy{min-width:0}.featured-name{font-size:1.35rem;font-weight:750}.featured-label{font-size:.75rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-weight:700}.leaning{font-size:.86rem;color:var(--muted);margin-top:4px}@media(max-width:500px){.featured{gap:12px;padding:12px}.featured img{width:88px;height:112px}}
-.hidden{display:none}.note{font-size:.85rem;color:var(--muted)}@media(max-width:500px){.answers{gap:5px}.answers button{padding:10px 2px}.answers small{font-size:.58rem}.card{padding:16px}}
+:root{color-scheme:light;--bg:#f3f1eb;--paper:#fbfaf6;--ink:#24231f;--muted:#77736b;--line:#d8d4ca;--accent:#8d2925;--accent-soft:#efe3df;--panel:#fbfaf6;--shadow:0 8px 26px rgba(35,31,26,.045)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:54px 24px 88px}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.7rem;font-weight:750}
+.eyebrow:before{content:"";display:block;width:24px;height:2px;background:var(--accent)}
+h1,h2,.featured-name{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.035em}
+h1{font-size:clamp(2.8rem,8vw,5.25rem);line-height:.98;max-width:720px;margin:24px 0 22px}
+main>p{max-width:690px;color:#625f58;font-size:1.02rem;line-height:1.8;margin:0 0 34px}
+h2{font-size:1.65rem;line-height:1.15;margin:0 0 16px}p{color:#625f58}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:clamp(20px,4vw,34px);margin:22px 0;box-shadow:var(--shadow)}
+.card>.eyebrow{margin-bottom:13px}.card p{margin:10px 0}.card b{color:var(--ink)}
+.progress{height:3px;background:#dedad1;border-radius:0;overflow:hidden;margin:12px 0 24px}.bar{height:100%;background:var(--accent);width:0;transition:width .2s}
+.top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.q{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.45rem,4vw,2rem);line-height:1.35;letter-spacing:-.02em;margin:28px 0 30px;max-width:700px}
+.answers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.answers button,.btn{appearance:none;border:1px solid #cbc6bb;background:transparent;color:var(--ink);border-radius:2px;padding:13px 8px;cursor:pointer;font:inherit;transition:background .15s,border-color .15s,color .15s}
+.answers button{font-weight:650;font-size:1.05rem}.answers button:hover,.btn:hover{border-color:var(--accent);color:var(--accent)}
+.answers button.selected{background:var(--accent);border-color:var(--accent);color:#fff}
+.answers small{display:block;color:var(--muted);font-size:.66rem;font-weight:450;line-height:1.35;margin-top:3px}.answers button.selected small{color:#f3e8e4}
+.actions{display:flex;gap:12px;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.btn{padding:11px 19px;font-size:.9rem}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:650}
+.btn.primary:hover{background:#70201d;border-color:#70201d;color:#fff}.btn:disabled{opacity:.35;cursor:not-allowed}
+.axis{margin:24px 0;padding-bottom:20px;border-bottom:1px solid var(--line)}.axis:last-child{border-bottom:0}
+.axishead{display:flex;justify-content:space-between;gap:14px;font-size:.82rem;color:#625f58}
+.track{height:5px;background:#e4e0d7;border-radius:0;overflow:hidden;margin-top:10px}.fill{height:100%;background:var(--accent)}
+.result{border-bottom:1px solid var(--line);padding:16px 0}.result:last-child{border:0}.rank{color:var(--accent);font-weight:800;margin-right:8px}.score{color:var(--muted);font-size:.85rem}
+.featured{display:flex;gap:22px;align-items:center;margin:20px 0 8px;padding:18px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+.featured img{width:190px;height:230px;object-fit:cover;object-position:top;background:#e5e1d8;filter:grayscale(100%);flex:none}
+.featured-copy{min-width:0}.featured-name{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:7px 0}
+.featured-label{font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.13em;font-weight:750}.leaning{font-size:.84rem;color:var(--muted);margin-top:5px}
+.result-person{display:flex;align-items:center;gap:14px}.result-person img{width:52px;height:62px;object-fit:cover;object-position:top;filter:grayscale(100%);background:#e5e1d8;flex:none}
+.result-person .result-info{min-width:0}.result-person .result-name{font-weight:650}
+.ideology-summary{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:16px 0}
+.ideology-summary strong{display:block;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-size:1.25rem;font-weight:500;margin-bottom:5px}
+.note{font-size:.82rem;color:var(--muted)}.hidden{display:none}#startBtn{margin-top:12px}#resumeBtn,#clearProgressBtn{margin:10px 8px 0 0}
+@media(max-width:600px){main{padding:34px 16px 60px}h1{font-size:clamp(2.65rem,13vw,4rem)}.card{padding:20px 17px;margin:16px 0}.answers{gap:5px}.answers button{padding:11px 2px;font-size:.98rem}.answers small{font-size:.56rem}.featured{gap:14px;padding-top:16px}.featured img{width:96px;height:124px}.result-person img{width:44px;height:54px}.axishead{font-size:.72rem}.actions{gap:8px}.btn{padding:10px 13px}}
+@media print{body{background:#fff;color:#000}main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}#intro,#quiz,#restartBtn,#printBtn{display:none!important}#results{display:block!important}.featured img,.result-person img{filter:grayscale(100%)}}
+
 </style></head><body><main>
 <div class="eyebrow">Questionnaire idéologique · version exploratoire</div>
 <h1>Ton marxisme en<br>12 axes</h1>
