@@ -514,13 +514,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  const btn=document.getElementById('printBtn'),poster=document.getElementById('pdfPoster');
  const original=btn.textContent;btn.disabled=true;btn.textContent='Préparation du PDF…';
  try{
-  if(!window.html2pdf){
-   await new Promise((resolve,reject)=>{
-    const script=document.createElement('script');
-    script.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
-    script.onload=resolve;script.onerror=reject;document.head.appendChild(script);
-   });
-  }
+  const loadScript=(src,test)=>new Promise((resolve,reject)=>{
+   if(test()){resolve();return}
+   const script=document.createElement('script');script.src=src;script.async=true;
+   script.onload=()=>test()?resolve():reject(new Error('Bibliothèque non initialisée'));
+   script.onerror=()=>reject(new Error('Impossible de charger '+src));
+   document.head.appendChild(script);
+  });
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',()=>typeof window.html2canvas==='function');
+  await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>!!(window.jspdf&&window.jspdf.jsPDF));
+  const previousPosterStyle=poster.getAttribute('style');
   const exportStyle=document.createElement('style');
   exportStyle.textContent=`
    #pdfPoster{display:flex!important;flex-direction:column;gap:4mm;width:210mm;height:297mm;padding:10mm 12mm 8mm;background:#292929;color:#f2efe7;overflow:hidden;font-family:Arial,sans-serif;box-sizing:border-box}
@@ -560,17 +563,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   poster.style.display='flex';poster.style.position='fixed';poster.style.left='-10000px';poster.style.top='0';poster.style.zIndex='-1';
   await new Promise(resolve=>setTimeout(resolve,300));
   poster.style.width='210mm';poster.style.height='297mm';poster.style.boxSizing='border-box';poster.style.overflow='hidden';
-  const canvas=await window.html2canvas(poster,{scale:2,useCORS:true,backgroundColor:'#292929',width:794,height:1123,windowWidth:794,windowHeight:1123,scrollX:0,scrollY:0});
-  const JsPDF=window.jspdf?.jsPDF||window.jsPDF;
-  if(!JsPDF)throw new Error('Moteur PDF indisponible');
-  const pdf=new JsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
+  await Promise.all(Array.from(poster.querySelectorAll('img')).map(img=>img.complete?Promise.resolve():new Promise(resolve=>{img.onload=resolve;img.onerror=resolve})));
+  const canvas=await window.html2canvas(poster,{scale:2,useCORS:true,backgroundColor:'#292929',width:794,height:1123,windowWidth:794,windowHeight:1123,scrollX:0,scrollY:0,logging:false});
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:'portrait',compress:true});
   pdf.addImage(canvas.toDataURL('image/jpeg',.98),'JPEG',0,0,210,297,undefined,'FAST');
   const blob=pdf.output('blob');
   const file=new File([blob],'Praxis-Values-resultat.pdf',{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'Mon résultat Praxis Values'});}
   else{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Praxis-Values-resultat.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);}
-  exportStyle.remove();poster.removeAttribute('style');
- }catch(e){console.error(e);alert('La création du PDF a échoué. Vérifie ta connexion puis réessaie.');}
+  exportStyle.remove();if(previousPosterStyle===null)poster.removeAttribute('style');else poster.setAttribute('style',previousPosterStyle);
+ }catch(e){console.error(e);const style=document.querySelector('#pdfPoster + style');if(style)style.remove();alert('Le PDF n’a pas pu être créé. Vérifie ta connexion et réessaie.');}
  finally{btn.disabled=false;btn.textContent=original;}
 });
  document.getElementById('resumeBtn').addEventListener('click',resume);
