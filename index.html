@@ -1289,16 +1289,24 @@ document.addEventListener('DOMContentLoaded',()=>{
   const printStyle=document.createElement('style');
   printStyle.textContent='@media print{ @page{size:A4 portrait;margin:0} html,body{background:#350b09!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important} body *{visibility:hidden!important} #pdfPoster,#pdfPoster *{visibility:visible!important} #pdfPoster{display:flex!important;position:absolute!important;left:0!important;top:0!important;z-index:99999!important;width:210mm!important;height:297mm!important;padding:12mm 13mm!important;margin:0!important;overflow:hidden!important;background:#350b09!important;color:#f5ead5!important;box-sizing:border-box!important} }';
   document.head.appendChild(printStyle);
-  btn.disabled=true;btn.textContent='Ouverture de l’impression…';
+  btn.disabled=true;btn.textContent='Préparation du PDF…';
   poster.style.display='flex';poster.style.position='static';poster.style.left='auto';poster.style.top='auto';poster.style.zIndex='auto';
   poster.getBoundingClientRect();
-  try{window.print();}
-  catch(e){alert('Impossible d’ouvrir l’impression. Autorise les fenêtres d’impression dans Chrome puis réessaie.');}
-  finally{
+  let cleaned=false;
+  const cleanup=()=>{
+   if(cleaned)return;cleaned=true;
+   window.removeEventListener('afterprint',cleanup);
    printStyle.remove();
    if(oldStyle===null)poster.removeAttribute('style');else poster.setAttribute('style',oldStyle);
    btn.disabled=false;btn.textContent=original;
-  }
+  };
+  window.addEventListener('afterprint',cleanup,{once:true});
+  // Sur iOS, window.print() peut revenir avant l'ouverture de l'aperçu :
+  // conserver les styles jusqu'à la fin de l'impression.
+  try{window.print();}
+  catch(e){cleanup();alert('Impossible d’ouvrir l’impression dans ce navigateur. Essaie depuis Safari ou Chrome.');return;}
+  // Repli si le navigateur ne déclenche pas afterprint.
+  window.setTimeout(cleanup,120000);
  });
  document.getElementById('resumeBtn').addEventListener('click',resume);
  document.getElementById('clearProgressBtn').addEventListener('click',()=>{if(confirm('Effacer toutes tes réponses sauvegardées ?'))clearProgress()});
