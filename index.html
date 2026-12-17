@@ -41,10 +41,10 @@ p{color:#596257}
 .track{height:6px;background:#dce0d6;border-radius:0;overflow:hidden;margin-top:11px}.fill{height:100%;background:var(--accent)}
 .result{border-bottom:1px solid var(--line);padding:17px 0}.result:last-child{border:0}.rank{color:var(--accent);font:700 .85rem ui-monospace,SFMono-Regular,Menlo,monospace;margin-right:10px}.score{color:var(--muted);font-size:.82rem}
 .featured{display:flex;gap:25px;align-items:center;margin:22px 0 8px;padding:22px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
-.featured img{width:205px;height:245px;object-fit:cover;object-position:top;background:#dce0d6;filter:none;flex:none}
+.featured img{width:205px;height:245px;object-fit:cover;object-position:top;background:#dce0d6;filter:saturate(1);flex:none}
 .featured-copy{min-width:0}.featured-name{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.05;margin:8px 0}
 .featured-label{font:700 .65rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);text-transform:uppercase;letter-spacing:.15em}.leaning{font-size:.84rem;color:var(--muted);margin-top:5px}
-.result-person{display:flex;align-items:center;gap:15px}.result-person img{width:56px;height:68px;object-fit:cover;object-position:top;filter:saturate(.72);background:#dce0d6;flex:none}
+.result-person{display:flex;align-items:center;gap:15px}.result-person img{width:56px;height:68px;object-fit:cover;object-position:top;filter:saturate(1);background:#dce0d6;flex:none}
 .result-person .result-info{min-width:0}.result-person .result-name{font-weight:700}
 .ideology-summary{padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:18px 0}
 .ideology-summary strong{display:block;color:var(--accent);font-family:Georgia,"Times New Roman",serif;font-size:1.4rem;font-weight:500;margin-bottom:6px}
@@ -776,7 +776,7 @@ const bioFallback={
  "Bruno Astarian":"Théoricien marxiste associé à la communisation, auteur d'analyses sur les luttes, le travail et les rapports sociaux capitalistes.",
  "Roland Simon":"Théoricien communiste français, associé à la revue Théorie communiste et aux débats sur la communisation."
 };
-const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs","André Gunder Frank":"Andre Gunder Frank","Michael Lebowitz":"Michael A. Lebowitz","Vânia Bambirra":"Vania Bambirra","Neil Smith":"Neil Smith (geographer)","David McLellan":"David McLellan (political scientist)","Kevin Anderson":"Kevin B. Anderson","Chris Arthur":"Christopher John Arthur","Paul Mattick":"Paul Mattick (economist)","Ernst Lohoff":"Ernst Lohoff","Norbert Trenkle":"Norbert Trenkle","Jan Appel":"Jan Appel (communist)","Grandizo Munis":"Grandizo Munis","Norman Geras":"Norman Geras","Patrick Murray":"Patrick Murray (philosopher)","Paul Mattick Jr.":"Paul Mattick Jr.","C. L. R. James":"C. L. R. James","John Bellamy Foster":"John Bellamy Foster","Robert Kurz":"Robert Kurz (philosopher)","Moishe Postone":"Moishe Postone","Alfred Sohn-Rethel":"Alfred Sohn-Rethel","Ernest Mandel":"Ernest Mandel","Amílcar Cabral":"Amilcar Cabral","Ruy Mauro Marini":"Ruy Mauro Marini","Walter Rodney":"Walter Rodney","Sylvia Pankhurst":"Sylvia Pankhurst","Grace Lee Boggs":"Grace Lee Boggs","Henri Simon":"Henri Simon (Socialisme ou Barbarie)"};
+const aliases={"Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs","André Gunder Frank":"Andre Gunder Frank","Michael Lebowitz":"Michael A. Lebowitz","Vânia Bambirra":"Vania Bambirra","Neil Smith":"Neil Smith (geographer)","David McLellan":"David McLellan (political scientist)","Kevin Anderson":"Kevin B. Anderson","Chris Arthur":"Christopher John Arthur","Paul Mattick":"Paul Mattick (economist)","Ernst Lohoff":"Ernst Lohoff","Norbert Trenkle":"Norbert Trenkle","Jan Appel":"Jan Appel (communist)","Grandizo Munis":"Grandizo Munis","Norman Geras":"Norman Geras","Patrick Murray":"Patrick Murray (philosopher)","Paul Mattick Jr.":"Paul Mattick Jr.","C. L. R. James":"C. L. R. James","John Bellamy Foster":"John Bellamy Foster","Robert Kurz":"Robert Kurz (philosopher)","Moishe Postone":"Moishe Postone","Alfred Sohn-Rethel":"Alfred Sohn-Rethel","Ernest Mandel":"Ernest Mandel","Amílcar Cabral":"Amilcar Cabral","Ruy Mauro Marini":"Ruy Mauro Marini","Walter Rodney":"Walter Rodney","Sylvia Pankhurst":"Sylvia Pankhurst","Grace Lee Boggs":"Grace Lee Boggs","Henri Simon":"Henri Simon (Socialisme ou Barbarie)","Evald Ilyenkov":"Evald Ilyenkov","István Mészáros":"István Mészáros","Bernard Friot":"Bernard Friot","Anselm Jappe":"Anselm Jappe","Marc Chirik":"Marc Chirik","Maximilien Rubel":"Maximilien Rubel","Jacques Camatte":"Jacques Camatte","Bruno Astarian":"Bruno Astarian","Roland Simon":"Roland Simon (theorist)","Karl Schröder":"Karl Schröder (communist)","Bernhard Reichenbach":"Bernhard Reichenbach","Anton Ciliga":"Ante Ciliga","Daniel Guérin":"Daniel Guérin","Pierre Naville":"Pierre Naville","Otto Bauer":"Otto Bauer","Franz Jakubowski":"Franz Jakubowski","Tony Cliff":"Tony Cliff","Hal Draper":"Hal Draper","Andreas Malm":"Andreas Malm","John Holloway":"John Holloway","Harry Cleaver":"Harry Cleaver","Franco Berardi":"Franco Berardi","Maria Mies":"Maria Mies","Pat Devine":"Pat Devine (economist)","David McNally":"David McNally (academic)","Leo Panitch":"Leo Panitch","Sam Gindin":"Sam Gindin","Shlomo Avineri":"Shlomo Avineri","Henri Alleg":"Henri Alleg","Jacques Duclos":"Jacques Duclos","Georges Politzer":"Georges Politzer","Roger Garaudy":"Roger Garaudy","Pierre-Philippe Rey":"Pierre-Philippe Rey","Charles Bettelheim":"Charles Bettelheim","Alain Lipietz":"Alain Lipietz","Michel Aglietta":"Michel Aglietta"};
 const noPortraits=new Set();
 const summaryCache={},imageCache={};
 // Portraits dont l’identité a été vérifiée sur les pages biographiques correspondantes.
@@ -912,7 +912,7 @@ async function wikidataPortrait(name,slug){
    const labels=[item.label,...(item.aliases||[])].map(norm);
    return labels.some(label=>wanted.has(label));
   });
-  const contextual=exact.filter(item=>/philosoph|economist|sociolog|historian|politician|activist|writer|theorist|professor|Marxist|revolutionar|journalist|geographer|feminist|political scientist/i.test(item.description||''));
+  const contextual=exact.filter(item=>/philosoph|econom|sociolog|histor|politic|activist|writer|theorist|professor|Marxist|communist|revolution|journalist|geograph|feminist|syndical|socialist|anarchist|academic|author|essayist|editor|publisher|trade union|researcher|lecturer|educator|environmentalist|critic|filmmaker|artist|theolog|biologist/i.test(item.description||''));
   // Ne jamais prendre un homonyme uniquement parce que son nom est identique.
   const candidate=contextual.length===1?contextual[0]:null;
   if(!candidate)return null;
@@ -924,6 +924,7 @@ async function wikidataPortrait(name,slug){
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(filename);
  }catch(e){return null}
 }
+function normalizePortraitTitle(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
  if(verifiedPortraitUrls[name]){imageCache[name]=verifiedPortraitUrls[name];return imageCache[name];}
@@ -939,7 +940,7 @@ async function getThinkerImage(name){
    const summary=await fetch('https://'+lang+'.wikipedia.org/api/rest_v1/page/summary/'+page,{headers:{accept:'application/json'}});
    if(summary.ok){
     const data=await summary.json();
-    if(data.thumbnail?.source){imageCache[name]=data.thumbnail.source;return imageCache[name];}
+    if(data.thumbnail?.source&&normalizePortraitTitle(data.title)===normalizePortraitTitle(slug)){imageCache[name]=data.thumbnail.source;return imageCache[name];}
    }
   }catch(e){}
   // L'API pageimages trouve aussi certaines images absentes du résumé REST.
@@ -949,7 +950,8 @@ async function getThinkerImage(name){
    if(response.ok){
     const data=await response.json();
     const pages=Object.values(data.query?.pages||{});
-    const image=pages.find(p=>p.thumbnail?.source)?.thumbnail?.source;
+    const page=pages.find(p=>p.thumbnail?.source&&normalizePortraitTitle(p.title)===normalizePortraitTitle(slug));
+    const image=page?.thumbnail?.source;
     if(image){imageCache[name]=image;return image;}
    }
   }catch(e){}
