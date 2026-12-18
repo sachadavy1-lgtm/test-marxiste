@@ -1410,6 +1410,7 @@ const approximateProfiles=new Set();
 additionalFigures.forEach(([name,role,label,template,slug])=>{
  if(!profiles[name]&&profiles[template]){profiles[name]=profiles[template].slice();approximateProfiles.add(name);}
  if(!ideologies[name])ideologies[name]=label;
+ if(!roleGroups[role])roleGroups[role]=[];
  if(!roleGroups[role].includes(name))roleGroups[role].push(name);
  if(slug&&!aliases[name])aliases[name]=slug;
 });
