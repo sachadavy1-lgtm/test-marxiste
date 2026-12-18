@@ -1829,6 +1829,13 @@ document.addEventListener('DOMContentLoaded',async()=>{
  if(peopleCount)peopleCount.textContent='Répertoire · '+Object.keys(profiles).length+' profils';
  // Afficher les catalogues immédiatement : les portraits sont chargés ensuite à la demande.
  buildPeopleCatalog();buildIdeologyCatalog();
+ // Vérifier réellement chaque fichier image, puis retirer les profils sans portrait.
+ validatePortraitCatalog().then(()=>{
+  buildPeopleCatalog();
+  buildIdeologyCatalog();
+  const count=document.querySelector('#peoplePage .catalog-head .eyebrow');
+  if(count)count.textContent='Répertoire · '+Object.keys(profiles).length+' profils avec portrait';
+ }).catch(error=>console.warn('Validation des portraits interrompue',error));
 
  loadProgress();
  document.querySelectorAll('.modeBtn').forEach(b=>b.addEventListener('click',()=>{mode=Number(b.dataset.mode);activeQuestions=questionModes[mode];answers=Array(activeQuestions.length).fill(null);index=0;document.querySelectorAll('.modeBtn').forEach(x=>x.classList.toggle('selected',x===b));try{localStorage.removeItem(SAVE_KEY)}catch(e){}document.getElementById('resumeNotice').textContent='';document.getElementById('startBtn').textContent='Commencer le test';}));
