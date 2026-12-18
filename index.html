@@ -1414,6 +1414,9 @@ additionalFigures.forEach(([name,role,label,template,slug])=>{
  if(!roleGroups[role].includes(name))roleGroups[role].push(name);
  if(slug&&!aliases[name])aliases[name]=slug;
 });
+// Reconstituer l’index des catégories après l’ajout des nouveaux profils.
+Object.keys(roleByName).forEach(name=>delete roleByName[name]);
+Object.entries(roleGroups).forEach(([role,names])=>names.forEach(name=>{if(!roleByName[name])roleByName[name]=[role];}));
 
 const noPortraits=new Set();
 const summaryCache={},imageCache={};
