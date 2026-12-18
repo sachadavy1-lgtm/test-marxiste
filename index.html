@@ -152,6 +152,22 @@ main:before{content:"PRAXIS / VALUES";opacity:.65}
  .pdf-spectrum-row span{display:flex;align-items:center;gap:2mm}.pdf-spectrum-row i{width:2.2mm;height:2.2mm;border-radius:1mm;flex:none}
  .pdf-spectrum-row b{text-align:right}
  .pdf-foot{margin-top:auto;border-top:1px solid #555;padding-top:3mm;display:flex;justify-content:space-between;font-size:6pt;letter-spacing:.13em;color:#c6c1b7}
+ .pdf-main-grid{min-height:84mm}
+ .pdf-nearest{border:1px solid #454545;border-radius:6mm;background:#222;padding:4mm;min-height:43mm;box-sizing:border-box}
+ .pdf-nearest h3{font-size:9pt;letter-spacing:.18em;margin:0 0 3mm;color:#dedbd4}
+ .pdf-nearest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm}
+ .pdf-nearest-person{display:grid;grid-template-columns:17mm 1fr;gap:2.5mm;align-items:center;min-width:0}
+ .pdf-nearest-person img,.pdf-nearest-placeholder{width:17mm;height:24mm;object-fit:cover;object-position:top;background:#383838;border-radius:1mm}
+ .pdf-nearest-placeholder{display:grid;place-items:center;color:#c9b991;font-size:10pt}
+ .pdf-nearest-copy{min-width:0;display:flex;flex-direction:column;gap:1.2mm}
+ .pdf-nearest-copy b{font-size:8pt;line-height:1.15;color:#f2efe7}
+ .pdf-nearest-copy span{font-size:13pt;font-weight:800;color:#d4ad68}
+ .pdf-nearest-copy small{font-size:6pt;line-height:1.25;color:#c5c1b9}
+ .pdf-compass{grid-template-columns:1fr 1.5fr;min-height:72mm;padding:5mm 7mm}
+ .pdf-compass h3{font-size:11pt}
+ .pdf-compass-plot{width:62mm;height:62mm}
+ .pdf-compass-reading{font-size:8pt;max-width:70mm}
+
  .pdf-compass{display:grid;grid-template-columns:.75fr 1.25fr;align-items:center;gap:5mm;min-height:64mm;padding:5mm 6mm;border:1px solid #454545;border-radius:6mm;background:#222;break-inside:avoid}
  .pdf-compass h3{font-size:10pt;letter-spacing:.18em;margin:0;color:#dedbd4}
  .pdf-compass-layout{display:flex;align-items:center;gap:5mm}
@@ -829,8 +845,21 @@ function renderPdfPoster(s,ranking){
   ['Marxisme scientifique','Marxisme critique et ouvert']
  ];
  axes.forEach((a,i)=>{const raw=Math.round(s[i]*100),v=Math.max(raw,100-raw),pole=raw<50?pdfPoles[i][0]:pdfPoles[i][1],row=document.createElement('div');row.className='pdf-axis-row';row.innerHTML='<span></span><i><em></em></i><b></b>';row.querySelector('span').textContent=pole+' ;';row.querySelector('em').style.width=v+'%';row.querySelector('b').textContent=v+'%';ax.appendChild(row)});grid.appendChild(ax);poster.appendChild(grid);
+ const nearest=document.createElement('section');nearest.className='pdf-nearest';nearest.innerHTML='<h3>LES TROIS AUTRES PENSEURS LES PLUS PROCHES</h3><div class="pdf-nearest-grid"></div>';
+ const nearestGrid=nearest.querySelector('.pdf-nearest-grid');
+ ranking.slice(1,4).forEach(([name,score],i)=>{
+  const card=document.createElement('div');card.className='pdf-nearest-person';
+  const placeholder=document.createElement('div');placeholder.className='pdf-nearest-placeholder';placeholder.textContent='PV';card.appendChild(placeholder);
+  const copy=document.createElement('div');copy.className='pdf-nearest-copy';
+  const title=document.createElement('b');title.textContent=name;
+  const pct=document.createElement('span');pct.textContent=score+'%';
+  const current=document.createElement('small');current.textContent=ideologyFor(name);
+  copy.append(title,pct,current);card.appendChild(copy);nearestGrid.appendChild(card);
+  getThinkerImage(name).then(url=>{if(url){const img=document.createElement('img');img.src=url;img.alt='Portrait de '+name;placeholder.replaceWith(img)}});
+ });
+ poster.appendChild(nearest);
  const compass=document.createElement('section');compass.className='pdf-compass';compass.innerHTML='<h3>BOUSSOLE MARXISTE</h3><div class="pdf-compass-layout"><div class="pdf-compass-plot"><i class="pdf-compass-x"></i><i class="pdf-compass-y"></i><b class="pdf-compass-dot"></b><span class="pdf-compass-top">RUPTURE</span><span class="pdf-compass-bottom">TRANSITION</span><span class="pdf-compass-left">AUTONOMIE</span><span class="pdf-compass-right">CENTRALISATION</span></div><p class="pdf-compass-reading"></p></div>';
- compass.querySelector('.pdf-compass-dot').style.left=x+'%';compass.querySelector('.pdf-compass-dot').style.top=(100-y)+'%';compass.querySelector('.pdf-compass-reading').textContent='Position estimée : '+vertical+', avec une orientation '+horizontal+'.';poster.appendChild(compass);
+ compass.querySelector('.pdf-compass-dot').style.left=x+'%';compass.querySelector('.pdf-compass-dot').style.top=(100-y)+'%';compass.querySelector('.pdf-compass-reading').textContent='Position estimée : '+vertical+', avec une orientation '+horizontal+'.';compass.style.width='100%';poster.appendChild(compass);
  const foot=document.createElement('footer');foot.className='pdf-foot';foot.innerHTML='<span>PRAXIS VALUES · TEST MARXISTE</span><span>RAPPROCHEMENTS INDICATIFS · NON SCIENTIFIQUES</span>';poster.appendChild(foot);
  getThinkerImage(top[0]).then(url=>{if(url){const ph=hero.querySelector('.pdf-photo-placeholder'),img=document.createElement('img');img.src=url;img.alt='Portrait de '+top[0];ph.replaceWith(img)}});
 }
