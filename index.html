@@ -1402,12 +1402,6 @@ const curatedPortraitFiles={
 "Victor Adler":"Victor Adler (ca 1900).jpg"
 
 };
-function thinkerPlaceholder(name){
- const span=document.createElement('span');span.className='initials';
- span.textContent=name.split(/\\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
- span.setAttribute('aria-label','Portrait non disponible pour '+name);
- return span;
-}
 const photoObserver=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>entries.forEach(entry=>{
  if(entry.isIntersecting){
   const img=entry.target;photoObserver.unobserve(img);const name=img.dataset.thinker;
@@ -1415,7 +1409,7 @@ const photoObserver=typeof IntersectionObserver!=='undefined'?new IntersectionOb
    if(!img.isConnected)return;
    if(url){img.onload=()=>img.classList.add('loaded');img.onerror=()=>img.closest('.thinker-card')?.remove();img.src=url}
    else img.closest('.thinker-card')?.remove();
-  }).catch(()=>{if(img.isConnected)img.replaceWith(thinkerPlaceholder(name))});
+  }).catch(()=>{if(img.isConnected)img.closest('.thinker-card')?.remove()});
  }
 }),{rootMargin:'500px 0px'}):null;
 async function getThinkerSummary(name){
@@ -1543,7 +1537,7 @@ function buildPeopleCatalog(){
  const query=(document.getElementById('peopleSearch')?.value||'').trim().toLocaleLowerCase('fr'),role=document.getElementById('peopleRole')?.value||'';
  const names=Object.keys(profiles).filter(n=>(!query||(n+' '+ideologyFor(n)+' '+roleFor(n)).toLocaleLowerCase('fr').includes(query))&&(!role||roleFor(n).split(' · ').includes(role))).sort((a,b)=>a.localeCompare(b,'fr'));
  const groups={};names.forEach(n=>roleFor(n).split(' · ').forEach(r=>{if(role&&r!==role)return;(groups[r]??=[]).push(n)}));
- Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([group,items])=>{const section=document.createElement('section');section.className='catalog-group';const h=document.createElement('h3');h.textContent=group+' · '+items.length;section.appendChild(h);const grid=document.createElement('div');grid.className='catalog-grid';items.forEach(n=>{const btn=document.createElement('button');btn.className='thinker-card';btn.type='button';btn.addEventListener('click',()=>openThinkerProfile(n));const img=document.createElement('img');img.alt='Portrait de '+n;img.loading='lazy';img.dataset.thinker=n;img.style.display='block';const pic=document.createElement('span');pic.className='initials';pic.textContent=n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();img.onerror=()=>img.replaceWith(pic);btn.appendChild(img);const copy=document.createElement('span');copy.innerHTML='<b></b><small></small>';copy.querySelector('b').textContent=n;copy.querySelector('small').textContent=ideologyFor(n);btn.appendChild(copy);grid.appendChild(btn)});section.appendChild(grid);host.appendChild(section);section.querySelectorAll('img[data-thinker]').forEach(img=>{if(photoObserver)photoObserver.observe(img);else getThinkerImage(img.dataset.thinker).then(url=>{if(url){img.onerror=()=>img.closest('.thinker-card')?.remove();img.src=url}else img.closest('.thinker-card')?.remove()}).catch(()=>img.replaceWith(thinkerPlaceholder(img.dataset.thinker)))})});
+ Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([group,items])=>{const section=document.createElement('section');section.className='catalog-group';const h=document.createElement('h3');h.textContent=group+' · '+items.length;section.appendChild(h);const grid=document.createElement('div');grid.className='catalog-grid';items.forEach(n=>{const btn=document.createElement('button');btn.className='thinker-card';btn.type='button';btn.addEventListener('click',()=>openThinkerProfile(n));const img=document.createElement('img');img.alt='Portrait de '+n;img.loading='lazy';img.dataset.thinker=n;img.style.display='block';img.onerror=()=>btn.remove();btn.appendChild(img);const copy=document.createElement('span');copy.innerHTML='<b></b><small></small>';copy.querySelector('b').textContent=n;copy.querySelector('small').textContent=ideologyFor(n);btn.appendChild(copy);grid.appendChild(btn)});section.appendChild(grid);host.appendChild(section);section.querySelectorAll('img[data-thinker]').forEach(img=>{if(photoObserver)photoObserver.observe(img);else getThinkerImage(img.dataset.thinker).then(url=>{if(url){img.onerror=()=>img.closest('.thinker-card')?.remove();img.src=url}else img.closest('.thinker-card')?.remove()}).catch(()=>img.closest('.thinker-card')?.remove())})});
  if(!names.length)host.innerHTML='<div class="catalog-empty">Aucune personnalité ne correspond à cette recherche.</div>';
 }
 function buildIdeologyCatalog(){
