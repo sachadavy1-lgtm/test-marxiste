@@ -669,7 +669,24 @@ main>p{color:#c6b397}
 .site-menu.open{display:flex!important}
 .site-menu button{position:relative;z-index:1;min-height:48px}
 
-</style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
+
+/* Menu refait : ouverture native via <details>, sans dépendance au script */
+.site-menu-disclosure{position:relative;z-index:10010}
+.site-menu-disclosure>.site-menu-toggle{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;width:50px;height:50px;padding:0;border:1px solid #92703e;border-radius:4px;background:#4b0d09;cursor:pointer;touch-action:manipulation}
+.site-menu-disclosure>.site-menu-toggle::-webkit-details-marker{display:none}
+.site-menu-disclosure>.site-menu-toggle::marker{content:""}
+.site-menu-disclosure>.site-menu-toggle span{display:block;width:24px;height:2px;background:#f6e8cd;border-radius:2px;transition:transform .18s ease,opacity .18s ease}
+.site-menu-disclosure[open]>.site-menu-toggle span:first-child{transform:translateY(8px) rotate(45deg)}
+.site-menu-disclosure[open]>.site-menu-toggle span:nth-child(2){opacity:0}
+.site-menu-disclosure[open]>.site-menu-toggle span:last-child{transform:translateY(-8px) rotate(-45deg)}
+.site-menu-disclosure>.site-menu{position:absolute!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;display:none!important;flex-direction:column!important;width:min(320px,calc(100vw - 40px))!important;max-width:calc(100vw - 40px)!important;margin:0!important;padding:10px!important;box-sizing:border-box;background:#4b0d09!important;border:1px solid #92703e!important;border-radius:4px!important;box-shadow:10px 10px 0 rgba(18,3,2,.35)!important;visibility:visible!important;opacity:1!important;transform:none!important}
+.site-menu-disclosure[open]>.site-menu{display:flex!important}
+.site-menu-disclosure>.site-menu button{display:block;width:100%;min-height:52px;padding:14px 16px;text-align:left;color:#ead9bc!important;background:transparent!important;border:0;border-bottom:1px solid rgba(146,112,62,.35);font:500 1rem/1.35 Georgia,"Times New Roman",serif;cursor:pointer}
+.site-menu-disclosure>.site-menu button:last-child{border-bottom:0}
+.site-menu-disclosure>.site-menu button:hover,.site-menu-disclosure>.site-menu button.active{color:#fff4df!important;background:#48513a!important}
+@media(max-width:700px){.site-menu-disclosure>.site-menu{width:min(300px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important}}
+
+</style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><details class="site-menu-disclosure" id="siteMenuDisclosure"><summary class="site-menu-toggle" aria-label="Ouvrir ou fermer le menu"><span></span><span></span><span></span></summary><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></details></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
 <div id="testPage">
@@ -1760,11 +1777,13 @@ async function openThinkerProfile(name){
 }
 function switchCatalogPage(id){
  ['peoplePage','ideologyPage','testPage'].forEach(x=>document.getElementById(x)?.classList.toggle('hidden',x!==id));
- document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const menu=document.getElementById('siteMenu'),toggle=document.querySelector('.site-menu-toggle');menu?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Ouvrir le menu');window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const disclosure=document.getElementById('siteMenuDisclosure');if(disclosure)disclosure.open=false;
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 document.addEventListener('DOMContentLoaded',async()=>{
- const menuToggle=document.querySelector('.site-menu-toggle'),siteMenu=document.getElementById('siteMenu');menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');siteMenu.classList.toggle('open',open)});document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',()=>switchCatalogPage(b.dataset.page)));document.addEventListener('click',e=>{if(!e.target.closest('.site-nav')){siteMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Ouvrir le menu')}});
+ document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',()=>switchCatalogPage(b.dataset.page)));
  document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')e.currentTarget.classList.remove('open')});
  document.querySelector('.profile-close').addEventListener('click',()=>document.getElementById('profileModal').classList.remove('open'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('profileModal').classList.remove('open')});
