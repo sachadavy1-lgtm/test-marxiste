@@ -1656,13 +1656,13 @@ async function validatePortraitCatalog(){
   while(cursor<names.length){
    const name=names[cursor++];
    let url=null;
-   try{url=await Promise.race([getThinkerImage(name),new Promise(resolve=>setTimeout(()=>resolve(null),12000))]);}catch(e){}
+   try{url=await Promise.race([getThinkerImage(name),new Promise(resolve=>setTimeout(()=>resolve(null),20000))]);}catch(e){}
    let ok=false;
    if(url)ok=await new Promise(resolve=>{
     const probe=new Image();let settled=false;
     const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);probe.onload=null;probe.onerror=null;resolve(value)};
-    const timer=setTimeout(()=>finish(false),9000);
-    probe.onload=()=>finish(probe.naturalWidth>0&&probe.naturalHeight>0);
+    const timer=setTimeout(()=>finish(false),15000);
+    probe.onload=()=>finish(probe.naturalWidth>=80&&probe.naturalHeight>=80);
     probe.onerror=()=>finish(false);probe.src=url;
    });
    if(ok)kept++;else{delete profiles[name];imageCache[name]=null;}
