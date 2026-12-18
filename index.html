@@ -648,6 +648,14 @@ main>p{color:#c6b397}
  .ideology-family-total{display:none}.ideology-family-body{padding:0 8px 14px 38px}
  .ideology-subgroup{padding:12px 0}.ideology-chip{font-size:.73rem;padding:8px 10px}
 }
+
+/* Correctif tactile : garder le bouton du menu au-dessus des éléments de la page */
+.site-nav{position:relative;z-index:9999;isolation:isolate}
+.site-nav-bar{position:relative;z-index:10000}
+.site-menu-toggle{position:relative;z-index:10001;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.site-menu-toggle span{pointer-events:none}
+.site-menu{z-index:10002}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
