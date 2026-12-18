@@ -686,6 +686,12 @@ main>p{color:#c6b397}
 .site-menu-disclosure>.site-menu button:hover,.site-menu-disclosure>.site-menu button.active{color:#fff4df!important;background:#48513a!important}
 @media(max-width:700px){.site-menu-disclosure>.site-menu{width:min(300px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important}}
 
+
+/* Navigation par liens réels, ouverture/fermeture pilotée par details */
+.site-menu-disclosure>.site-menu{pointer-events:none}
+.site-menu-disclosure[open]>.site-menu{pointer-events:auto}
+.site-menu-disclosure>.site-menu button{position:relative;z-index:2;pointer-events:auto}
+
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><details class="site-menu-disclosure" id="siteMenuDisclosure"><summary class="site-menu-toggle" aria-label="Ouvrir ou fermer le menu"><span></span><span></span><span></span></summary><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></details></div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
@@ -1776,14 +1782,16 @@ async function openThinkerProfile(name){
   : 'Profil indicatif construit à partir des positions théoriques attribuées à cet auteur. Ce n’est pas un résultat personnel ni une mesure scientifique.';
 }
 function switchCatalogPage(id){
+ const target=document.getElementById(id);
+ if(!target)return;
  ['peoplePage','ideologyPage','testPage'].forEach(x=>document.getElementById(x)?.classList.toggle('hidden',x!==id));
  document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  const disclosure=document.getElementById('siteMenuDisclosure');if(disclosure)disclosure.open=false;
- window.scrollTo({top:0,behavior:'smooth'});
+ requestAnimationFrame(()=>{target.scrollIntoView({behavior:'smooth',block:'start'});});
 }
 
 document.addEventListener('DOMContentLoaded',async()=>{
- document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',()=>switchCatalogPage(b.dataset.page)));
+ document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();switchCatalogPage(b.dataset.page);}));
  document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')e.currentTarget.classList.remove('open')});
  document.querySelector('.profile-close').addEventListener('click',()=>document.getElementById('profileModal').classList.remove('open'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('profileModal').classList.remove('open')});
