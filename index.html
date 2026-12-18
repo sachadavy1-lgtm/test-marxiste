@@ -1678,21 +1678,31 @@ async function validatePortraitCatalog(){
 }
 function normalizePortraitTitle(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 async function commonsExactPortrait(name,slug){
- // Dernier recours : recherche Commons limitée aux fichiers dont le titre contient le nom complet.
- // On évite cette recherche si le nom a été désambiguïsé (ex. Paul Mattick économiste).
+ // Recherche Commons en deux passes : nom complet, puis combinaison prénom + nom.
+ // Cela récupère les portraits dont le fichier est titré avec une variante du nom.
  const searchName=slug||name;
- try{
-  const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent('intitle:"'+searchName+'"')+'&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*';
-  const response=await fetch(api,{headers:{accept:'application/json'}});
-  if(!response.ok)return null;
-  const pages=Object.values((await response.json()).query?.pages||{});
-  const wanted=normalizePortraitTitle(searchName);
-  const match=pages.find(page=>{
-   const title=normalizePortraitTitle((page.title||'').replace(/^File:/i,''));
-   return title.includes(wanted)&&page.imageinfo?.[0]?.thumburl;
-  });
-  return match?.imageinfo?.[0]?.thumburl||null;
- }catch(e){return null}
+ const parts=normalizePortraitTitle(searchName).split(' ').filter(Boolean);
+ const first=parts.find(p=>p.length>2)||'';
+ const last=parts.length?parts[parts.length-1]:'';
+ const queries=[`intitle:"${searchName}"`];
+ if(first&&last&&first!==last)queries.push(`intitle:${first} intitle:${last}`);
+ for(const query of queries){
+  try{
+   const api='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(query)+'&gsrnamespace=6&gsrlimit=30&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*';
+   const response=await fetch(api,{headers:{accept:'application/json'}});
+   if(!response.ok)continue;
+   const pages=Object.values((await response.json()).query?.pages||{});
+   const candidates=pages.map(page=>{
+    const title=normalizePortraitTitle((page.title||'').replace(/^File:/i,''));
+    const full=normalizePortraitTitle(searchName);
+    const exact=title.includes(full);
+    const nameMatch=!!(first&&last&&title.includes(first)&&title.includes(last));
+    return {page,title,score:(exact?3:0)+(nameMatch?2:0)};
+   }).filter(x=>x.score>0&&x.page.imageinfo?.[0]?.thumburl).sort((a,b)=>b.score-a.score);
+   if(candidates.length)return candidates[0].page.imageinfo[0].thumburl;
+  }catch(e){}
+ }
+ return null;
 }
 async function getThinkerImage(name){
  if(Object.prototype.hasOwnProperty.call(imageCache,name))return imageCache[name];
