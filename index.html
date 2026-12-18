@@ -1274,8 +1274,9 @@ const additionalFigures = [
 ["Bernhard Reichenbach","Militant·es & révolutionnaires","Communisme de conseils allemand","Otto Rühle","Bernhard Reichenbach"],
 ["Karl Schröder","Militant·es & révolutionnaires","Communisme de conseils allemand","Otto Rühle","Karl Schröder (communist)"]
 ];
+const approximateProfiles=new Set();
 additionalFigures.forEach(([name,role,label,template,slug])=>{
- if(!profiles[name]&&profiles[template])profiles[name]=profiles[template].slice();
+ if(!profiles[name]&&profiles[template]){profiles[name]=profiles[template].slice();approximateProfiles.add(name);}
  if(!ideologies[name])ideologies[name]=label;
  if(!roleGroups[role].includes(name))roleGroups[role].push(name);
  if(slug&&!aliases[name])aliases[name]=slug;
@@ -1561,8 +1562,11 @@ async function openThinkerProfile(name){
  const bio=bioFallback[name]||data?.extract||('Auteur ou figure du mouvement ouvrier associé à la tradition suivante : '+ideologyFor(name)+'. Cette fiche présente son rattachement théorique dans le cadre du questionnaire ; elle ne prétend pas résumer toute son évolution intellectuelle.');
  const profile=profiles[name]||Array(12).fill(.5);
  const axesHtml=axes.map((a,i)=>{const v=Math.round(profile[i]*100);return '<div class="profile-axis"><div class="profile-axis-head"><span>'+a[0]+'</span><b>'+v+'%</b></div><div class="profile-axis-track"><div class="profile-axis-fill" style="width:'+v+'%"></div></div><small>'+a[1]+' ← / → '+a[2]+'</small></div>'}).join('');
- content.innerHTML='<div class="profile-top">'+(image?'<img src="'+image+'" alt="Portrait de '+name+'">':'<div class="profile-placeholder">'+name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()+'</div>')+'<div><div class="profile-current">COURANT / TRADITION</div><h2></h2><p class="profile-bio"></p></div></div><h3>Profil idéologique de référence · 12 axes</h3><div class="profile-axes">'+axesHtml+'</div><p class="profile-note">Profil indicatif construit à partir des positions théoriques attribuées à cet auteur. Ce n’est pas un résultat personnel ni une mesure scientifique.</p>';
+ content.innerHTML='<div class="profile-top">'+(image?'<img src="'+image+'" alt="Portrait de '+name+'">':'<div class="profile-placeholder">'+name.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase()+'</div>')+'<div><div class="profile-current">COURANT / TRADITION</div><h2></h2><p class="profile-bio"></p></div></div><h3>Profil idéologique de référence · 12 axes</h3><div class="profile-axes">'+axesHtml+'</div><p class="profile-note"></p>';
  content.querySelector('h2').textContent=name;content.querySelector('.profile-current').textContent=ideologyFor(name);content.querySelector('.profile-bio').textContent=bio;
+ content.querySelector('.profile-note').textContent=approximateProfiles.has(name)
+  ? 'Profil exploratoire : les axes sont rapprochés d’une tradition théorique voisine, faute d’une grille historique suffisamment établie. À lire comme une estimation, non comme une attribution certaine.'
+  : 'Profil indicatif construit à partir des positions théoriques attribuées à cet auteur. Ce n’est pas un résultat personnel ni une mesure scientifique.';
 }
 function switchCatalogPage(id){
  ['peoplePage','ideologyPage','testPage'].forEach(x=>document.getElementById(x)?.classList.toggle('hidden',x!==id));
