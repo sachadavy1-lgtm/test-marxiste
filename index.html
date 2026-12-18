@@ -1746,7 +1746,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('profileModal').classList.remove('open')});
  [...new Set(Object.values(roleByName).flat())].sort((a,b)=>a.localeCompare(b,'fr')).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;document.getElementById('peopleRole').appendChild(o)});
  document.getElementById('peopleSearch').addEventListener('input',buildPeopleCatalog);document.getElementById('peopleRole').addEventListener('change',buildPeopleCatalog);document.getElementById('ideologySearch').addEventListener('input',buildIdeologyCatalog);
- await validatePortraitCatalog();
+ const peopleCount=document.querySelector('#peoplePage .catalog-head .eyebrow');
+ if(peopleCount)peopleCount.textContent='Répertoire · '+Object.keys(profiles).length+' profils';
+ // Afficher les catalogues immédiatement : les portraits sont chargés ensuite à la demande.
  buildPeopleCatalog();buildIdeologyCatalog();
 
  loadProgress();
