@@ -1185,6 +1185,102 @@ const bioFallback={
 
 };
 const aliases={"Nadezhda Krupskaya":"Nadezhda Krupskaya","Julius Martov":"Julius Martov","Paul Levi":"Paul Levi","James Connolly":"James Connolly","M. N. Roy":"M. N. Roy","Bakounine":"Mikhail Bakunin","Vladimir Lénine":"Vladimir Lenin","Léon Trotski":"Leon Trotsky","Kōhei Saitō":"Kohei Saito","Kōjin Karatani":"Kojin Karatani","Isaak Roubine":"Isaak Illich Rubin","Evgueni Pachoukanis":"Evgeny Pashukanis","Georg Lukács":"Georg Lukacs","André Gunder Frank":"Andre Gunder Frank","Michael Lebowitz":"Michael A. Lebowitz","Vânia Bambirra":"Vania Bambirra","Neil Smith":"Neil Smith (geographer)","David McLellan":"David McLellan (political scientist)","Kevin Anderson":"Kevin B. Anderson","Chris Arthur":"Christopher John Arthur","Paul Mattick":"Paul Mattick (economist)","Ernst Lohoff":"Ernst Lohoff","Norbert Trenkle":"Norbert Trenkle","Grandizo Munis":"Grandizo Munis","Norman Geras":"Norman Geras","Patrick Murray":"Patrick Murray (philosopher)","Paul Mattick Jr.":"Paul Mattick Jr.","C. L. R. James":"C. L. R. James","John Bellamy Foster":"John Bellamy Foster","Robert Kurz":"Robert Kurz (philosopher)","Moishe Postone":"Moishe Postone","Alfred Sohn-Rethel":"Alfred Sohn-Rethel","Ernest Mandel":"Ernest Mandel","Amílcar Cabral":"Amilcar Cabral","Ruy Mauro Marini":"Ruy Mauro Marini","Walter Rodney":"Walter Rodney","Sylvia Pankhurst":"Sylvia Pankhurst","Grace Lee Boggs":"Grace Lee Boggs","Henri Simon":"Henri Simon (Socialisme ou Barbarie)","Evald Ilyenkov":"Evald Ilyenkov","István Mészáros":"István Mészáros","Bernard Friot":"Bernard Friot","Anselm Jappe":"Anselm Jappe","Marc Chirik":"Marc Chirik","Maximilien Rubel":"Maximilien Rubel","Jacques Camatte":"Jacques Camatte","Bruno Astarian":"Bruno Astarian","Roland Simon":"Roland Simon (theorist)","Karl Schröder":"Karl Schröder (communist)","Bernhard Reichenbach":"Bernhard Reichenbach","Anton Ciliga":"Ante Ciliga","Daniel Guérin":"Daniel Guérin","Pierre Naville":"Pierre Naville","Otto Bauer":"Otto Bauer","Franz Jakubowski":"Franz Jakubowski","Tony Cliff":"Tony Cliff","Hal Draper":"Hal Draper","Andreas Malm":"Andreas Malm","John Holloway":"John Holloway","Harry Cleaver":"Harry Cleaver","Franco Berardi":"Franco Berardi","Maria Mies":"Maria Mies","Pat Devine":"Pat Devine (economist)","David McNally":"David McNally (academic)","Leo Panitch":"Leo Panitch","Sam Gindin":"Sam Gindin","Shlomo Avineri":"Shlomo Avineri","Henri Alleg":"Henri Alleg","Jacques Duclos":"Jacques Duclos","Georges Politzer":"Georges Politzer","Roger Garaudy":"Roger Garaudy","Pierre-Philippe Rey":"Pierre-Philippe Rey","Charles Bettelheim":"Charles Bettelheim","Alain Lipietz":"Alain Lipietz","Michel Aglietta":"Michel Aglietta"};
+
+// Figures supplémentaires : profils de référence rapprochés d'un courant théorique documenté.
+// Les portraits sont résolus puis réellement chargés avant toute apparition dans le catalogue.
+const additionalFigures = [
+["Ellen Meiksins Wood","Philosophes","Marxisme politique","Perry Anderson","Ellen Meiksins Wood"],
+["G. A. Cohen","Philosophes","Marxisme analytique","Erik Olin Wright","G. A. Cohen"],
+["John Roemer","Économistes & critiques de l’économie","Marxisme analytique · économie politique","Erik Olin Wright","John Roemer"],
+["Nancy Fraser","Sociologues & théoriciens sociaux","Théorie critique · féminisme socialiste","Silvia Federici","Nancy Fraser"],
+["Sheila Rowbotham","Féministes & théoricien·nes du genre","Histoire sociale · féminisme socialiste","Silvia Federici","Sheila Rowbotham"],
+["Tithi Bhattacharya","Féministes & théoricien·nes du genre","Féminisme marxiste · théorie de la reproduction sociale","Silvia Federici","Tithi Bhattacharya"],
+["Cinzia Arruzza","Féministes & théoricien·nes du genre","Féminisme marxiste · théorie de la reproduction sociale","Silvia Federici","Cinzia Arruzza"],
+["Aijaz Ahmad","Philosophes","Marxisme · critique postcoloniale","Samir Amin","Aijaz Ahmad"],
+["Vijay Prashad","Historiens & historiennes","Marxisme · histoire anticoloniale","Samir Amin","Vijay Prashad"],
+["Prabhat Patnaik","Économistes & critiques de l’économie","Économie politique marxiste","Samir Amin","Prabhat Patnaik"],
+["Utsa Patnaik","Économistes & critiques de l’économie","Économie politique marxiste · impérialisme","Samir Amin","Utsa Patnaik"],
+["Jairus Banaji","Historiens & historiennes","Marxisme historique · modes de production","Isaak Roubine","Jairus Banaji"],
+["Peter Hudis","Philosophes","Marxisme humaniste · critique de l’aliénation","Raya Dunayevskaya","Peter Hudis"],
+["Peter Thomas","Philosophes","Marxisme gramscien","Antonio Gramsci","Peter Thomas (philosopher)"],
+["Alberto Toscano","Philosophes","Théorie critique contemporaine","Slavoj Žižek","Alberto Toscano"],
+["Jodi Dean","Philosophes","Marxisme · théorie politique","Slavoj Žižek","Jodi Dean (political theorist)"],
+["Cedric J. Robinson","Historiens & historiennes","Marxisme noir · tradition radicale noire","C. L. R. James","Cedric James Robinson"],
+["Mike Davis","Historiens & historiennes","Marxisme · histoire urbaine et écologie","David Harvey","Mike Davis (historian)"],
+["Raymond Williams","Philosophes","Marxisme culturel · matérialisme culturel","Antonio Gramsci","Raymond Williams (critic)"],
+["Stuart Hall","Philosophes","Marxisme culturel · études culturelles","Antonio Gramsci","Stuart Hall (cultural theorist)"],
+["E. San Juan Jr.","Philosophes","Marxisme · critique anticoloniale","Frantz Fanon","E. San Juan Jr."],
+["A. L. Morton","Historiens & historiennes","Histoire marxiste britannique","Franz Mehring","A. L. Morton"],
+["John Saville","Historiens & historiennes","Histoire sociale marxiste","E. P. Thompson","John Saville (historian)"],
+["Eric Hobsbawm","Historiens & historiennes","Histoire marxiste","Perry Anderson","Eric Hobsbawm"],
+["Raphael Samuel","Historiens & historiennes","Histoire sociale marxiste","E. P. Thompson","Raphael Samuel"],
+["Christopher Hill","Historiens & historiennes","Histoire marxiste britannique","Franz Mehring","Christopher Hill (historian)"],
+["Rodney Hilton","Historiens & historiennes","Histoire marxiste médiévale","Franz Mehring","Rodney Hilton"],
+["E. H. Carr","Historiens & historiennes","Histoire sociale et politique","Perry Anderson","Edward Hallett Carr"],
+["August Thalheimer","Philosophes","Communisme de conseils · communisme allemand","Karl Korsch","August Thalheimer"],
+["Heinrich Brandler","Militant·es & révolutionnaires","Communisme allemand · opposition de droite","Karl Kautsky","Heinrich Brandler"],
+["Paul Frölich","Historiens & historiennes","Communisme spartakiste · histoire ouvrière","Franz Mehring","Paul Frölich"],
+["Arkadi Maslow","Militant·es & révolutionnaires","Communisme de gauche allemand","Rosa Luxemburg","Arkadi Maslow"],
+["Ruth Fischer","Militant·es & révolutionnaires","Communisme allemand","Rosa Luxemburg","Ruth Fischer"],
+["Béla Kun","Militant·es & révolutionnaires","Communisme révolutionnaire hongrois","Vladimir Lénine","Béla Kun"],
+["Mátyás Rákosi","Militant·es & révolutionnaires","Communisme hongrois","Vladimir Lénine","Mátyás Rákosi"],
+["József Révai","Philosophes","Marxisme hongrois","Georg Lukács","József Révai"],
+["Kurt Eisner","Militant·es & révolutionnaires","Socialisme révolutionnaire allemand","Rosa Luxemburg","Kurt Eisner"],
+["Ernst Toller","Militant·es & révolutionnaires","Socialisme révolutionnaire allemand","Rosa Luxemburg","Ernst Toller"],
+["Kōtoku Shūsui","Philosophes","Socialisme révolutionnaire japonais","Rosa Luxemburg","Shūsui Kōtoku"],
+["Tosaka Jun","Philosophes","Marxisme japonais · matérialisme","Georg Lukács","Jun Tosaka"],
+["Kawakami Hajime","Économistes & critiques de l’économie","Économie politique marxiste japonaise","Isaak Roubine","Hajime Kawakami"],
+["Li Dazhao","Militant·es & révolutionnaires","Marxisme chinois · mouvement révolutionnaire","Mao Zedong","Li Dazhao"],
+["Qu Qiubai","Militant·es & révolutionnaires","Marxisme chinois · communisme révolutionnaire","Mao Zedong","Qu Qiubai"],
+["Chen Boda","Philosophes","Marxisme chinois · maoïsme","Mao Zedong","Chen Boda"],
+["Zhou Enlai","Militant·es & révolutionnaires","Communisme chinois","Mao Zedong","Zhou Enlai"],
+["Deng Xiaoping","Militant·es & révolutionnaires","Communisme chinois · réforme économique","Mao Zedong","Deng Xiaoping"],
+["Kim Il Sung","Militant·es & révolutionnaires","Communisme coréen","Mao Zedong","Kim Il Sung"],
+["Thomas Sankara","Militant·es & révolutionnaires","Socialisme révolutionnaire africain","Amílcar Cabral","Thomas Sankara"],
+["Kwame Nkrumah","Militant·es & révolutionnaires","Socialisme africain · panafricanisme","Amílcar Cabral","Kwame Nkrumah"],
+["Agostinho Neto","Militant·es & révolutionnaires","Marxisme · anticolonialisme africain","Amílcar Cabral","Agostinho Neto"],
+["Julius Nyerere","Militant·es & révolutionnaires","Socialisme africain · ujamaa","Amílcar Cabral","Julius Nyerere"],
+["Aimé Césaire","Philosophes","Anticolonialisme · négritude et communisme","Frantz Fanon","Aimé Césaire"],
+["W. E. B. Du Bois","Historiens & historiennes","Marxisme noir · antiracisme","C. L. R. James","W. E. B. Du Bois"],
+["José Revueltas","Philosophes","Marxisme critique mexicain","Raya Dunayevskaya","José Revueltas"],
+["Tran Duc Thao","Philosophes","Phénoménologie marxiste","Jean-Paul Sartre","Tran Duc Thao"],
+["Henriette Roland Holst","Féministes & théoricien·nes du genre","Socialisme révolutionnaire néerlandais","Rosa Luxemburg","Henriette Roland Holst"],
+["Karl Renner","Théoriciens politiques & de l’État","Austromarxisme","Karl Kautsky","Karl Renner"],
+["Kurt Tucholsky","Historiens & historiennes","Socialisme allemand · critique culturelle","Bertolt Brecht","Kurt Tucholsky"],
+["Maximilien Rubel","Philosophes","Marxisme critique · critique du bolchevisme","Maximilien Rubel","Maximilien Rubel"],
+["Boris Kagarlitsky","Sociologues & théoriciens sociaux","Marxisme russe contemporain","Perry Anderson","Boris Kagarlitsky"],
+["Michael Burawoy","Sociologues & théoriciens sociaux","Sociologie marxiste","Erik Olin Wright","Michael Burawoy"],
+["Leo Kofler","Philosophes","Marxisme critique · théorie sociale","Georg Lukács","Leo Kofler"],
+["Alfred Schmidt","Philosophes","École de Francfort · matérialisme","Theodor Adorno","Alfred Schmidt (philosopher)"],
+["Hans-Jürgen Krahl","Philosophes","Théorie critique · marxisme étudiant","Theodor Adorno","Hans-Jürgen Krahl"],
+["Rudi Dutschke","Militant·es & révolutionnaires","Nouvelle gauche allemande","Herbert Marcuse","Rudi Dutschke"],
+["Oskar Negt","Philosophes","Théorie critique · espace public","Theodor Adorno","Oskar Negt"],
+["Claus Offe","Sociologues & théoriciens sociaux","Théorie critique · sociologie politique","Nicos Poulantzas","Claus Offe"],
+["Joachim Hirsch","Théoriciens politiques & de l’État","Dérivation de l’État · marxisme allemand","Nicos Poulantzas","Joachim Hirsch"],
+["Bob Jessop","Théoriciens politiques & de l’État","Marxisme stratégique-relationnel","Nicos Poulantzas","Bob Jessop"],
+["Simon Clarke","Économistes & critiques de l’économie","Critique marxiste de l’économie politique","Paul Mattick","Simon Clarke (sociologist)"],
+["Harry Braverman","Économistes & critiques de l’économie","Marxisme · procès de travail","Paul Baran","Harry Braverman"],
+["David Montgomery","Historiens & historiennes","Histoire ouvrière américaine","E. P. Thompson","David Montgomery (historian)"],
+["Philip S. Foner","Historiens & historiennes","Histoire ouvrière américaine","Franz Mehring","Philip S. Foner"],
+["Herbert Aptheker","Historiens & historiennes","Histoire marxiste américaine","Franz Mehring","Herbert Aptheker"],
+["Paul Baran","Économistes & critiques de l’économie","Économie politique marxiste","Samir Amin","Paul Baran"],
+["Paul Mattick Jr.","Économistes & critiques de l’économie","Critique de l’économie politique","Paul Mattick","Paul Mattick Jr."],
+["Hans-Georg Backhaus","Économistes & critiques de l’économie","Nouvelle lecture de Marx · théorie de la valeur","Isaak Roubine","Hans-Georg Backhaus"],
+["Helmut Reichelt","Économistes & critiques de l’économie","Nouvelle lecture de Marx · théorie de la valeur","Isaak Roubine","Helmut Reichelt"],
+["Ingo Elbe","Philosophes","Nouvelle lecture de Marx","Moishe Postone","Ingo Elbe"],
+["Tomasz Konicz","Économistes & critiques de l’économie","Critique de la valeur · crise du capitalisme","Robert Kurz","Tomasz Konicz"],
+["Franz Jakubowski","Philosophes","Marxisme critique · théorie de l’État","Karl Korsch","Franz Jakubowski"],
+["Anton Ciliga","Historiens & historiennes","Communisme de gauche · critique du stalinisme","Victor Serge","Anton Ciliga"],
+["Bernhard Reichenbach","Militant·es & révolutionnaires","Communisme de conseils allemand","Otto Rühle","Bernhard Reichenbach"],
+["Karl Schröder","Militant·es & révolutionnaires","Communisme de conseils allemand","Otto Rühle","Karl Schröder (communist)"]
+];
+additionalFigures.forEach(([name,role,label,template,slug])=>{
+ if(!profiles[name]&&profiles[template])profiles[name]=profiles[template].slice();
+ if(!ideologies[name])ideologies[name]=label;
+ if(!roleGroups[role].includes(name))roleGroups[role].push(name);
+ if(slug&&!aliases[name])aliases[name]=slug;
+});
+
 const noPortraits=new Set();
 const summaryCache={},imageCache={};
 // Portraits dont l’identité a été vérifiée sur les pages biographiques correspondantes.
@@ -1317,8 +1413,8 @@ const photoObserver=typeof IntersectionObserver!=='undefined'?new IntersectionOb
   const img=entry.target;photoObserver.unobserve(img);const name=img.dataset.thinker;
   getThinkerImage(name).then(url=>{
    if(!img.isConnected)return;
-   if(url){img.onload=()=>img.classList.add('loaded');img.onerror=()=>img.replaceWith(thinkerPlaceholder(name));img.src=url}
-   else img.replaceWith(thinkerPlaceholder(name));
+   if(url){img.onload=()=>img.classList.add('loaded');img.onerror=()=>img.closest('.thinker-card')?.remove();img.src=url}
+   else img.closest('.thinker-card')?.remove();
   }).catch(()=>{if(img.isConnected)img.replaceWith(thinkerPlaceholder(name))});
  }
 }),{rootMargin:'500px 0px'}):null;
@@ -1358,13 +1454,32 @@ async function wikidataPortrait(name,slug){
   return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(filename);
  }catch(e){return null}
 }
-// Le catalogue ne conserve que les personnalités disposant d’un portrait explicitement référencé.
+// Les profils ne sont conservés que si leur portrait est réellement chargeable.
 verifiedPortraitUrls["Andre Gunder Frank"]=verifiedPortraitUrls["André Gunder Frank"];
-const portraitedNames=new Set([...Object.keys(verifiedPortraitUrls),...Object.keys(curatedPortraitFiles)]);
-Object.keys(profiles).forEach(name=>{if(!portraitedNames.has(name))delete profiles[name];});
-Object.entries(roleGroups).forEach(([role,names])=>{roleGroups[role]=names.filter(name=>Object.prototype.hasOwnProperty.call(profiles,name));});
-Object.keys(roleByName).forEach(name=>delete roleByName[name]);
-Object.entries(roleGroups).forEach(([role,names])=>names.forEach(name=>{if(!roleByName[name])roleByName[name]=[role];}));
+async function validatePortraitCatalog(){
+ const names=Object.keys(profiles);let cursor=0,kept=0;
+ const worker=async()=>{
+  while(cursor<names.length){
+   const name=names[cursor++];
+   let url=null;
+   try{url=await Promise.race([getThinkerImage(name),new Promise(resolve=>setTimeout(()=>resolve(null),12000))]);}catch(e){}
+   let ok=false;
+   if(url)ok=await new Promise(resolve=>{
+    const probe=new Image();let settled=false;
+    const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);probe.onload=null;probe.onerror=null;resolve(value)};
+    const timer=setTimeout(()=>finish(false),9000);
+    probe.onload=()=>finish(probe.naturalWidth>0&&probe.naturalHeight>0);
+    probe.onerror=()=>finish(false);probe.src=url;
+   });
+   if(ok)kept++;else{delete profiles[name];imageCache[name]=null;}
+  }
+ };
+ await Promise.all(Array.from({length:8},worker));
+ Object.entries(roleGroups).forEach(([role,names])=>{roleGroups[role]=names.filter(name=>Object.prototype.hasOwnProperty.call(profiles,name));});
+ Object.keys(roleByName).forEach(name=>delete roleByName[name]);
+ Object.entries(roleGroups).forEach(([role,names])=>names.forEach(name=>{if(!roleByName[name])roleByName[name]=[role];}));
+ return kept;
+}
 function normalizePortraitTitle(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
 async function commonsExactPortrait(name,slug){
  // Dernier recours : recherche Commons limitée aux fichiers dont le titre contient le nom complet.
@@ -1428,7 +1543,7 @@ function buildPeopleCatalog(){
  const query=(document.getElementById('peopleSearch')?.value||'').trim().toLocaleLowerCase('fr'),role=document.getElementById('peopleRole')?.value||'';
  const names=Object.keys(profiles).filter(n=>(!query||(n+' '+ideologyFor(n)+' '+roleFor(n)).toLocaleLowerCase('fr').includes(query))&&(!role||roleFor(n).split(' · ').includes(role))).sort((a,b)=>a.localeCompare(b,'fr'));
  const groups={};names.forEach(n=>roleFor(n).split(' · ').forEach(r=>{if(role&&r!==role)return;(groups[r]??=[]).push(n)}));
- Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([group,items])=>{const section=document.createElement('section');section.className='catalog-group';const h=document.createElement('h3');h.textContent=group+' · '+items.length;section.appendChild(h);const grid=document.createElement('div');grid.className='catalog-grid';items.forEach(n=>{const btn=document.createElement('button');btn.className='thinker-card';btn.type='button';btn.addEventListener('click',()=>openThinkerProfile(n));const img=document.createElement('img');img.alt='Portrait de '+n;img.loading='lazy';img.dataset.thinker=n;img.style.display='block';const pic=document.createElement('span');pic.className='initials';pic.textContent=n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();img.onerror=()=>img.replaceWith(pic);btn.appendChild(img);const copy=document.createElement('span');copy.innerHTML='<b></b><small></small>';copy.querySelector('b').textContent=n;copy.querySelector('small').textContent=ideologyFor(n);btn.appendChild(copy);grid.appendChild(btn)});section.appendChild(grid);host.appendChild(section);section.querySelectorAll('img[data-thinker]').forEach(img=>{if(photoObserver)photoObserver.observe(img);else getThinkerImage(img.dataset.thinker).then(url=>{if(url){img.onerror=()=>img.replaceWith(thinkerPlaceholder(img.dataset.thinker));img.src=url}else img.replaceWith(thinkerPlaceholder(img.dataset.thinker))}).catch(()=>img.replaceWith(thinkerPlaceholder(img.dataset.thinker)))})});
+ Object.entries(groups).sort(([a],[b])=>a.localeCompare(b,'fr')).forEach(([group,items])=>{const section=document.createElement('section');section.className='catalog-group';const h=document.createElement('h3');h.textContent=group+' · '+items.length;section.appendChild(h);const grid=document.createElement('div');grid.className='catalog-grid';items.forEach(n=>{const btn=document.createElement('button');btn.className='thinker-card';btn.type='button';btn.addEventListener('click',()=>openThinkerProfile(n));const img=document.createElement('img');img.alt='Portrait de '+n;img.loading='lazy';img.dataset.thinker=n;img.style.display='block';const pic=document.createElement('span');pic.className='initials';pic.textContent=n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();img.onerror=()=>img.replaceWith(pic);btn.appendChild(img);const copy=document.createElement('span');copy.innerHTML='<b></b><small></small>';copy.querySelector('b').textContent=n;copy.querySelector('small').textContent=ideologyFor(n);btn.appendChild(copy);grid.appendChild(btn)});section.appendChild(grid);host.appendChild(section);section.querySelectorAll('img[data-thinker]').forEach(img=>{if(photoObserver)photoObserver.observe(img);else getThinkerImage(img.dataset.thinker).then(url=>{if(url){img.onerror=()=>img.closest('.thinker-card')?.remove();img.src=url}else img.closest('.thinker-card')?.remove()}).catch(()=>img.replaceWith(thinkerPlaceholder(img.dataset.thinker)))})});
  if(!names.length)host.innerHTML='<div class="catalog-empty">Aucune personnalité ne correspond à cette recherche.</div>';
 }
 function buildIdeologyCatalog(){
@@ -1460,13 +1575,14 @@ function switchCatalogPage(id){
  document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const menu=document.getElementById('siteMenu'),toggle=document.querySelector('.site-menu-toggle');menu?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Ouvrir le menu');window.scrollTo({top:0,behavior:'smooth'});
 }
 
-document.addEventListener('DOMContentLoaded',()=>{
+document.addEventListener('DOMContentLoaded',async()=>{
  const menuToggle=document.querySelector('.site-menu-toggle'),siteMenu=document.getElementById('siteMenu');menuToggle.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')!=='true';menuToggle.setAttribute('aria-expanded',String(open));menuToggle.setAttribute('aria-label',open?'Fermer le menu':'Ouvrir le menu');siteMenu.classList.toggle('open',open)});document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',()=>switchCatalogPage(b.dataset.page)));document.addEventListener('click',e=>{if(!e.target.closest('.site-nav')){siteMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Ouvrir le menu')}});
  document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')e.currentTarget.classList.remove('open')});
  document.querySelector('.profile-close').addEventListener('click',()=>document.getElementById('profileModal').classList.remove('open'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('profileModal').classList.remove('open')});
  [...new Set(Object.values(roleByName).flat())].sort((a,b)=>a.localeCompare(b,'fr')).forEach(r=>{const o=document.createElement('option');o.value=r;o.textContent=r;document.getElementById('peopleRole').appendChild(o)});
  document.getElementById('peopleSearch').addEventListener('input',buildPeopleCatalog);document.getElementById('peopleRole').addEventListener('change',buildPeopleCatalog);document.getElementById('ideologySearch').addEventListener('input',buildIdeologyCatalog);
+ await validatePortraitCatalog();
  buildPeopleCatalog();buildIdeologyCatalog();
 
  loadProgress();
