@@ -1849,7 +1849,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   // Ouvrir une fenêtre immédiatement pour préserver le geste utilisateur dans Safari
   // et les navigateurs intégrés (TikTok, Instagram, etc.).
   const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  const inApp=/TikTok|Bytedance|Instagram|FBAN|FBAV|; wv\\)/i.test(navigator.userAgent);
+  const inApp=/(TikTok|Bytedance|Instagram|FBAN|FBAV|wv)/i.test(navigator.userAgent);
   if(mobile||inApp){try{preview=window.open('about:blank','_blank');}catch(e){}}
   const cleanup=()=>{
    if(exportStyle){exportStyle.remove();exportStyle=null;}
@@ -1895,12 +1895,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
     jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
     pagebreak:{mode:['avoid-all']}
    }).from(poster).toPdf();
-   const blob=await worker.output('blob');
+   const blob=await worker.outputPdf('blob');
    if(!blob||blob.size<1000)throw new Error('Le fichier PDF généré est vide.');
    const file=new File([blob],filename,{type:'application/pdf'});
    const url=URL.createObjectURL(blob);
    const isIOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-   const inApp=/TikTok|Bytedance|Instagram|FBAN|FBAV|; wv\)/i.test(navigator.userAgent);
    let shared=false;
    // Sur iOS, la feuille de partage permet d'enregistrer directement dans Fichiers.
    if(navigator.share&&navigator.canShare){
