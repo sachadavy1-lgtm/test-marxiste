@@ -656,7 +656,12 @@ main>p{color:#c6b397}
 .site-menu-toggle span{pointer-events:none}
 .site-menu{z-index:10002}
 
-</style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><button type="button" class="site-menu-toggle" onclick="var m=document.getElementById('siteMenu');var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',String(o));this.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');m.classList.toggle('open',o)" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button></div><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></nav>
+/* Menu natif : ouverture gérée par le navigateur, sans dépendre de JavaScript */
+.site-menu-shell{position:relative;margin:0;padding:0}
+.site-menu-shell>.site-menu-toggle{display:flex;list-style:none}
+.site-menu-shell>.site-menu-toggle::-webkit-details-marker{display:none}
+.site-menu-shell[open]>.site-menu{display:flex;flex-direction:column}
+</style></head><body><main><nav class="site-nav" aria-label="Navigation principale"><div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span><details class="site-menu-shell"><summary class="site-menu-toggle" aria-label="Ouvrir le menu"><span></span><span></span><span></span></summary><div class="site-menu" id="siteMenu"><button type="button" data-page="testPage" class="active">Faire le test</button><button type="button" data-page="peoplePage">Personnalités</button><button type="button" data-page="ideologyPage">Idéologies</button></div></details></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 128 profils</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div></section>
 <div id="testPage">
@@ -1747,11 +1752,11 @@ async function openThinkerProfile(name){
 }
 function switchCatalogPage(id){
  ['peoplePage','ideologyPage','testPage'].forEach(x=>document.getElementById(x)?.classList.toggle('hidden',x!==id));
- document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const menu=document.getElementById('siteMenu'),toggle=document.querySelector('.site-menu-toggle');menu?.classList.remove('open');toggle?.setAttribute('aria-expanded','false');toggle?.setAttribute('aria-label','Ouvrir le menu');window.scrollTo({top:0,behavior:'smooth'});
+ document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));const menu=document.getElementById('siteMenu'),toggle=document.querySelector('.site-menu-toggle'),shell=document.querySelector('.site-menu-shell');menu?.classList.remove('open');if(shell)shell.open=false;toggle?.setAttribute('aria-label','Ouvrir le menu');window.scrollTo({top:0,behavior:'smooth'});
 }
 
 document.addEventListener('DOMContentLoaded',async()=>{
- const menuToggle=document.querySelector('.site-menu-toggle'),siteMenu=document.getElementById('siteMenu');document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',()=>switchCatalogPage(b.dataset.page)));document.addEventListener('click',e=>{if(!e.target.closest('.site-nav')){siteMenu.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.setAttribute('aria-label','Ouvrir le menu')}});
+ const menuToggle=document.querySelector('.site-menu-toggle'),siteMenu=document.getElementById('siteMenu'),menuShell=document.querySelector('.site-menu-shell');document.querySelectorAll('.site-menu [data-page]').forEach(b=>b.addEventListener('click',()=>switchCatalogPage(b.dataset.page)));document.addEventListener('click',e=>{if(!e.target.closest('.site-nav')){siteMenu.classList.remove('open');menuShell.open=false;menuToggle.setAttribute('aria-label','Ouvrir le menu')}});
  document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')e.currentTarget.classList.remove('open')});
  document.querySelector('.profile-close').addEventListener('click',()=>document.getElementById('profileModal').classList.remove('open'));
  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('profileModal').classList.remove('open')});
