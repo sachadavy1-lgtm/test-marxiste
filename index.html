@@ -1849,7 +1849,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   // Ouvrir une fenêtre immédiatement pour préserver le geste utilisateur dans Safari
   // et les navigateurs intégrés (TikTok, Instagram, etc.).
   const mobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-  if(mobile){try{preview=window.open('about:blank','_blank');}catch(e){}}
+  const inApp=/TikTok|Bytedance|Instagram|FBAN|FBAV|; wv\\)/i.test(navigator.userAgent);
+  if(mobile||inApp){try{preview=window.open('about:blank','_blank');}catch(e){}}
   const cleanup=()=>{
    if(exportStyle){exportStyle.remove();exportStyle=null;}
    if(oldStyle===null)poster.removeAttribute('style');else poster.setAttribute('style',oldStyle);
@@ -1908,7 +1909,6 @@ document.addEventListener('DOMContentLoaded',async()=>{
    if(shared){if(preview&&!preview.closed)preview.close();}
    else if((isIOS||inApp)&&preview&&!preview.closed){
     preview.location.href=url;
-    preview.document.title='Ton résultat Praxis Values — PDF';
    }else{
     const link=document.createElement('a');link.href=url;link.download=filename;link.target='_blank';link.rel='noopener';
     document.body.appendChild(link);link.click();link.remove();
