@@ -1473,6 +1473,8 @@ async function validatePortraitCatalog(){
  Object.entries(roleGroups).forEach(([role,names])=>{roleGroups[role]=names.filter(name=>Object.prototype.hasOwnProperty.call(profiles,name));});
  Object.keys(roleByName).forEach(name=>delete roleByName[name]);
  Object.entries(roleGroups).forEach(([role,names])=>names.forEach(name=>{if(!roleByName[name])roleByName[name]=[role];}));
+ const countLabel=document.querySelector('#peoplePage .catalog-head .eyebrow');
+ if(countLabel)countLabel.textContent='Répertoire · '+kept+' profils';
  return kept;
 }
 function normalizePortraitTitle(value){return (value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase().replace(/[^a-z0-9]+/g," ").trim();}
