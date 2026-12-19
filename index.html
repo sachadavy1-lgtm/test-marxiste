@@ -1006,6 +1006,8 @@ async function renderFeaturedThinker(match){
 }
 function restart(){answers=Array(activeQuestions.length).fill(null);index=0;try{localStorage.removeItem(SAVE_KEY)}catch(e){}document.getElementById('results').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();window.scrollTo(0,0)}
 
+profiles["Tarte"]=[0.96,0.08,0.18,0.12,0.92,0.75,1.00,0.88,0.84,0.95,0.07,0.91];
+
 const ideologies={
   "Karl Marx": "Marxisme classique · matérialisme historique",
   "Friedrich Engels": "Marxisme classique",
@@ -1198,7 +1200,8 @@ const ideologies={
 "Erich Mühsam":"Anarchisme · communisme de conseils",
 "Wilhelm Pieck":"Communisme allemand · SED",
 "Marta Harnecker":"Marxisme latino-américain · pédagogie politique",
-"Victor Adler":"Social-démocratie autrichienne · austromarxisme"
+"Victor Adler":"Social-démocratie autrichienne · austromarxisme",
+"Tarte":"Tarte est le créateur de Praxis Values, un projet consacré à l’exploration des différentes traditions marxistes, socialistes et communistes. À travers ce site, il cherche à rendre accessibles les courants de pensée, leurs divergences théoriques et les grands penseurs qui ont contribué à leur développement. Le projet s’inscrit dans un intérêt plus large pour la philosophie, l’économie politique et l’histoire des mouvements révolutionnaires."
 
 };
 function ideologyFor(name){return ideologies[name]||'Marxisme révolutionnaire · courant à préciser';}
@@ -1471,6 +1474,9 @@ additionalFigures.forEach(([name,role,label,template,slug])=>{
  if(!roleGroups[role].includes(name))roleGroups[role].push(name);
  if(slug&&!aliases[name])aliases[name]=slug;
 });
+if(!roleGroups["Philosophes"].includes("Tarte"))roleGroups["Philosophes"].push("Tarte");
+ideologies["Tarte"]="Marxisme · philosophie politique · matérialisme historique";
+
 // Reconstituer l’index des catégories après l’ajout des nouveaux profils.
 Object.keys(roleByName).forEach(name=>delete roleByName[name]);
 Object.entries(roleGroups).forEach(([role,names])=>names.forEach(name=>{if(!roleByName[name])roleByName[name]=[role];}));
