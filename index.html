@@ -1837,11 +1837,21 @@ document.addEventListener('DOMContentLoaded',async()=>{
  document.getElementById('peopleSearch').addEventListener('input',buildPeopleCatalog);document.getElementById('peopleRole').addEventListener('change',buildPeopleCatalog);document.getElementById('ideologySearch').addEventListener('input',buildIdeologyCatalog);
  const peopleCount=document.querySelector('#peoplePage .catalog-head .eyebrow');
  if(peopleCount)peopleCount.textContent='Répertoire · '+Object.keys(profiles).length+' profils';
- // Afficher immédiatement le répertoire : les portraits se chargent individuellement.
+ // Afficher immédiatement le répertoire, puis vérifier chaque portrait en arrière-plan.
  buildPeopleCatalog();
  buildIdeologyCatalog();
  const count=document.querySelector('#peoplePage .catalog-head .eyebrow');
- if(count)count.textContent='Répertoire · '+Object.keys(profiles).length+' penseurs';
+ if(count)count.textContent='Répertoire · '+Object.keys(profiles).length+' penseurs · vérification des portraits…';
+ validatePortraitCatalog().then(kept=>{
+  buildPeopleCatalog();
+  buildIdeologyCatalog();
+  const finalCount=document.querySelector('#peoplePage .catalog-head .eyebrow');
+  if(finalCount)finalCount.textContent='Répertoire · '+kept+' penseurs avec portrait';
+ }).catch(error=>{
+  console.error('Vérification des portraits impossible :',error);
+  const label=document.querySelector('#peoplePage .catalog-head .eyebrow');
+  if(label)label.textContent='Répertoire · '+Object.keys(profiles).length+' penseurs';
+ });
 
  loadProgress();
  document.querySelectorAll('.modeBtn').forEach(b=>b.addEventListener('click',()=>{mode=Number(b.dataset.mode);activeQuestions=questionModes[mode];answers=Array(activeQuestions.length).fill(null);index=0;document.querySelectorAll('.modeBtn').forEach(x=>x.classList.toggle('selected',x===b));try{localStorage.removeItem(SAVE_KEY)}catch(e){}document.getElementById('resumeNotice').textContent='';document.getElementById('startBtn').textContent='Commencer le test';}));
