@@ -1476,6 +1476,25 @@ const additionalFigures = [
 ["Christian Zeller", "Géographes & écologues", "Écomarxisme · géographie critique", "David Harvey", "Christian Zeller (geographer)"]
 ];
 const approximateProfiles=new Set();
+approximateProfiles.add("Frédéric Lordon");
+approximateProfiles.add("André Orléan");
+approximateProfiles.add("Robert Boyer");
+approximateProfiles.add("Michel Husson");
+approximateProfiles.add("Cédric Durand");
+approximateProfiles.add("Benjamin Coriat");
+approximateProfiles.add("Thomas Coutrot");
+approximateProfiles.add("Dominique Plihon");
+approximateProfiles.add("André Gorz");
+approximateProfiles.add("Yanis Varoufakis");
+approximateProfiles.add("Thomas Piketty");
+approximateProfiles.add("Mariana Mazzucato");
+approximateProfiles.add("Ha-Joon Chang");
+approximateProfiles.add("Wolfgang Streeck");
+approximateProfiles.add("Tiqqun");
+approximateProfiles.add("Comité invisible");
+approximateProfiles.add("Endnotes");
+approximateProfiles.add("Théorie communiste");
+approximateProfiles.add("Jacques Camatte");
 additionalFigures.forEach(([name,role,label,template,slug])=>{
  if(!profiles[name]&&profiles[template]){profiles[name]=profiles[template].slice();approximateProfiles.add(name);}
  if(!ideologies[name])ideologies[name]=label;
