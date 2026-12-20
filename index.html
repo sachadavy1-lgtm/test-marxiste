@@ -783,7 +783,7 @@ const questionModes = {
  180: questions.map((q,i)=>[q[0],q[1],questionPolarity[i]]).concat(extra60,extra120)
 };
 let mode=60, activeQuestions=questionModes[60], answers=Array(activeQuestions.length).fill(null), index=0;
-const SAVE_KEY='profil-marxiste-progress-v3';
+const SAVE_KEY='profil-marxiste-progress-v4';
 function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({mode,index,answers}));const el=document.getElementById('saveStatus');if(el)el.textContent='Progression sauvegardée automatiquement sur cet appareil.';}catch(e){const el=document.getElementById('saveStatus');if(el)el.textContent='Sauvegarde indisponible dans ce navigateur.';}}
 function loadProgress(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');if(x&&questionModes[x.mode]&&Array.isArray(x.answers)){mode=x.mode;activeQuestions=questionModes[mode];answers=activeQuestions.map((_,i)=>Number.isInteger(x.answers[i])?x.answers[i]:null);index=Math.max(0,Math.min(activeQuestions.length-1,x.index||0));return true;}}catch(e){}return false;}
 
@@ -801,9 +801,38 @@ function render(){
 }
 function move(d){if(d<0){index=Math.max(0,index-1);saveProgress();render();}}
 function scores(){
- let sums=axes.map(()=>({s:0,n:0}));
- activeQuestions.forEach((q,i)=>{let a=answers[i];if(a===null)return;let axisName=q[0]==='Classe'?'Sujet révolutionnaire':q[0];let ax=axes.findIndex(x=>x[0]===axisName);let polarity=q[2];let normalized=(a-1)/4;sums[ax].s+=polarity===1?normalized:1-normalized;sums[ax].n++});
- return sums.map(x=>x.n?x.s/x.n:0.5);
+ // Chaque axe possède son propre compteur de points.
+ // Réponse 1 à 5 = -2, -1, 0, +1 ou +2 points.
+ // La polarité de la question indique le sens dans lequel les points sont attribués.
+ const aliases={
+  'Classe':'Sujet révolutionnaire',
+  'Sujet de classe':'Sujet révolutionnaire',
+  'Révolution':'Révolution',
+  'État':'État',
+  'Organisation':'Organisation',
+  'Économie':'Économie',
+  'Démocratie':'Démocratie',
+  'Internationalisme':'Internationalisme',
+  'Dialectique':'Dialectique',
+  'Matérialisme':'Matérialisme',
+  'Impérialisme':'Impérialisme',
+  'Transition':'Transition',
+  'Philosophie':'Philosophie'
+ };
+ const totals=axes.map(()=>({points:0,max:0,answered:0}));
+ activeQuestions.forEach((q,i)=>{
+  const answer=answers[i];
+  if(answer===null||!Number.isInteger(answer))return;
+  const axisName=aliases[q[0]]||q[0];
+  const axisIndex=axes.findIndex(axis=>axis[0]===axisName);
+  if(axisIndex<0){console.warn('Question sans axe reconnu :',q[0],q[1]);return;}
+  const polarity=q[2]===-1?-1:1;
+  const earned=(answer-3)*polarity;
+  totals[axisIndex].points+=earned;
+  totals[axisIndex].max+=2;
+  totals[axisIndex].answered++;
+ });
+ return totals.map(axis=>axis.max?Math.max(0,Math.min(1,0.5+axis.points/(2*axis.max))):0.5);
 }
 function showResults(){
  document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
