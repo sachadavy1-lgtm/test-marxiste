@@ -802,7 +802,7 @@ function render(){
 function move(d){if(d<0){index=Math.max(0,index-1);saveProgress();render();}}
 function scores(){
  let sums=axes.map(()=>({s:0,n:0}));
- activeQuestions.forEach((q,i)=>{let a=answers[i];if(a===null)return;let ax=axes.findIndex(x=>x[0]===q[0]);let polarity=q[2];let normalized=(a-1)/4;sums[ax].s+=polarity===1?normalized:1-normalized;sums[ax].n++});
+ activeQuestions.forEach((q,i)=>{let a=answers[i];if(a===null)return;let axisName=q[0]==='Classe'?'Sujet révolutionnaire':q[0];let ax=axes.findIndex(x=>x[0]===axisName);let polarity=q[2];let normalized=(a-1)/4;sums[ax].s+=polarity===1?normalized:1-normalized;sums[ax].n++});
  return sums.map(x=>x.n?x.s/x.n:0.5);
 }
 function showResults(){
