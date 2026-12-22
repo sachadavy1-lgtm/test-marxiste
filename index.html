@@ -739,14 +739,14 @@ main>p{color:#c6b397}
 <div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span>
 <button type="button" class="site-menu-toggle" id="siteMenuToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu" onclick="var m=document.getElementById('siteMenu');var o=this.getAttribute('aria-expanded')!=='true';m.classList.toggle('open',o);this.setAttribute('aria-expanded',String(o));this.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');"><span></span><span></span><span></span></button></div>
 <div class="site-menu" id="siteMenu">
-<button type="button" data-page="testPage" class="active" onclick="switchCatalogPage('testPage')">Faire le test</button>
-<button type="button" data-page="peoplePage" onclick="switchCatalogPage('peoplePage')">Personnalités</button>
-<button type="button" data-page="ideologyPage" onclick="switchCatalogPage('ideologyPage')">Idéologies & courants</button>
-<button type="button" data-page="countryPage" onclick="switchCatalogPage('countryPage')">Pays & expériences historiques</button>
-<button type="button" data-page="booksPage" onclick="switchCatalogPage('booksPage')">Bibliothèque</button>
-<button type="button" data-page="collectivesPage" onclick="switchCatalogPage('collectivesPage')">Collectifs & revues</button>
-<button type="button" data-page="organisationsPage" onclick="switchCatalogPage('organisationsPage')">Partis & organisations</button>
-<button type="button" data-page="axesPage" onclick="switchCatalogPage('axesPage')">Les 12 axes & méthode</button>
+<button type="button" data-page="testPage" class="active">Faire le test</button>
+<button type="button" data-page="peoplePage">Personnalités</button>
+<button type="button" data-page="ideologyPage">Idéologies & courants</button>
+<button type="button" data-page="countryPage">Pays & expériences historiques</button>
+<button type="button" data-page="booksPage">Bibliothèque</button>
+<button type="button" data-page="collectivesPage">Collectifs & revues</button>
+<button type="button" data-page="organisationsPage">Partis & organisations</button>
+<button type="button" data-page="axesPage">Les 12 axes & méthode</button>
 </div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 365 penseurs</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
 <section id="ideologyPage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · courants</div><h2>Idéologies & courants</h2><p>Un aperçu des traditions représentées dans le questionnaire. Les frontières sont parfois discutées : certains penseurs traversent plusieurs courants et les catégories ne sont pas des cases définitives.</p></div><div class="catalog-tools"><input id="ideologySearch" type="search" placeholder="Rechercher un courant…"></div><div id="ideologyCatalog"></div><p class="note">Le glossaire sous les familles présente les notions qui traversent ces traditions : valeur, travail abstrait, communisation, planification, reproduction sociale, hégémonie et bien d’autres.</p></section>
@@ -1925,9 +1925,10 @@ async function openThinkerProfile(name){
   ? 'Profil exploratoire : les axes sont rapprochés d’une tradition théorique voisine, faute d’une grille historique suffisamment établie. À lire comme une estimation, non comme une attribution certaine.'
   : 'Profil indicatif construit à partir des positions théoriques attribuées à cet auteur. Ce n’est pas un résultat personnel ni une mesure scientifique.';
 }
-function switchCatalogPage(id){
+window.switchCatalogPage=function(id){
  const ids=['testPage','peoplePage','ideologyPage','countryPage','booksPage','collectivesPage','organisationsPage','axesPage'];
- if(!ids.includes(id)||!document.getElementById(id))return;
+ const target=document.getElementById(id);
+ if(!ids.includes(id)||!target){console.warn('Page Praxis introuvable :',id);return;}
  ids.forEach(pageId=>{
   const page=document.getElementById(pageId);
   if(page)page.classList.toggle('hidden',pageId!==id);
@@ -1942,7 +1943,13 @@ function switchCatalogPage(id){
  if(menu)menu.classList.remove('open');
  if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Ouvrir le menu');}
  window.scrollTo({top:0,behavior:'smooth'});
-}
+};
+document.addEventListener('click',function(event){
+ const button=event.target.closest('#siteMenu [data-page]');
+ if(!button)return;
+ event.preventDefault();
+ window.switchCatalogPage(button.dataset.page);
+});
 document.addEventListener('DOMContentLoaded',async()=>{
  // Menu géré directement par les gestionnaires inline du HTML.
  document.getElementById('profileModal').addEventListener('click',e=>{if(e.target.id==='profileModal')e.currentTarget.classList.remove('open')});
