@@ -649,19 +649,16 @@ main>p{color:#c6b397}
  .ideology-subgroup{padding:12px 0}.ideology-chip{font-size:.73rem;padding:8px 10px}
 }
 
-/* Navigation native : ouverture gérée par le navigateur */
-.site-nav{position:relative!important;z-index:10020!important;isolation:isolate}
-.site-nav-bar{position:relative;z-index:10021}
-#siteMenuDisclosure{position:relative;z-index:10022}
-#siteMenuToggle{list-style:none;display:flex!important;align-items:center;justify-content:center;gap:6px;width:50px;height:50px;min-width:50px;min-height:50px;padding:0;border:1px solid #92703e;border-radius:4px;background:#4b0d09;cursor:pointer;touch-action:manipulation}
-#siteMenuToggle::-webkit-details-marker{display:none}
-#siteMenuToggle::marker{content:""}
+/* Menu compatible Chrome mobile : bouton natif + un seul gestionnaire */
+.site-nav{position:relative!important;z-index:10020!important;isolation:isolate;margin:0 0 34px}
+.site-nav-bar{display:flex;align-items:center;justify-content:space-between;min-height:54px;position:relative;z-index:10021}
+#siteMenuToggle{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:50px;height:50px;min-width:50px;min-height:50px;padding:0;border:1px solid #92703e;border-radius:4px;background:#4b0d09;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #siteMenuToggle span{display:block;width:24px;height:2px;background:#f6e8cd;pointer-events:none;transition:transform .18s,opacity .18s}
-#siteMenuDisclosure[open] #siteMenuToggle span:first-child{transform:translateY(8px) rotate(45deg)}
-#siteMenuDisclosure[open] #siteMenuToggle span:nth-child(2){opacity:0}
-#siteMenuDisclosure[open] #siteMenuToggle span:last-child{transform:translateY(-8px) rotate(-45deg)}
-#siteMenu{display:none!important;position:absolute!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;width:min(340px,calc(100vw - 40px))!important;max-width:calc(100vw - 40px)!important;margin:0!important;padding:10px 0!important;box-sizing:border-box;flex-direction:column!important;background:#4b0d09!important;border:1px solid #92703e!important;border-radius:4px!important;box-shadow:10px 10px 0 rgba(18,3,2,.35)!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;max-height:min(76vh,680px);overflow-y:auto}
-#siteMenuDisclosure[open] #siteMenu{display:flex!important}
+#siteMenuToggle[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
+#siteMenuToggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+#siteMenuToggle[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
+#siteMenu{display:none!important;position:absolute!important;z-index:10022!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;width:min(340px,calc(100vw - 40px))!important;max-width:calc(100vw - 40px)!important;margin:0!important;padding:10px 0!important;box-sizing:border-box;flex-direction:column!important;background:#4b0d09!important;border:1px solid #92703e!important;border-radius:4px!important;box-shadow:10px 10px 0 rgba(18,3,2,.35)!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;max-height:min(76vh,680px);overflow-y:auto}
+#siteMenu.open{display:flex!important}
 #siteMenu button{display:block!important;position:relative;width:100%;min-height:52px;padding:14px 16px;text-align:left;color:#d4c2a5!important;background:transparent!important;border:0;border-bottom:1px solid rgba(146,112,62,.35);font:500 1rem/1.35 Georgia,"Times New Roman",serif;cursor:pointer;pointer-events:auto}
 #siteMenu button:last-child{border-bottom:0}
 #siteMenu button:hover,#siteMenu button.active{color:#f0d19a!important;background:#493522!important}
@@ -696,8 +693,10 @@ main>p{color:#c6b397}
 .match-empty{padding:18px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:.85rem}
 @media(max-width:700px){.data-grid,.axis-guide,.match-tiles{grid-template-columns:1fr}.data-card{padding:16px}.axis-poles{font-size:.68rem}}
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale">
-<div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span>
-<details id="siteMenuDisclosure"><summary class="site-menu-toggle" id="siteMenuToggle" aria-controls="siteMenu" aria-label="Ouvrir ou fermer le menu"><span></span><span></span><span></span></summary>
+<div class="site-nav-bar">
+<span class="site-nav-brand"><b>Praxis</b> Values</span>
+<button type="button" class="site-menu-toggle" id="siteMenuToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+</div>
 <div class="site-menu" id="siteMenu">
 <button type="button" data-page="testPage" class="active" onclick="switchCatalogPage('testPage')">Faire le test</button>
 <button type="button" data-page="peoplePage" onclick="switchCatalogPage('peoplePage')">Personnalités</button>
@@ -707,7 +706,7 @@ main>p{color:#c6b397}
 <button type="button" data-page="collectivesPage" onclick="switchCatalogPage('collectivesPage')">Collectifs & revues</button>
 <button type="button" data-page="organisationsPage" onclick="switchCatalogPage('organisationsPage')">Partis & organisations</button>
 <button type="button" data-page="axesPage" onclick="switchCatalogPage('axesPage')">Les 12 axes & méthode</button>
-</div></details></div></nav>
+</div></nav>
 <script>
 function switchCatalogPage(id){
  const ids=['testPage','peoplePage','ideologyPage','countryPage','booksPage','collectivesPage','organisationsPage','axesPage'];
@@ -721,8 +720,10 @@ function switchCatalogPage(id){
   button.classList.toggle('active',active);
   button.setAttribute('aria-current',active?'page':'false');
  });
- const disclosure=document.getElementById('siteMenuDisclosure');
- if(disclosure)disclosure.open=false;
+ const menu=document.getElementById('siteMenu');
+ const toggle=document.getElementById('siteMenuToggle');
+ if(menu)menu.classList.remove('open');
+ if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Ouvrir le menu');}
  window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
@@ -2342,5 +2343,14 @@ function pvInitNewCatalogs(){
 
 document.addEventListener("DOMContentLoaded",()=>{
  pvInitNewCatalogs();pvAppendConceptSection();
+ const toggle=document.getElementById("siteMenuToggle");
+ const menu=document.getElementById("siteMenu");
+ if(toggle&&menu){
+  toggle.addEventListener("click",()=>{
+   const isOpen=menu.classList.toggle("open");
+   toggle.setAttribute("aria-expanded",String(isOpen));
+   toggle.setAttribute("aria-label",isOpen?"Fermer le menu":"Ouvrir le menu");
+  });
+ }
 });
 </script></body></html>
