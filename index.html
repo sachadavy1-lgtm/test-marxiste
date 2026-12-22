@@ -649,63 +649,23 @@ main>p{color:#c6b397}
  .ideology-subgroup{padding:12px 0}.ideology-chip{font-size:.73rem;padding:8px 10px}
 }
 
-/* Correctif tactile : garder le bouton du menu au-dessus des éléments de la page */
-.site-nav{position:relative;z-index:9999;isolation:isolate}
-.site-nav-bar{position:relative;z-index:10000}
-.site-menu-toggle{position:relative;z-index:10001;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.site-menu-toggle span{pointer-events:none}
-.site-menu{z-index:10002}
-
-/* Menu natif : ouverture gérée par le navigateur, sans dépendre de JavaScript */
-.site-menu-check{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.site-menu-check:checked~.site-menu{display:flex;flex-direction:column}
-.site-menu-check:checked+ .site-menu-toggle span:first-child{transform:translateY(9px) rotate(45deg)}
-.site-menu-check:checked+ .site-menu-toggle span:nth-child(2){opacity:0}
-.site-menu-check:checked+ .site-menu-toggle span:last-child{transform:translateY(-9px) rotate(-45deg)}
-
-/* Correctif menu mobile : le panneau s'ouvre dans le flux de navigation */
-.site-nav{position:relative;z-index:1000;isolation:isolate}
-.site-menu{position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;max-width:100%!important;margin:10px 0 0!important;display:none;flex-direction:column;box-sizing:border-box;visibility:visible!important;opacity:1!important;transform:none!important}
-.site-menu.open{display:flex!important}
-.site-menu button{position:relative;z-index:1;min-height:48px}
-
-
-/* Menu refait : ouverture native via <details>, sans dépendance au script */
-.site-menu-disclosure{position:relative;z-index:10010}
-.site-menu-disclosure>.site-menu-toggle{list-style:none;display:flex;align-items:center;justify-content:center;gap:6px;width:50px;height:50px;padding:0;border:1px solid #92703e;border-radius:4px;background:#4b0d09;cursor:pointer;touch-action:manipulation}
-.site-menu-disclosure>.site-menu-toggle::-webkit-details-marker{display:none}
-.site-menu-disclosure>.site-menu-toggle::marker{content:""}
-.site-menu-disclosure>.site-menu-toggle span{display:block;width:24px;height:2px;background:#f6e8cd;border-radius:2px;transition:transform .18s ease,opacity .18s ease}
-.site-menu-disclosure[open]>.site-menu-toggle span:first-child{transform:translateY(8px) rotate(45deg)}
-.site-menu-disclosure[open]>.site-menu-toggle span:nth-child(2){opacity:0}
-.site-menu-disclosure[open]>.site-menu-toggle span:last-child{transform:translateY(-8px) rotate(-45deg)}
-.site-menu-disclosure>.site-menu{position:absolute!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;display:none!important;flex-direction:column!important;width:min(320px,calc(100vw - 40px))!important;max-width:calc(100vw - 40px)!important;margin:0!important;padding:10px!important;box-sizing:border-box;background:#4b0d09!important;border:1px solid #92703e!important;border-radius:4px!important;box-shadow:10px 10px 0 rgba(18,3,2,.35)!important;visibility:visible!important;opacity:1!important;transform:none!important}
-.site-menu-disclosure[open]>.site-menu{display:flex!important}
-.site-menu-disclosure>.site-menu button{display:block;width:100%;min-height:52px;padding:14px 16px;text-align:left;color:#ead9bc!important;background:transparent!important;border:0;border-bottom:1px solid rgba(146,112,62,.35);font:500 1rem/1.35 Georgia,"Times New Roman",serif;cursor:pointer}
-.site-menu-disclosure>.site-menu button:last-child{border-bottom:0}
-.site-menu-disclosure>.site-menu button:hover,.site-menu-disclosure>.site-menu button.active{color:#fff4df!important;background:#48513a!important}
-@media(max-width:700px){.site-menu-disclosure>.site-menu{width:min(300px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important}}
-
-
-/* Navigation par liens réels, ouverture/fermeture pilotée par details */
-.site-menu-disclosure>.site-menu{pointer-events:none}
-.site-menu-disclosure[open]>.site-menu{pointer-events:auto}
-.site-menu-disclosure>.site-menu button{position:relative;z-index:2;pointer-events:auto}
-
-
-/* Navigation simple et robuste : bouton JS + panneau contrôlé par .open */
+/* Navigation native : ouverture gérée par le navigateur */
 .site-nav{position:relative!important;z-index:10020!important;isolation:isolate}
 .site-nav-bar{position:relative;z-index:10021}
-#siteMenuToggle{display:flex!important;position:relative!important;z-index:10022!important;align-items:center;justify-content:center;gap:6px;min-width:50px;min-height:50px;padding:0;border:1px solid #92703e;border-radius:4px;background:#4b0d09;cursor:pointer;touch-action:manipulation}
+#siteMenuDisclosure{position:relative;z-index:10022}
+#siteMenuToggle{list-style:none;display:flex!important;align-items:center;justify-content:center;gap:6px;width:50px;height:50px;min-width:50px;min-height:50px;padding:0;border:1px solid #92703e;border-radius:4px;background:#4b0d09;cursor:pointer;touch-action:manipulation}
+#siteMenuToggle::-webkit-details-marker{display:none}
+#siteMenuToggle::marker{content:""}
 #siteMenuToggle span{display:block;width:24px;height:2px;background:#f6e8cd;pointer-events:none;transition:transform .18s,opacity .18s}
-#siteMenuToggle[aria-expanded="true"] span:first-child{transform:translateY(8px) rotate(45deg)}
-#siteMenuToggle[aria-expanded="true"] span:nth-child(2){opacity:0}
-#siteMenuToggle[aria-expanded="true"] span:last-child{transform:translateY(-8px) rotate(-45deg)}
-#siteMenu{display:none!important;position:relative!important;top:auto!important;right:auto!important;left:auto!important;width:100%!important;max-width:100%!important;margin:10px 0 0!important;flex-direction:column!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
-#siteMenu.open{display:flex!important}
-#siteMenu button{display:block!important;width:100%;min-height:52px;padding:14px 16px;text-align:left;cursor:pointer;pointer-events:auto}
-
-
+#siteMenuDisclosure[open] #siteMenuToggle span:first-child{transform:translateY(8px) rotate(45deg)}
+#siteMenuDisclosure[open] #siteMenuToggle span:nth-child(2){opacity:0}
+#siteMenuDisclosure[open] #siteMenuToggle span:last-child{transform:translateY(-8px) rotate(-45deg)}
+#siteMenu{display:none!important;position:absolute!important;top:calc(100% + 10px)!important;right:0!important;left:auto!important;width:min(340px,calc(100vw - 40px))!important;max-width:calc(100vw - 40px)!important;margin:0!important;padding:10px 0!important;box-sizing:border-box;flex-direction:column!important;background:#4b0d09!important;border:1px solid #92703e!important;border-radius:4px!important;box-shadow:10px 10px 0 rgba(18,3,2,.35)!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;max-height:min(76vh,680px);overflow-y:auto}
+#siteMenuDisclosure[open] #siteMenu{display:flex!important}
+#siteMenu button{display:block!important;position:relative;width:100%;min-height:52px;padding:14px 16px;text-align:left;color:#d4c2a5!important;background:transparent!important;border:0;border-bottom:1px solid rgba(146,112,62,.35);font:500 1rem/1.35 Georgia,"Times New Roman",serif;cursor:pointer;pointer-events:auto}
+#siteMenu button:last-child{border-bottom:0}
+#siteMenu button:hover,#siteMenu button.active{color:#f0d19a!important;background:#493522!important}
+@media(max-width:700px){#siteMenu{width:min(300px,calc(100vw - 32px))!important;max-width:calc(100vw - 32px)!important}}
 /* Extensions du répertoire — palette Praxis conservée */
 .site-menu{max-height:min(76vh,680px);overflow-y:auto}
 .site-menu button{border-bottom:1px solid var(--line)}
@@ -737,7 +697,7 @@ main>p{color:#c6b397}
 @media(max-width:700px){.data-grid,.axis-guide,.match-tiles{grid-template-columns:1fr}.data-card{padding:16px}.axis-poles{font-size:.68rem}}
 </style></head><body><main><nav class="site-nav" aria-label="Navigation principale">
 <div class="site-nav-bar"><span class="site-nav-brand"><b>Praxis</b> Values</span>
-<button type="button" class="site-menu-toggle" id="siteMenuToggle" aria-expanded="false" aria-controls="siteMenu" aria-label="Ouvrir le menu" onclick="var m=document.getElementById('siteMenu');var o=this.getAttribute('aria-expanded')!=='true';m.classList.toggle('open',o);this.setAttribute('aria-expanded',String(o));this.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');"><span></span><span></span><span></span></button></div>
+<details id="siteMenuDisclosure"><summary class="site-menu-toggle" id="siteMenuToggle" aria-controls="siteMenu" aria-label="Ouvrir ou fermer le menu"><span></span><span></span><span></span></summary>
 <div class="site-menu" id="siteMenu">
 <button type="button" data-page="testPage" class="active" onclick="switchCatalogPage('testPage')">Faire le test</button>
 <button type="button" data-page="peoplePage" onclick="switchCatalogPage('peoplePage')">Personnalités</button>
@@ -747,7 +707,7 @@ main>p{color:#c6b397}
 <button type="button" data-page="collectivesPage" onclick="switchCatalogPage('collectivesPage')">Collectifs & revues</button>
 <button type="button" data-page="organisationsPage" onclick="switchCatalogPage('organisationsPage')">Partis & organisations</button>
 <button type="button" data-page="axesPage" onclick="switchCatalogPage('axesPage')">Les 12 axes & méthode</button>
-</div></nav>
+</div></details></div></nav>
 <script>
 function switchCatalogPage(id){
  const ids=['testPage','peoplePage','ideologyPage','countryPage','booksPage','collectivesPage','organisationsPage','axesPage'];
@@ -761,10 +721,8 @@ function switchCatalogPage(id){
   button.classList.toggle('active',active);
   button.setAttribute('aria-current',active?'page':'false');
  });
- const menu=document.getElementById('siteMenu');
- const toggle=document.getElementById('siteMenuToggle');
- if(menu)menu.classList.remove('open');
- if(toggle){toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Ouvrir le menu');}
+ const disclosure=document.getElementById('siteMenuDisclosure');
+ if(disclosure)disclosure.open=false;
  window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
