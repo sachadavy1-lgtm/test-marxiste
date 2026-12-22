@@ -745,6 +745,7 @@ main>p{color:#c6b397}
 <button type="button" data-page="countryPage" onclick="switchCatalogPage('countryPage')">Pays & expériences historiques</button>
 <button type="button" data-page="booksPage" onclick="switchCatalogPage('booksPage')">Bibliothèque</button>
 <button type="button" data-page="collectivesPage" onclick="switchCatalogPage('collectivesPage')">Collectifs & revues</button>
+<button type="button" data-page="organisationsPage" onclick="switchCatalogPage('organisationsPage')">Partis & organisations</button>
 <button type="button" data-page="axesPage" onclick="switchCatalogPage('axesPage')">Les 12 axes & méthode</button>
 </div></nav>
 <section id="peoplePage" class="hidden"><div class="catalog-head"><div class="eyebrow">Répertoire · 365 penseurs</div><h2>Personnalités</h2><p>Explore les penseurs, économistes, historiens, sociologues, militants et théoriciens associés aux traditions marxistes et aux pensées critiques. Ouvre une fiche pour consulter une biographie, un courant et un profil de référence sur les 12 axes.</p></div><div class="catalog-tools"><input id="peopleSearch" type="search" placeholder="Rechercher une personnalité…"><select id="peopleRole"><option value="">Toutes les fonctions</option></select></div><div id="peopleCatalog"></div></section>
@@ -770,6 +771,12 @@ main>p{color:#c6b397}
 <div class="catalog-tools"><input id="collectiveSearch" type="search" placeholder="Rechercher un collectif, un pays ou un courant…"><select id="collectiveType"><option value="">Tous les types</option></select></div>
 <div id="collectiveCatalog" class="data-grid"></div>
 </section>
+<section id="organisationsPage" class="hidden">
+<div class="catalog-head"><div class="eyebrow">Cartographie organisationnelle · histoire du mouvement ouvrier</div><h2>Partis & organisations</h2>
+<p>Une cartographie des organisations politiques, internationales, syndicales et des mouvements autonomes. Les fiches donnent des repères historiques : elles ne supposent ni homogénéité interne ni continuité parfaite des orientations.</p></div>
+<div class="catalog-tools"><input id="organisationSearch" type="search" placeholder="Nom, pays, période ou courant…"><select id="organisationType"><option value="">Tous les types</option></select></div>
+<p class="note" id="organisationCount"></p><div id="organisationCatalog" class="data-grid"></div>
+</section>
 <section id="axesPage" class="hidden">
 <div class="catalog-head"><div class="eyebrow">Mode d’emploi · modèle théorique</div><h2>Les 12 axes</h2>
 <p>Le questionnaire ne réduit pas toute une pensée à gauche ou à droite. Il sépare douze questions théoriques : deux personnes peuvent partager une idée sur la révolution et diverger fortement sur l’État, l’organisation, la planification ou la transition.</p></div>
@@ -791,6 +798,7 @@ main>p{color:#c6b397}
 <div class="card"><div class="eyebrow">Ton rapprochement principal</div><h2>Le penseur le plus proche</h2><div id="featuredThinker"></div></div>
 <div class="card"><div class="eyebrow">Proximités théoriques</div><h2>Les penseurs les plus proches de tes réponses</h2><p class="note">Classement calculé par distance entre tes scores et des profils théoriques estimés. Un score élevé signifie une ressemblance sur les axes retenus, pas un accord global. Les auteurs sont parfois difficiles à classer et leurs positions ont évolué selon les périodes.</p><div id="matches"></div><button class="btn primary" id="restartBtn" type="button">Recommencer</button> <button class="btn primary" id="printBtn" type="button">Télécharger mes résultats</button></div>
 
+<div class="card"><div class="eyebrow">Lecture transversale · cohérence du profil</div><h2>Valeurs politiques et tensions entre axes</h2><p class="note">Ces synthèses regroupent certains axes pour rendre visibles des proximités et des contradictions possibles. Elles ne constituent pas de nouveaux scores indépendants.</p><div id="valueSummary" class="match-tiles"></div><div id="axisTensions" class="match-tiles"></div></div>
 <div class="card"><div class="eyebrow">Atlas · rapprochements historiques</div><h2>Les expériences historiques les plus proches</h2><p class="note">Comparaison des douze valeurs du résultat avec des profils historiques interprétatifs. Une proximité ne signifie pas que tu approuves tout ce qu’un régime a fait.</p><div id="matchedCountries" class="match-tiles"></div></div>
 <div class="card"><div class="eyebrow">Lectures · pistes à explorer</div><h2>Quelques livres pour prolonger le résultat</h2><p class="note">Les suggestions partent des penseurs les plus proches, puis élargissent vers des textes de référence sur les thèmes voisins.</p><div id="recommendedBooks" class="match-tiles"></div></div>
 <div class="card compass-card"><div class="eyebrow">Boussole marxiste</div><h2>Ta position dans l’espace politique</h2><p class="note">Une lecture indicative de tes réponses : autonomie ou centralisation, rupture révolutionnaire ou transition graduelle.</p><div class="compass-vertical-labels"><span>RUPTURE</span><span>RÉFORME</span></div><div class="compass-plot" id="politicalCompass" role="img" aria-label="Boussole marxiste situant approximativement le résultat"><div class="compass-cross-x"></div><div class="compass-cross-y"></div><div class="compass-dot" id="compassDot"></div></div><div class="compass-xlabels"><span>LIBERTAIRE</span><span>AUTORITAIRE</span></div><div class="compass-reading" id="compassReading"></div><p class="note">Cette boussole n’est pas une mesure scientifique ni une étiquette définitive. Elle simplifie plusieurs axes du questionnaire en deux dimensions ; une position proche du centre indique un profil plus nuancé ou mixte.</p></div><div id="pdfPoster" class="pdf-poster" aria-hidden="true"></div></section>
@@ -911,7 +919,7 @@ function showResults(){
  const s=scores(), ar=document.getElementById('axisresults');ar.innerHTML='';
  axes.forEach((a,i)=>{let v=Math.round(s[i]*100);let score=Math.max(v,100-v);let leaning=v<50?a[1]:v>50?a[2]:'Équilibre entre les deux pôles';let side=v<50?'left':v>50?'right':'neutral';let d=document.createElement('div');d.className='axis axis-'+side;d.innerHTML=`<div class="axis-topline"><span class="axis-index">${String(i+1).padStart(2,'0')}</span><span class="axis-title">${leaning}</span><span class="axis-percent">${score}<small>%</small></span></div><div class="track"><div class="fill" style="width:${score}%"></div></div>`;ar.appendChild(d)});
  let ranking=Object.entries(profiles).map(([name,p])=>{let dist=Math.sqrt(p.reduce((z,v,i)=>z+(v-s[i])**2,0)/p.length);return [name,Math.round((1-dist)*100)]}).sort((a,b)=>b[1]-a[1]).slice(0,20);
- renderPoliticalCompass(s);renderIdeologySummary(ranking);renderFeaturedThinker(ranking[0]);renderRankingPhotos(ranking);renderPdfPoster(s,ranking);
+ renderPoliticalCompass(s);renderIdeologySummary(ranking);renderFeaturedThinker(ranking[0]);renderRankingPhotos(ranking);renderPdfPoster(s,ranking);renderValueSummary(s);
  renderCountryMatches(s);renderBookRecommendations(ranking);
  window.scrollTo({top:0,behavior:'smooth'});
 }
@@ -1918,7 +1926,7 @@ async function openThinkerProfile(name){
   : 'Profil indicatif construit à partir des positions théoriques attribuées à cet auteur. Ce n’est pas un résultat personnel ni une mesure scientifique.';
 }
 function switchCatalogPage(id){
- const ids=['testPage','peoplePage','ideologyPage'];
+ const ids=['testPage','peoplePage','ideologyPage','countryPage','booksPage','collectivesPage','organisationsPage','axesPage'];
  if(!ids.includes(id)||!document.getElementById(id))return;
  ids.forEach(pageId=>{
   const page=document.getElementById(pageId);
@@ -2024,6 +2032,21 @@ const pvCountries = [
 {name:"Kerala · gouvernements communistes élus",place:"Inde · Kerala",period:"Depuis 1957 · alternances et coalitions",type:"Communisme électoral et réformes",desc:"Le Kerala connaît des gouvernements dirigés par des coalitions communistes, avec des politiques de réforme agraire, d’éducation et de santé dans un cadre constitutionnel fédéral. Il ne s’agit pas d’un État socialiste séparé, mais d’une expérience régionale de gouvernement communiste par les urnes.",vector:[.3,.52,.58,.56,.12,.74,.72,.58,.72,.42,.86,.72]},
 {name:"République espagnole",place:"Espagne",period:"1931–1939",type:"République et réformes",desc:"La République engage des réformes agraires, éducatives, militaires et territoriales, dans un contexte de polarisation sociale et de conflit. Elle précède et traverse la guerre civile, ce qui oblige à distinguer les institutions républicaines de l’expérience révolutionnaire de 1936.",vector:[.52,.52,.5,.5,.3,.72,.78,.62,.72,.38,.66,.78]},
 {name:"Solidarność et les mobilisations ouvrières",place:"Pologne",period:"1980–1981",type:"Autonomie ouvrière et pluralisme",desc:"Le mouvement met en jeu l’autonomie syndicale, les revendications ouvrières et la contestation du monopole bureaucratique. Ses membres et objectifs sont divers ; il ne peut être ramené à une orientation politique unique.",vector:[.72,.24,.14,.22,.2,.9,.66,.55,.68,.5,.22,.82]}
+
+{name:"Chili sous l’Unité populaire",place:"Chili",period:"1970–1973",type:"Gouvernement de transition",desc:"L’expérience de l’Unité populaire associe nationalisations, réforme agraire, mobilisation populaire et maintien d’institutions parlementaires. Elle ouvre des débats sur la légalité, le pouvoir populaire, la coordination économique et les limites d’une transition conduite depuis l’État.",vector:[.72,.66,.48,.78,.62,.86,.86,.72,.72,.52,.62,.72]},
+{name:"Burkina Faso sous Thomas Sankara",place:"Haute-Volta / Burkina Faso",period:"1983–1987",type:"Révolution anti-impérialiste",desc:"Le gouvernement révolutionnaire mène des campagnes de santé, d’alphabétisation, de réforme agraire et d’émancipation des femmes, dans un cadre politique fortement centralisé. Son bilan doit être étudié avec ses contradictions institutionnelles et les conflits de la période.",vector:[.88,.82,.78,.78,.62,.84,.96,.78,.82,.82,.72,.72]},
+{name:"Chine maoïste",place:"Chine",period:"1949–1976",type:"État socialiste et planification",desc:"Période de transformations agraires, d’industrialisation planifiée et de campagnes politiques de masse. Les rapports entre parti, État, mobilisation populaire et production varient fortement, notamment durant le Grand Bond en avant et la Révolution culturelle.",vector:[.86,.98,.94,.96,.9,.94,.94,.82,.88,.84,.94,.62]},
+{name:"Vietnam réunifié",place:"Vietnam",period:"1976–1986",type:"État socialiste et planification",desc:"La réunification s’accompagne d’une économie largement planifiée et d’un parti-État centralisé. Les difficultés de production, les contraintes internationales et les réformes ultérieures conduisent au Đổi Mới à partir de 1986.",vector:[.72,.96,.94,.94,.88,.9,.94,.72,.78,.78,.92,.52]},
+{name:"Algérie indépendante",place:"Algérie",period:"1962–1978",type:"Socialisme d’État et autogestion",desc:"L’indépendance est suivie d’expériences d’autogestion dans certaines entreprises agricoles et industrielles, puis d’une montée de la planification étatique et du secteur public. L’écart entre initiatives locales et direction administrative constitue un enjeu central.",vector:[.72,.84,.72,.84,.7,.84,.92,.72,.78,.88,.76,.62]},
+{name:"Tanzanie sous le socialisme ujamaa",place:"Tanzanie",period:"1967–1985",type:"Socialisme africain et développement planifié",desc:"La politique d’ujamaa cherche à organiser le développement autour de communautés rurales et d’une planification nationale. Les objectifs de coopération se heurtent à la bureaucratisation, aux contraintes économiques et aux déplacements forcés de population.",vector:[.62,.88,.78,.82,.68,.8,.9,.72,.78,.84,.72,.62]},
+{name:"Portugal révolutionnaire",place:"Portugal",period:"1974–1976",type:"Révolution et pouvoir populaire",desc:"La révolution des Œillets ouvre une période de mobilisations ouvrières, de commissions de travailleurs, d’occupations et de nationalisations. Les débats portent sur le rôle des partis, des militaires, des assemblées populaires et la stabilisation institutionnelle.",vector:[.94,.58,.42,.54,.48,.9,.9,.76,.78,.56,.42,.78]},
+{name:"Commune de Oaxaca",place:"Mexique",period:"2006",type:"Autonomie et mouvement populaire",desc:"Le mouvement social d’Oaxaca construit des formes de coordination territoriale autour de l’APPO, de médias autonomes et de mobilisations populaires. Il ne constitue pas un régime homogène, mais un épisode utile pour étudier l’auto-organisation et ses limites.",vector:[.82,.22,.18,.28,.18,.92,.84,.72,.82,.54,.18,.82]},
+{name:"Rojava / Administration autonome du Nord et de l’Est de la Syrie",place:"Syrie",period:"Depuis 2012 · institutions évolutives",type:"Autonomie confédérale",desc:"L’expérience associe communes, conseils, pluralité communautaire et institutions autonomes dans un contexte de guerre et de fortes contraintes géopolitiques. Ses principes, ses pratiques et les rapports entre autonomie locale et structures militaires ou administratives font débat.",vector:[.76,.42,.24,.42,.3,.86,.84,.76,.84,.68,.38,.84]},
+{name:"Kerala · gouvernements de gauche",place:"Inde",period:"Depuis 1957 · alternances successives",type:"Réformisme et planification régionale",desc:"Les gouvernements de gauche du Kerala ont développé réformes agraires, politiques sociales, planification décentralisée et participation locale. L’expérience reste inscrite dans une économie capitaliste et un cadre fédéral et électoral.",vector:[.38,.52,.52,.58,.44,.7,.82,.66,.72,.52,.34,.72]},
+{name:"République populaire de Grenade",place:"Grenade",period:"1979–1983",type:"Révolution et gouvernement socialiste",desc:"Le gouvernement révolutionnaire mène des politiques de santé, d’éducation et de développement public, tout en étant traversé par des conflits politiques internes et des tensions sur la centralisation. L’expérience prend fin après l’intervention américaine.",vector:[.86,.86,.82,.84,.82,.84,.94,.76,.78,.78,.84,.64]},
+{name:"Commune de Shanghai",place:"Chine",period:"Janvier–février 1967",type:"Commune révolutionnaire",desc:"Proclamation brève d’une commune durant la Révolution culturelle, portée par des mobilisations ouvrières et des débats sur la représentation et le pouvoir. Son intégration rapide aux structures politiques existantes illustre les tensions entre initiative de masse et direction centrale.",vector:[.96,.5,.18,.38,.22,.96,.92,.86,.86,.6,.22,.9]}
+
+
 ];
 
 const pvBooks = [
@@ -2072,6 +2095,32 @@ const pvBooks = [
 {title:"Democracy and Economic Planning",author:"Pat Devine",year:"1988",theme:"Planification et communisme",level:"Avancé",desc:"Ouvrage anglophone défendant une planification négociée et démocratique, fondée sur la coordination des unités de production et des communautés.",angle:"Même sans édition française courante, il constitue une référence directe dans les débats sur la planification démocratique."},
 {title:"Calcul économique et formes de propriété",author:"Charles Bettelheim",year:"1970",theme:"Planification et communisme",level:"Avancé",desc:"Étudie les rapports entre propriété, rapports sociaux et calcul économique dans les sociétés de transition, avec une attention aux formes concrètes de la planification.",angle:"Utile pour distinguer propriété juridique, contrôle effectif et rapports de production."},
 {title:"L’Empire",author:"Michael Hardt et Antonio Negri",related:["Antonio Negri"],year:"2000",theme:"Économie et mondialisation",level:"Avancé",desc:"Propose une analyse de la souveraineté et du pouvoir à l’échelle globale, en discutant les transformations de l’impérialisme et du travail.",angle:"Texte influent mais discuté, notamment sur ses concepts de multitude et d’Empire."}
+
+{title:"Principes fondamentaux de la production et de la distribution communistes",author:"Groupe des communistes internationaux (GIC)",related:["Groupe des communistes internationaux (GIC)"],year:"1930",theme:"Planification et comptabilité sociale",level:"Avancé",desc:"Étude de l’organisation de la production communiste à partir du temps de travail social, de la comptabilité et de la coordination entre unités productives.",angle:"Référence majeure pour examiner concrètement la coordination économique sans marché ni entreprise capitaliste."},
+{title:"Les conseils ouvriers",author:"Anton Pannekoek",related:["Anton Pannekoek"],year:"1946",theme:"Conseils et auto-organisation",level:"Intermédiaire",desc:"Réflexion sur les conseils comme formes d’organisation de la lutte et de la gestion collective de la société, contre la substitution d’une direction séparée aux travailleurs.",angle:"À lire pour approfondir l’autonomie ouvrière, la coordination et les problèmes pratiques de la démocratie des conseils."},
+{title:"Marxisme et philosophie",author:"Karl Korsch",related:["Karl Korsch"],year:"1923",theme:"Philosophie marxiste",level:"Avancé",desc:"Korsch interroge le rapport entre théorie marxiste, pratique révolutionnaire et histoire du mouvement ouvrier, contre la transformation du marxisme en doctrine séparée.",angle:"Une entrée importante dans le marxisme occidental et la critique de l’orthodoxie."},
+{title:"Intégration et crise du capitalisme",author:"Paul Mattick",related:["Paul Mattick"],year:"1974",theme:"Crises et accumulation",level:"Avancé",desc:"Recueil d’analyses consacrées aux crises, à l’accumulation et aux limites historiques du capitalisme.",angle:"Pour comprendre une approche marxiste des crises qui insiste sur les contradictions de l’accumulation."},
+{title:"Temps, travail et domination sociale",author:"Moishe Postone",related:["Moishe Postone"],year:"1993",theme:"Critique de la valeur",level:"Avancé",desc:"Relecture de Marx centrée sur le travail abstrait, la valeur et les formes impersonnelles de domination propres au capitalisme.",angle:"Un ouvrage essentiel pour distinguer critique du capitalisme et simple revendication d’une meilleure répartition."},
+{title:"La substance de la valeur",author:"Isaak Roubine",related:["Isaak Roubine"],year:"1928",theme:"Critique de l’économie politique",level:"Avancé",desc:"Analyse de la théorie marxienne de la valeur, de la forme sociale du travail et des rapports entre production et échange.",angle:"Utile pour entrer dans les débats contemporains sur la forme-valeur et la lecture de Marx."},
+{title:"Capitalisme, désir et servitude",author:"Frédéric Lordon",related:["Frédéric Lordon"],year:"2010",theme:"Économie politique et affects",level:"Intermédiaire",desc:"Lordon articule économie politique spinoziste, institutions et affects pour analyser l’adhésion au rapport salarial et les formes de domination.",angle:"Permet d’élargir l’analyse du capitalisme aux ressorts affectifs et institutionnels de la coopération sociale."},
+{title:"La nouvelle raison du monde",author:"Pierre Dardot et Christian Laval",year:"2009",theme:"Néolibéralisme et institutions",level:"Intermédiaire",desc:"Étude du néolibéralisme comme rationalité politique qui transforme les institutions, les subjectivités et les pratiques sociales.",angle:"Utile pour relier critique du capitalisme, gouvernementalité et transformation des conduites."},
+{title:"Le nouvel esprit du capitalisme",author:"Luc Boltanski et Ève Chiapello",year:"1999",theme:"Sociologie du capitalisme",level:"Intermédiaire",desc:"Analyse de la manière dont le capitalisme intègre certaines critiques sociales et artistiques pour renouveler ses justifications.",angle:"Permet d’étudier la récupération institutionnelle des critiques de l’organisation du travail et de la vie quotidienne."},
+{title:"Caliban et la sorcière",author:"Silvia Federici",related:["Silvia Federici"],year:"2004",theme:"Féminismes marxistes",level:"Intermédiaire",desc:"Étude de l’accumulation primitive, de la division sexuelle du travail et de la construction historique du travail reproductif.",angle:"Une contribution importante aux débats sur la reproduction sociale et les rapports entre capitalisme et patriarcat."},
+{title:"Marxism and the Oppression of Women",author:"Lise Vogel",related:["Lise Vogel"],year:"1983",theme:"Féminismes marxistes",level:"Avancé",desc:"Élaboration d’une théorie unitaire des rapports entre reproduction de la force de travail et reproduction sociale.",angle:"Référence théorique pour les débats contemporains sur la théorie de la reproduction sociale."},
+{title:"Moins mais mieux",author:"Kohei Saito",related:["Kohei Saito"],year:"2020",theme:"Écomarxisme",level:"Intermédiaire",desc:"Lecture écologique de Marx et réflexion sur le communisme de décroissance face aux limites biophysiques.",angle:"Une entrée contemporaine dans les débats sur métabolisme social, écologie et dépassement du productivisme."},
+{title:"La production de l’espace",author:"Henri Lefebvre",related:["Henri Lefebvre"],year:"1974",theme:"Espace et vie quotidienne",level:"Avancé",desc:"Analyse de l’espace comme produit social et enjeu de pouvoir, de reproduction et de conflictualité.",angle:"Utile pour élargir la critique marxiste au territoire, à l’urbanisme et à la vie quotidienne."},
+{title:"La société du spectacle",author:"Guy Debord",related:["Guy Debord"],year:"1967",theme:"Critique du spectacle",level:"Intermédiaire",desc:"Critique de la séparation sociale et de la domination des rapports marchands dans les images et les formes de représentation.",angle:"Un texte central pour comprendre l’apport situationniste à la critique de la marchandise et de la vie quotidienne."},
+{title:"L’Insurrection qui vient",author:"Comité invisible",related:["Comité invisible"],year:"2007",theme:"Communisation et stratégies",level:"Intermédiaire",desc:"Texte collectif qui critique les formes contemporaines de gouvernement et interroge les pratiques de rupture et de constitution de formes de vie communes.",angle:"À confronter aux critiques marxistes de la stratégie, de l’organisation et de la centralité de la classe."},
+{title:"Théorie du Bloom",author:"Tiqqun",related:["Tiqqun"],year:"2004",theme:"Critique de la subjectivité",level:"Avancé",desc:"Essai collectif qui élabore la figure du Bloom pour penser l’expérience contemporaine de la dépossession et de l’anonymat.",angle:"À lire comme intervention philosophique située, en discutant ses rapports ambivalents au marxisme et à la politique."},
+{title:"L’accumulation du capital",author:"Rosa Luxemburg",related:["Rosa Luxemburg"],year:"1913",theme:"Accumulation et impérialisme",level:"Avancé",desc:"Analyse de la reproduction élargie du capital et des rapports entre accumulation, expansion et espaces non capitalistes.",angle:"Un texte majeur pour étudier les controverses sur la reproduction et l’impérialisme."},
+{title:"L’État, le pouvoir, le socialisme",author:"Nicos Poulantzas",related:["Nicos Poulantzas"],year:"1978",theme:"État et organisation",level:"Avancé",desc:"Analyse relationnelle de l’État capitaliste, de ses institutions et des rapports de forces qui le traversent.",angle:"À comparer aux conceptions instrumentales de l’État et aux critiques communistes de la transition étatique."},
+{title:"La grande dévalorisation",author:"Ernst Lohoff et Norbert Trenkle",year:"2012",theme:"Critique de la valeur",level:"Avancé",desc:"Analyse de la crise contemporaine à partir de la dynamique de la valeur, du crédit et des limites de l’accumulation.",angle:"À mettre en regard des lectures marxistes classiques de la crise et des débats autour de la critique de la valeur."},
+{title:"La crise de la dette publique",author:"André Orléan",related:["André Orléan"],year:"2013",theme:"Monnaie et finance",level:"Intermédiaire",desc:"Texte d’intervention sur la monnaie, la dette et les conventions collectives qui structurent la finance contemporaine.",angle:"Une piste pour comprendre la monnaie comme institution sociale et les rapports de confiance qui la soutiennent."},
+{title:"L’Accumulation du capital à l’échelle mondiale",author:"Samir Amin",related:["Samir Amin"],year:"1970",theme:"Impérialisme et dépendance",level:"Avancé",desc:"Analyse des relations entre accumulation, développement inégal et dépendance dans l’économie mondiale.",angle:"Pour étudier les rapports centre-périphérie et les débats marxistes sur l’impérialisme."},
+{title:"Le droit à la paresse",author:"Paul Lafargue",related:["Paul Lafargue"],year:"1880",theme:"Travail et émancipation",level:"Entrée",desc:"Pamphlet qui critique le culte du travail et interroge la place du temps libre dans une société émancipée.",angle:"Un texte bref pour ouvrir le débat sur la réduction du temps de travail et la critique du productivisme."},
+{title:"Le marxisme et la question nationale",author:"Otto Bauer",year:"1907",theme:"Nation et internationalisme",level:"Avancé",desc:"Étude historique et politique de la nation, de la culture et des revendications nationales dans le mouvement ouvrier.",angle:"Permet de replacer les débats sur internationalisme et autodétermination dans leur contexte historique."}
+
+
 ];
 
 const pvCollectives = [
@@ -2099,6 +2148,26 @@ const pvCollectives = [
 {name:"International Communist Current (ICC)",period:"Réseau international · fondé en 1975",type:"Organisation politique",desc:"Courant de la gauche communiste qui revendique l’internationalisme et une continuité avec les traditions de Zimmerwald, de la révolution russe et des communistes de gauche."},
 {name:"Internationalist Communist Tendency (ICT)",period:"Réseau international · fondé en 1983",type:"Organisation politique",desc:"Courant internationaliste issu de la tradition de la gauche communiste italienne, qui publie des analyses sur la crise, la guerre et les luttes ouvrières."},
 {name:"Mouvement des conseils ouvriers",period:"Europe centrale · années 1918–1921",type:"Mouvement historique",desc:"Ensemble hétérogène de conseils apparus dans les révolutions et mouvements de l’après-guerre. Il ne s’agit pas d’une organisation unique, mais d’une expérience centrale pour les débats sur la démocratie des producteurs."}
+
+{name:"Ligue des communistes",period:"Europe · 1847–1852",type:"Organisation politique",desc:"Organisation internationale à laquelle Marx et Engels participent. Le Manifeste du parti communiste est rédigé à sa demande. Elle permet d’étudier les premières formes d’organisation communiste et leurs débats stratégiques."},
+{name:"Première Internationale (AIT)",period:"1864–1876",type:"Internationale ouvrière",desc:"Association internationale réunissant des traditions ouvrières diverses, notamment marxistes, proudhoniennes et bakouninistes. Ses conflits portent sur l’organisation, l’État, la propriété et l’autonomie des sections."},
+{name:"Deuxième Internationale",period:"1889–1914",type:"Internationale ouvrière",desc:"Réseau de partis socialistes et sociaux-démocrates. Elle structure les débats sur parlementarisme, syndicalisme, réformes, grève de masse et internationalisme, avant sa crise au début de la Première Guerre mondiale."},
+{name:"Parti bolchevik",period:"Russie · 1903–1918",type:"Parti révolutionnaire",desc:"Organisation issue de la scission de la social-démocratie russe, devenue force dirigeante après Octobre 1917. Son évolution pose des questions sur parti, soviets, centralisation et transformation de l’État."},
+{name:"Parti communiste allemand (KPD)",period:"Allemagne · fondé en 1918",type:"Parti communiste",desc:"Parti issu de la révolution allemande, traversé par des conflits stratégiques et organisationnels. Les scissions qui conduisent au KAPD éclairent les débats sur parlementarisme et conseils."},
+{name:"Parti communiste italien (PCd'I)",period:"Italie · 1921–1943",type:"Parti communiste",desc:"Fondé à Livourne dans un contexte de luttes ouvrières et de montée du fascisme. Il connaît des débats entre Bordiga, Gramsci et d’autres courants sur parti, front unique et stratégie."},
+{name:"Fraction communiste abstentionniste",period:"Italie · 1919–1921",type:"Fraction politique",desc:"Courant animé notamment par Amadeo Bordiga, opposé à la participation électorale et critique des compromis parlementaires. Il constitue une étape dans la formation de la gauche communiste italienne."},
+{name:"Fraction italienne de la gauche communiste",period:"Exil européen · années 1920–1930",type:"Fraction théorique",desc:"Courant issu de l’opposition de gauche au stalinisme, développant une critique de la dégénérescence de l’Internationale communiste et des fronts politiques."},
+{name:"Parti ouvrier unifié marxiste (POUM)",period:"Espagne · 1935–1937",type:"Parti révolutionnaire",desc:"Parti marxiste anti-stalinien engagé dans la révolution espagnole. Son histoire permet d’étudier les conflits entre guerre, révolution, alliances et indépendance politique."},
+{name:"Confédération nationale du travail (CNT)",period:"Espagne · fondée en 1910",type:"Syndicalisme révolutionnaire",desc:"Organisation syndicaliste anarchiste majeure, notamment active durant la révolution espagnole. Ses pratiques d’action directe et de collectivisation soulèvent des questions sur fédéralisme, coordination et pouvoir."},
+{name:"Parti communiste chinois",period:"Chine · fondé en 1921",type:"Parti communiste",desc:"Organisation qui dirige la révolution chinoise et l’État après 1949. Son histoire est traversée par les débats sur stratégie paysanne, parti, État, industrialisation et internationalisme."},
+{name:"Mouvement du 26 juillet",period:"Cuba · 1953–1965",type:"Mouvement révolutionnaire",desc:"Mouvement à l’origine de la révolution cubaine, transformé ensuite dans le processus de construction du nouvel État. Il permet de distinguer guérilla, mouvement populaire et institutionnalisation révolutionnaire."},
+{name:"Parti des travailleurs du Kurdistan (PKK)",period:"Kurdistan · fondé en 1978",type:"Mouvement politique",desc:"Organisation dont l’orientation a évolué, notamment vers le confédéralisme démocratique associé à Abdullah Öcalan. Les débats portent sur nation, autonomie, genre, écologie et organisation."},
+{name:"Zapatistes / EZLN",period:"Chiapas · depuis 1994",type:"Mouvement autonome",desc:"Mouvement indigène et anticapitaliste qui développe des formes d’autonomie territoriale, de gouvernement communautaire et de coordination. Son rapport à l’État, à la représentation et à l’internationalisme reste singulier."},
+{name:"Mouvement des sans-terre (MST)",period:"Brésil · fondé en 1984",type:"Mouvement paysan",desc:"Mouvement de lutte pour la réforme agraire qui combine occupations, coopératives, formation politique et organisation territoriale. Il offre un terrain d’étude des rapports entre mouvement social, parti et institutions."},
+{name:"Parti communiste français (PCF)",period:"France · fondé en 1920",type:"Parti communiste",desc:"Issu de la scission de Tours, le PCF a connu plusieurs orientations stratégiques, de l’alignement sur l’Internationale communiste à des formes d’eurocommunisme et de mutation."},
+{name:"Parti socialiste (SFIO)",period:"France · 1905–1969",type:"Parti socialiste",desc:"Organisation centrale du socialisme français, traversée par les débats sur réformes, grève générale, guerre et participation gouvernementale. Son histoire éclaire la formation du PCF et les divisions du mouvement ouvrier."}
+
+
 ];
 
 const pvConcepts = [
@@ -2204,6 +2273,39 @@ function buildAxisGuide(){
   card.append(num,title,poles,desc,details);host.appendChild(card);
  });
 }
+function renderValueSummary(result){
+ const host=document.getElementById("valueSummary"),tensions=document.getElementById("axisTensions");
+ if(!host||!tensions)return;host.innerHTML="";tensions.innerHTML="";
+ const values=[
+  ["Rupture et transition",[0,10],"Rapport à la rupture révolutionnaire et à l’abolition des rapports capitalistes."],
+  ["Pouvoir et institutions",[1,4],"Rapport à l’État, à la centralisation et au pluralisme politique."],
+  ["Organisation collective",[2,5],"Rapport aux formes d’organisation et aux sujets de la transformation."],
+  ["Économie et matérialité",[3,8],"Rapport à la coordination économique et aux déterminations matérielles."],
+  ["Internationalisme",[6,9],"Rapport aux stratégies nationales et aux rapports de domination mondiaux."],
+  ["Méthode théorique",[7,11],"Rapport à la dialectique et aux formes de la critique marxiste."]
+ ];
+ values.forEach(([name,indices,desc])=>{
+  const v=Math.round(indices.reduce((sum,i)=>sum+(result[i]??.5),0)/indices.length*100);
+  const card=document.createElement("div");card.className="match-tile";
+  const title=document.createElement("b"),meta=document.createElement("small"),bar=document.createElement("div"),fill=document.createElement("div"),copy=document.createElement("small");
+  title.textContent=name;meta.textContent=v+" % vers le second pôle des axes associés";bar.className="track";fill.className="fill";fill.style.width=v+"%";bar.appendChild(fill);copy.textContent=desc;card.append(title,meta,bar,copy);host.appendChild(card);
+ });
+ const pairs=[
+  [0,1,"Rupture et centralisation étatique"],
+  [1,2,"Centralisation de l’État et autonomie organisationnelle"],
+  [2,3,"Conseils autonomes et coordination économique"],
+  [3,10,"Planification et abolition des rapports marchands"],
+  [6,9,"Internationalisme et stratégies nationales"],
+  [7,8,"Dialectique et déterminations matérielles"]
+ ];
+ pairs.map(([a,b,label])=>({a,b,label,gap:Math.abs((result[a]??.5)-(result[b]??.5))})).sort((x,y)=>y.gap-x.gap).slice(0,3).forEach(item=>{
+  const card=document.createElement("div");card.className="match-tile";
+  const title=document.createElement("b"),meta=document.createElement("small"),copy=document.createElement("small");
+  title.textContent=item.label;meta.textContent="Écart entre les deux axes associés : "+Math.round(item.gap*100)+" points";
+  copy.textContent="À examiner comme une tension possible dans le profil, pas comme une incohérence logique : les deux positions peuvent coexister selon le sens donné aux notions.";
+  card.append(title,meta,copy);tensions.appendChild(card);
+ });
+}
 function renderCountryMatches(result){
  const host=document.getElementById("matchedCountries");if(!host)return;host.innerHTML="";
  const ranked=pvCountries.map(item=>({item,score:pvSimilarity(item.vector,result)})).sort((a,b)=>b.score-a.score).slice(0,4);
@@ -2256,17 +2358,27 @@ function pvAppendConceptSection(){
  const grid=document.createElement("div");grid.id="conceptCatalog";grid.className="data-grid";
  section.append(heading,intro,grid);target.parentNode.appendChild(section);renderConceptCatalog();
 }
+const pvOrganisations = pvCollectives.filter(x=>/Organisation|Parti|Internationale|Syndicalisme|Mouvement|Fraction/i.test(x.type));
+function buildOrganisationCatalog(){
+ const host=document.getElementById("organisationCatalog");if(!host)return;host.innerHTML="";
+ const q=(document.getElementById("organisationSearch")?.value||"").trim().toLocaleLowerCase("fr"),type=document.getElementById("organisationType")?.value||"";
+ const rows=pvOrganisations.filter(x=>(!type||x.type===type)&&(!q||(x.name+" "+x.period+" "+x.type+" "+x.desc).toLocaleLowerCase("fr").includes(q))).sort((a,b)=>a.name.localeCompare(b.name,"fr"));
+ rows.forEach(item=>host.appendChild(pvMakeCard(item,"collective")));
+ const count=document.getElementById("organisationCount");if(count)count.textContent=rows.length+" organisations affichées · "+pvOrganisations.length+" entrées";
+ if(!rows.length)host.innerHTML='<div class="catalog-empty">Aucune organisation ne correspond à cette recherche.</div>';
+}
 function pvInitNewCatalogs(){
  const fillSelect=(id,values)=>{
   const select=document.getElementById(id);if(!select)return;
   [...new Set(values)].sort((a,b)=>a.localeCompare(b,"fr")).forEach(value=>{const o=document.createElement("option");o.value=value;o.textContent=value;select.appendChild(o)});
  };
- fillSelect("countryType",pvCountries.map(x=>x.type));fillSelect("bookTheme",pvBooks.map(x=>x.theme));fillSelect("collectiveType",pvCollectives.map(x=>x.type));
+ fillSelect("countryType",pvCountries.map(x=>x.type));fillSelect("bookTheme",pvBooks.map(x=>x.theme));fillSelect("collectiveType",pvCollectives.map(x=>x.type));fillSelect("organisationType",pvOrganisations.map(x=>x.type));
  ["countrySearch","countryType"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id.endsWith("Search")?"input":"change",buildCountryCatalog)});
  ["bookSearch","bookTheme","bookLevel"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id==="bookSearch"?"input":"change",buildBookCatalog)});
  ["collectiveSearch","collectiveType"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id.endsWith("Search")?"input":"change",buildCollectiveCatalog)});
+ ["organisationSearch","organisationType"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener(id.endsWith("Search")?"input":"change",buildOrganisationCatalog)});
  const ideologySearch=document.getElementById("ideologySearch");if(ideologySearch)ideologySearch.addEventListener("input",renderConceptCatalog);
- buildCountryCatalog();buildBookCatalog();buildCollectiveCatalog();buildAxisGuide();
+ buildCountryCatalog();buildBookCatalog();buildCollectiveCatalog();buildOrganisationCatalog();buildAxisGuide();
 }
 function switchCatalogPage(id){
  const ids=["testPage","peoplePage","ideologyPage","countryPage","booksPage","collectivesPage","axesPage"];
