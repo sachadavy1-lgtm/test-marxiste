@@ -2387,16 +2387,25 @@ function pvInitNewCatalogs(){
  const ideologySearch=document.getElementById("ideologySearch");if(ideologySearch)ideologySearch.addEventListener("input",renderConceptCatalog);
  buildCountryCatalog();buildBookCatalog();buildCollectiveCatalog();buildOrganisationCatalog();buildAxisGuide();
 }
-function switchCatalogPage(id){
- const ids=["testPage","peoplePage","ideologyPage","countryPage","booksPage","collectivesPage","axesPage"];
- if(!ids.includes(id)||!document.getElementById(id))return;
+window.switchCatalogPage=function(id){
+ const ids=["testPage","peoplePage","ideologyPage","countryPage","booksPage","collectivesPage","organisationsPage","axesPage"];
+ const target=document.getElementById(id);
+ if(!target||!ids.includes(id)){console.error("Page Praxis introuvable :",id);return;}
  ids.forEach(pageId=>{const page=document.getElementById(pageId);if(page)page.classList.toggle("hidden",pageId!==id)});
  document.querySelectorAll("#siteMenu [data-page]").forEach(button=>{
   const active=button.dataset.page===id;button.classList.toggle("active",active);button.setAttribute("aria-current",active?"page":"false");
  });
  const menu=document.getElementById("siteMenu"),toggle=document.getElementById("siteMenuToggle");
- if(menu)menu.classList.remove("open");if(toggle){toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Ouvrir le menu");}
+ if(menu)menu.classList.remove("open");
+ if(toggle){toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-label","Ouvrir le menu");}
  window.scrollTo({top:0,behavior:"smooth"});
-}
-document.addEventListener("DOMContentLoaded",()=>{pvInitNewCatalogs();pvAppendConceptSection();});
+};
+document.addEventListener("DOMContentLoaded",()=>{
+ pvInitNewCatalogs();pvAppendConceptSection();
+ document.querySelectorAll("#siteMenu [data-page]").forEach(button=>{
+  button.addEventListener("click",event=>{event.preventDefault();window.switchCatalogPage(button.dataset.page);});
+ });
+ const toggle=document.getElementById("siteMenuToggle"),menu=document.getElementById("siteMenu");
+ if(toggle&&menu){toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",String(open));toggle.setAttribute("aria-label",open?"Fermer le menu":"Ouvrir le menu");});}
+});
 </script></body></html>
